@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="行列式与矩阵 · 线性方程组 · 线性空间 · 特征值与相似 · 内积与正交 · 二次型与正定">
+<script>
+try { if (localStorage.getItem('review-color-scheme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
+<title>线性代数期末复习样板</title>
+<style>
+:root {
+  --accent: #7c3aed;
+  --accent-dark: #4c1d95;
+  --accent-light: #f5f3ff;
+  --bg: #eef2f7;
+  --paper: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); background: var(--bg);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 16px; line-height: 1.85;
+}
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  z-index: 1000; transition: width .12s linear;
+}
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 26px 20px 30px; background: #0f172a; color: #e2e8f0;
+  border-right: 1px solid rgba(255,255,255,.08); z-index: 20;
+}
+.brand { font-size: 13px; letter-spacing: .12em; color: #94a3b8; margin-bottom: 8px; }
+.side-title { font-size: 20px; line-height: 1.45; font-weight: 700; margin: 0 0 18px; }
+.side-actions { display: flex; gap: 8px; margin-bottom: 20px; }
+.side-actions button, .side-actions a {
+  flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
+  background: rgba(255,255,255,.06); color: #e2e8f0; padding: 8px 6px; font-size: 13px;
+}
+.side-actions button:hover, .side-actions a:hover { background: rgba(255,255,255,.14); }
+.toc-title { font-size: 12px; letter-spacing: .14em; color: #94a3b8; margin: 4px 0 10px; }
+#toc ul { list-style: none; margin: 0; padding: 0; }
+#toc li { margin: 0; padding: 0; }
+#toc a {
+  display: block; padding: 5px 8px; margin: 2px 0; border-radius: 6px;
+  color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.5;
+  border-left: 2px solid transparent;
+}
+#toc a:hover { color: #fff; background: rgba(255,255,255,.07); }
+#toc a.toc-h3 { padding-left: 20px; font-size: 12.5px; color: #94a3b8; }
+#toc a.active { color: #fff; background: rgba(255,255,255,.11); border-left-color: var(--accent); }
+.side-foot { margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12px; color: #64748b; line-height: 1.7; }
+main { min-width: 0; padding: 34px 38px 60px; }
+.page { max-width: 1000px; margin: 0 auto; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; border-radius: 16px; padding: 30px 34px 28px;
+  box-shadow: 0 12px 32px rgba(15,23,42,.14); margin-bottom: 22px;
+}
+.hero .kicker { font-size: 12px; letter-spacing: .16em; opacity: .82; margin-bottom: 8px; }
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.35; font-weight: 800; }
+.hero p { margin: 0; opacity: .9; font-size: 14px; }
+.paper {
+  background: var(--paper); border-radius: 16px; padding: 34px 40px 44px;
+  box-shadow: 0 6px 22px rgba(15,23,42,.06); border: 1px solid rgba(226,232,240,.8);
+}
+h1, h2, h3, h4 { line-height: 1.45; }
+h2 {
+  font-size: 24px; margin: 44px 0 16px; padding-left: 14px;
+  border-left: 5px solid var(--accent); color: var(--accent-dark);
+  scroll-margin-top: 20px;
+}
+h3 { font-size: 19px; margin: 28px 0 10px; color: #0f172a; scroll-margin-top: 20px; }
+h4 { font-size: 16.5px; margin: 22px 0 8px; color: #334155; }
+h2 .anchor, h3 .anchor { text-decoration: none; color: var(--accent); opacity: 0; margin-left: 8px; font-weight: 400; font-size: .8em; }
+h2:hover .anchor, h3:hover .anchor { opacity: .7; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { color: #0f172a; }
+blockquote {
+  margin: 16px 0; padding: 12px 18px; border-left: 4px solid var(--accent);
+  background: var(--accent-light); border-radius: 0 10px 10px 0; color: #334155;
+}
+blockquote p { margin: 6px 0; }
+ul, ol { margin: 10px 0 12px; padding-left: 26px; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+code { background: var(--code-bg); padding: 2px 6px; border-radius: 5px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+pre code { background: transparent; padding: 0; color: inherit; }
+.table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.65; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+th { background: var(--accent-light); color: var(--accent-dark); font-weight: 700; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #f1f5fb; }
+figure.figure { margin: 22px 0 26px; text-align: center; }
+figure.figure img {
+  display: block; max-width: 100%; height: auto; margin: 0 auto;
+  border: 1px solid #e2e8f0; border-radius: 12px; background: #fff;
+  box-shadow: 0 4px 18px rgba(15,23,42,.06);
+}
+figure.figure figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+.missing-figure { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 8px; }
+.anim-card {
+  margin: 22px 0 26px; border: 1px solid #dbeafe; border-radius: 14px; overflow: hidden;
+  background: #fff; box-shadow: 0 5px 20px rgba(15,23,42,.06);
+}
+.anim-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; background: linear-gradient(90deg, var(--accent-light), #fff);
+  border-bottom: 1px solid #e2e8f0;
+}
+.anim-title { font-size: 15.5px; font-weight: 800; color: var(--accent-dark); }
+.anim-tag {
+  font-size: 11.5px; color: var(--accent-dark); background: #fff;
+  border: 1px solid #dbeafe; border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.anim-body { padding: 12px 14px 14px; }
+.anim-stage { background: #fbfdff; border: 1px solid #e6eef8; border-radius: 10px; padding: 6px; }
+.anim-stage canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
+.anim-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  margin-top: 10px; font-size: 13px; color: #475569;
+}
+.anim-controls button {
+  border: none; border-radius: 8px; background: var(--accent); color: #fff;
+  padding: 6px 12px; font-size: 13px; cursor: pointer;
+}
+.anim-controls button.ghost {
+  background: #fff; color: var(--accent-dark); border: 1px solid #cbd5e1;
+}
+.anim-controls button:hover { filter: brightness(.96); }
+.anim-controls select, .anim-controls input[type="range"] { accent-color: var(--accent); }
+.anim-controls label { display: inline-flex; align-items: center; gap: 6px; }
+.anim-readout {
+  display: inline-block; font-family: Consolas, "SFMono-Regular", monospace;
+  background: #f1f5f9; color: #0f172a; border-radius: 6px; padding: 2px 7px; font-size: 12.5px;
+}
+.anim-note { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.anim-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12.5px; color: #475569; }
+.anim-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.math-display {
+  margin: 14px 0; padding: 10px 14px; overflow-x: auto;
+  background: #fbfdff; border: 1px solid #e6eef8; border-radius: 10px;
+}
+hr { border: none; border-top: 1px dashed #cbd5e1; margin: 28px 0; }
+#backtop {
+  position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px;
+  border: none; border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: 20px; cursor: pointer; display: none; box-shadow: 0 6px 18px rgba(15,23,42,.25); z-index: 50;
+}
+#backtop:hover { background: var(--accent-dark); }
+footer { text-align: center; color: #94a3b8; font-size: 12.5px; margin-top: 22px; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; max-height: none; padding: 18px 20px; }
+  .side-title { font-size: 17px; }
+  #toc { max-height: 260px; overflow-y: auto; }
+  main { padding: 20px 14px 40px; }
+  .paper { padding: 24px 18px 30px; }
+  .hero { padding: 24px 22px; }
+  .hero h1 { font-size: 24px; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .sidebar, #progress, #backtop, .side-actions, .hero { display: none !important; }
+  .layout { display: block; }
+  main { padding: 0; }
+  .paper { box-shadow: none; border: none; padding: 0; max-width: none; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table, tr, blockquote, .math-display { break-inside: avoid; page-break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+#modeToggle {
+  position: fixed; right: 22px; bottom: 78px; width: 44px; height: 44px;
+  border: none; border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: 19px; cursor: pointer; box-shadow: 0 6px 18px rgba(15,23,42,.25); z-index: 50;
+}
+#modeToggle:hover { background: var(--accent-dark); }
+
+/* ---------- dark mode (default) ---------- */
+html.dark {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --paper: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --line: #243044;
+  --code-bg: #172033;
+}
+html.dark body { background: var(--bg); color: var(--text); }
+html.dark .paper {
+  background: var(--paper); border-color: var(--line);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+html.dark .hero { box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+html.dark h2 { color: var(--accent-light); }
+html.dark h3 { color: #e2e8f0; }
+html.dark h4 { color: #cbd5e1; }
+html.dark strong { color: #f8fafc; }
+html.dark a { color: var(--accent-light); }
+html.dark blockquote {
+  background: rgba(148,163,184,.09);
+  border-left-color: var(--accent);
+  color: #cbd5e1;
+}
+html.dark code { background: var(--code-bg); color: #e2e8f0; }
+html.dark pre { background: #07101e; color: #e2e8f0; border: 1px solid var(--line); }
+html.dark th { background: rgba(148,163,184,.12); color: var(--accent-light); }
+html.dark tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+html.dark tbody tr:hover { background: rgba(255,255,255,.06); }
+html.dark figure.figure img {
+  border-color: var(--line); background: var(--paper);
+  filter: invert(.88) hue-rotate(180deg);
+}
+html.dark .missing-figure { color: #fecaca; background: #3f1111; border-color: #7f1d1d; }
+html.dark .anim-card {
+  background: var(--paper); border-color: var(--line);
+  box-shadow: 0 6px 22px rgba(0,0,0,.3);
+}
+html.dark .anim-head {
+  background: linear-gradient(90deg, rgba(148,163,184,.12), transparent);
+  border-bottom-color: var(--line);
+}
+html.dark .anim-title { color: var(--accent-light); }
+html.dark .anim-tag {
+  background: var(--paper); border-color: var(--line); color: var(--accent-light);
+}
+html.dark .anim-stage { background: #07101e; border-color: var(--line); }
+html.dark .anim-stage canvas { filter: invert(.88) hue-rotate(180deg); }
+html.dark .anim-controls { color: var(--muted); }
+html.dark .anim-controls button.ghost {
+  background: var(--paper); color: var(--accent-light); border-color: var(--line);
+}
+html.dark .anim-readout { background: var(--code-bg); color: #e2e8f0; }
+html.dark .anim-note, html.dark .anim-legend { color: var(--muted); }
+html.dark .math-display { background: #07101e; border-color: var(--line); color: var(--text); }
+html.dark .math { color: var(--text); }
+html.dark hr { border-top-color: var(--line); }
+html.dark footer { color: #64748b; }
+
+@media print {
+  #modeToggle { display: none !important; }
+  .anim-card { display: none !important; }
+  html.dark {
+    --bg: #fff; --paper: #fff; --text: #111827; --muted: #555; --line: #ddd; --code-bg: #f1f5f9;
+  }
+  html.dark body, html.dark .paper { background: #fff !important; color: #111827 !important; }
+  html.dark h2 { color: var(--accent-dark); }
+  html.dark h3, html.dark h4, html.dark strong { color: #111827; }
+  html.dark a { color: inherit; }
+  html.dark blockquote { background: #eef2f7; color: #1f2937; }
+  html.dark th { background: #eef2f7; color: var(--accent-dark); }
+  html.dark tbody tr:nth-child(even) { background: #f8fafc; }
+  html.dark tbody tr:hover { background: #f1f5fb; }
+  html.dark code { background: #f1f5f9; color: #111827; }
+  html.dark pre { background: #f8fafc; color: #111827; border-color: #ddd; }
+  html.dark .math-display { background: #fff; border-color: #ddd; color: #111827; }
+  html.dark figure.figure img { filter: none !important; background: #fff; border-color: #ddd; }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">LINEAR ALGEBRA</div>
+    <div class="side-title">线性代数期末复习样板</div>
+    <div class="side-actions">
+      <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+      <a href="#top">回到顶部</a>
+    </div>
+    <div class="toc-title">本页目录</div>
+    <nav id="toc"></nav>
+    <div class="side-foot">
+      由 Markdown 自动生成<br>
+      公开版复习样板：以线性代数为例，已做匿名化处理
+    </div>
+  </aside>
+  <main id="top">
+    <div class="page">
+      <header class="hero">
+        <div class="kicker">期末复习样板</div>
+        <h1>线性代数期末复习样板</h1>
+        <p>行列式与矩阵 · 线性方程组 · 线性空间 · 特征值与相似 · 内积与正交 · 二次型与正定</p>
+      </header>
+      <article class="paper">
+<blockquote><p><strong>适用课程</strong>：线性代数（期末）<br><strong>样板说明</strong>：公开版复习样板，以线性代数为例，已做匿名化处理；保留课程内容、考试年份与图示。<br><strong>资料范围</strong>：2024—2025 学年第一学期、2024—2025 学年第二学期、2025—2026 学年第一学期、2025—2026 学年第二学期，共 4 套期末试卷及答案。<br><strong>整理日期</strong>：2026 年 12 月<br><strong>资料说明</strong>：本课程没有课件，只有往年题目。本资料以 4 套期末试卷为纲，按题目涉及的知识点反推知识体系，并用标准线性代数/高等代数中的定义、定理补全证明与证明模板。考试范围以最后公布为准；从四年试卷看，内容覆盖行列式、矩阵、线性方程组、线性空间、特征值与相似、内积与正交、二次型与正定性等。<strong>图示说明</strong>：Markdown 中的插图位于同目录 <code>assets/</code> 下；HTML 版已内嵌全部图示，并额外提供线性变换与 Gram-Schmidt 正交化的交互动画。</p></blockquote>
+<blockquote><p><strong>使用提示</strong>：本课程试卷的证明题比重很高，且同一考点反复出现。建议先看“近四年考点统计”和“逐题速查”，再按专题补理论；每个专题后的“真题例”要能独立写出证明。</p></blockquote>
+<h2 id="sec-1" class="toc-h2">0. 考试概览与考点统计<a class="anchor" href="#sec-1" aria-label="链接"></a></h2>
+<h3 id="sec-2" class="toc-h3">0.1 卷面结构（四年稳定）<a class="anchor" href="#sec-2" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题型</th><th style="text-align:left">题量</th><th style="text-align:left">分值</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left">一、简答题</td><td style="text-align:left">4 小题</td><td style="text-align:left">每题 7 分，共 28 分</td><td style="text-align:left">计算/证明小问，基础但覆盖面广</td></tr><tr><td style="text-align:left">二—七</td><td style="text-align:left">6 大题</td><td style="text-align:left">每题 12 分，共 72 分</td><td style="text-align:left">含计算与证明，常分 (1)(2) 两问</td></tr><tr><td style="text-align:left">合计</td><td style="text-align:left">10 题</td><td style="text-align:left">100 分</td><td style="text-align:left">闭卷</td></tr></tbody></table></div>
+<ul><li>四套卷的题号结构几乎不变，说明“4 个简答 + 6 个综合”是高概率模式。</li><li>简答题常考：特征值与伴随矩阵、Gram-Schmidt、二次型的秩/惯性指数、解空间、正交补、特殊矩阵构造。</li><li>综合题常考：相似/可对角化、分块矩阵与秩不等式、二次型化标准形、过渡矩阵与坐标、正定矩阵证明、线性空间基与维数、QR 分解、对称正交矩阵。</li></ul>
+<h3 id="sec-3" class="toc-h3">0.2 近四年考点分布<a class="anchor" href="#sec-3" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">考点</th><th style="text-align:left">2025.1.7</th><th style="text-align:left">2025.6.11</th><th style="text-align:left">2026.1.7</th><th style="text-align:left">2026.6.22</th><th style="text-align:left">频次</th></tr></thead><tbody><tr><td style="text-align:left">特征值/伴随/矩阵多项式行列式</td><td style="text-align:left">一1</td><td style="text-align:left">一1</td><td style="text-align:left">一1</td><td style="text-align:left">一1</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">Gram-Schmidt/正交化</td><td style="text-align:left">一2</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left">一3</td><td style="text-align:left">2/4</td></tr><tr><td style="text-align:left">二次型秩/标准形/惯性指数</td><td style="text-align:left">一3、四</td><td style="text-align:left">一3、四</td><td style="text-align:left">一2、四</td><td style="text-align:left">四</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">线性方程组解空间/正交补</td><td style="text-align:left">一4</td><td style="text-align:left">一4</td><td style="text-align:left">一4</td><td style="text-align:left">一2</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">矩阵相似/可对角化/矩阵幂</td><td style="text-align:left">二</td><td style="text-align:left">二</td><td style="text-align:left">三</td><td style="text-align:left">三</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">分块矩阵行列式/秩不等式</td><td style="text-align:left">三</td><td style="text-align:left">三</td><td style="text-align:left">二</td><td style="text-align:left">二</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">过渡矩阵/基与坐标</td><td style="text-align:left">六</td><td style="text-align:left">六</td><td style="text-align:left">六</td><td style="text-align:left">四、六</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">正定矩阵证明</td><td style="text-align:left">七</td><td style="text-align:left">七</td><td style="text-align:left">三（参数）</td><td style="text-align:left">二</td><td style="text-align:left">4/4</td></tr><tr><td style="text-align:left">正交矩阵/对称正交矩阵</td><td style="text-align:left">五</td><td style="text-align:left">五</td><td style="text-align:left">—</td><td style="text-align:left">七</td><td style="text-align:left">3/4</td></tr><tr><td style="text-align:left">线性空间维数/子空间</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left">五</td><td style="text-align:left">五</td><td style="text-align:left">2/4</td></tr><tr><td style="text-align:left">QR 分解</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left">七</td><td style="text-align:left">—</td><td style="text-align:left">1/4</td></tr><tr><td style="text-align:left">特殊构造/反例</td><td style="text-align:left">—</td><td style="text-align:left">一2</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left">1/4</td></tr></tbody></table></div>
+<p><strong>结论</strong>：不是只考“算”，而是考“定义 + 定理 + 构造”。四类题必须熟练：</p>
+<ol><li>二次型化标准形/判断惯性指数/正定性；</li><li>特征值、相似、可对角化、矩阵幂；</li><li>线性空间中的基、坐标、过渡矩阵、子空间维数；</li><li>分块矩阵、秩、正定、正交矩阵的证明。</li></ol>
+<h3 id="sec-4" class="toc-h3">0.3 复习顺序建议<a class="anchor" href="#sec-4" aria-label="链接"></a></h3>
+<ol><li>先补“基本工具”：矩阵运算、行列式、秩、线性方程组、特征值/特征向量。</li><li>再攻“四大综合题”：二次型、相似对角化、线性空间/过渡矩阵、正定矩阵证明。</li><li>最后刷四套真题，按“考点→方法→易错点”整理；重点练简答题的书写速度。</li></ol>
+<h2 id="sec-5" class="toc-h2">1. 知识框架与核心定理<a class="anchor" href="#sec-5" aria-label="链接"></a></h2>
+<h3 id="sec-6" class="toc-h3">1.1 知识框架<a class="anchor" href="#sec-6" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模块</th><th style="text-align:left">核心问题</th><th style="text-align:left">关键工具</th></tr></thead><tbody><tr><td style="text-align:left">行列式</td><td style="text-align:left">计算、性质、展开、分块</td><td style="text-align:left">行列式性质、Laplace 展开、初等变换</td></tr><tr><td style="text-align:left">矩阵</td><td style="text-align:left">运算、逆、伴随、秩、分块</td><td style="text-align:left">初等变换、分块乘法、秩不等式</td></tr><tr><td style="text-align:left">线性方程组</td><td style="text-align:left">解的存在性、解空间、基础解系</td><td style="text-align:left">秩、RREF、解的结构</td></tr><tr><td style="text-align:left">线性空间</td><td style="text-align:left">基、维数、坐标、过渡矩阵、子空间</td><td style="text-align:left">线性无关、维数公式、坐标变换</td></tr><tr><td style="text-align:left">特征值与相似</td><td style="text-align:left">特征值/特征向量、对角化、矩阵幂</td><td style="text-align:left">特征多项式、相似不变量、Cayley-Hamilton</td></tr><tr><td style="text-align:left">内积空间</td><td style="text-align:left">正交、正交补、Gram-Schmidt、QR</td><td style="text-align:left">内积、投影、Schmidt 正交化</td></tr><tr><td style="text-align:left">二次型</td><td style="text-align:left">标准形、合同、惯性指数、正定</td><td style="text-align:left">配方法、正交变换、顺序主子式、Schur 补</td></tr></tbody></table></div>
+<h3 id="sec-7" class="toc-h3">1.2 必背核心结论<a class="anchor" href="#sec-7" aria-label="链接"></a></h3>
+<ul><li>方阵 <span class="math inline">\(A\)</span> 可逆 <span class="math inline">\(\Leftrightarrow \det A\ne0 \Leftrightarrow r(A)=n \Leftrightarrow\)</span> 齐次方程 <span class="math inline">\(Ax=0\)</span> 只有零解 <span class="math inline">\(\Leftrightarrow\)</span> <span class="math inline">\(A\)</span> 的列向量线性无关 <span class="math inline">\(\Leftrightarrow\)</span> <span class="math inline">\(0\)</span> 不是 <span class="math inline">\(A\)</span> 的特征值。</li><li><span class="math inline">\(r(A)=r(A^T)=r(A^TA)=r(AA^T)\)</span>（实矩阵）。</li><li><span class="math inline">\(r(AB)\le\min\{r(A),r(B)\}\)</span>；Sylvester 不等式：<span class="math inline">\(r(AB)\ge r(A)+r(B)-n\)</span>（<span class="math inline">\(A\)</span> 为 <span class="math inline">\(m\times n\)</span>，<span class="math inline">\(B\)</span> 为 <span class="math inline">\(n\times s\)</span>）。</li><li>齐次方程组 <span class="math inline">\(Ax=0\)</span> 的基础解系含 <span class="math inline">\(n-r(A)\)</span> 个向量；非齐次 <span class="math inline">\(Ax=b\)</span> 有解 <span class="math inline">\(\Leftrightarrow r(A)=r(A,b)\)</span>。</li><li>相似矩阵有相同的特征多项式、特征值、迹、行列式、秩；反之不一定。</li><li><span class="math inline">\(n\)</span> 阶方阵可对角化 <span class="math inline">\(\Leftrightarrow\)</span> 每个特征值的几何重数等于代数重数 <span class="math inline">\(\Leftrightarrow\)</span> 有 <span class="math inline">\(n\)</span> 个线性无关的特征向量。<span class="math inline">\(n\)</span> 个不同特征值 <span class="math inline">\(\Rightarrow\)</span> 可对角化。</li><li>实对称矩阵必可用正交矩阵对角化；不同特征值的特征向量正交。</li><li>二次型矩阵为对称矩阵；二次型的标准形不唯一，但正、负惯性指数唯一（惯性定理）。</li><li>实对称矩阵正定 <span class="math inline">\(\Leftrightarrow\)</span> 所有特征值 <span class="math inline">\(&gt;0\)</span> <span class="math inline">\(\Leftrightarrow\)</span> 所有顺序主子式 <span class="math inline">\(&gt;0\)</span> <span class="math inline">\(\Leftrightarrow\)</span> 与单位矩阵合同 <span class="math inline">\(\Leftrightarrow\)</span> <span class="math inline">\(x^TAx&gt;0\)</span> 对一切 <span class="math inline">\(x\ne0\)</span>。</li><li>正交矩阵 <span class="math inline">\(Q\)</span>：<span class="math inline">\(Q^TQ=QQ^T=E\)</span>；<span class="math inline">\(\det Q=\pm1\)</span>；特征值的模为 1；实正交矩阵的特征值为 <span class="math inline">\(\pm1\)</span> 成共轭对。</li><li><span class="math inline">\(A^TA\)</span> 半正定；<span class="math inline">\(\ker(A^TA)=\ker A\)</span>；<span class="math inline">\(A^TAx=A^Tb\)</span> 一定有解（法方程）。</li></ul>
+<h2 id="sec-8" class="toc-h2">2. 行列式与矩阵<a class="anchor" href="#sec-8" aria-label="链接"></a></h2>
+<h3 id="sec-9" class="toc-h3">2.1 行列式<a class="anchor" href="#sec-9" aria-label="链接"></a></h3>
+<p><strong>基本性质</strong></p>
+<ul><li>转置不改变行列式：<span class="math inline">\(\det A^T=\det A\)</span>。</li><li>交换两行（列）变号；某行（列）乘 <span class="math inline">\(k\)</span>，行列式乘 <span class="math inline">\(k\)</span>；某行（列）加上另一行（列）的 <span class="math inline">\(k\)</span> 倍，行列式不变。</li><li>两行（列）成比例或相等，行列式为 0。</li><li>按行/列展开：<span class="math inline">\(\det A=\sum_j a_{ij}A_{ij}\)</span>，其中 <span class="math inline">\(A_{ij}=(-1)^{i+j}M_{ij}\)</span> 为代数余子式。</li><li>乘积：<span class="math inline">\(\det(AB)=\det A\det B\)</span>；<span class="math inline">\(\det(kA)=k^n\det A\)</span>；<span class="math inline">\(\det A^{-1}=1/\det A\)</span>。</li><li>伴随：<span class="math inline">\(AA^*=A^*A=\det A\cdot E\)</span>；<span class="math inline">\(\det A^*=(\det A)^{n-1}\)</span>；<span class="math inline">\((A^*)^{-1}=(A^{-1})^*\)</span>；<span class="math inline">\((AB)^*=B^*A^*\)</span>。</li><li>分块三角：<span class="math inline">\(\det\begin{pmatrix}A&amp;B\\0&amp;D\end{pmatrix}=\det A\det D\)</span>，<span class="math inline">\(\det\begin{pmatrix}A&amp;0\\C&amp;D\end{pmatrix}=\det A\det D\)</span>。</li><li>分块矩阵 <span class="math inline">\(\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}\)</span> 的行列式一般不能直接拆成 <span class="math inline">\(\det A\det D-\det B\det C\)</span>；只有在 <span class="math inline">\(A,D\)</span> 可逆且满足交换条件等特殊情形下才能用 Schur 补。</li><li>范德蒙德行列式：<span class="math inline">\(\det(x_j^{i-1})=\prod_{1\le i&lt;j\le n}(x_j-x_i)\)</span>。</li></ul>
+<p><strong>计算技巧</strong></p>
+<ul><li>先用初等变换化为上三角/下三角，再乘对角元。</li><li>行（列）和相等：把所有行加到一行，提取公因式。</li><li>箭头形/加边法：构造 <span class="math inline">\(n+1\)</span> 阶行列式或提取。</li><li>递推法：按第一行/列展开，建立 <span class="math inline">\(D_n\)</span> 与 <span class="math inline">\(D_{n-1}\)</span> 的递推。</li><li>分块法：分块三角、分块对角；用 Schur 补降阶。</li></ul>
+<h3 id="sec-10" class="toc-h3">2.2 矩阵运算与秩<a class="anchor" href="#sec-10" aria-label="链接"></a></h3>
+<ul><li>逆矩阵：<span class="math inline">\(AB=BA=E\)</span>；求逆可用伴随矩阵 <span class="math inline">\(A^{-1}=\frac1{\det A}A^*\)</span>、初等变换 <span class="math inline">\((A\mid E)\to(E\mid A^{-1})\)</span>、分块求逆。</li><li>伴随矩阵秩：</li></ul>
+<div class="math-display">\[r(A^*)=
+\begin{cases}
+n,&amp; r(A)=n,\\
+1,&amp; r(A)=n-1,\\
+0,&amp; r(A)\le n-2.
+\end{cases}\]</div>
+<ul><li>秩的不等式：<span class="math inline">\(r(A+B)\le r(A)+r(B)\)</span>；<span class="math inline">\(r(AB)\le\min\{r(A),r(B)\}\)</span>；<span class="math inline">\(r(A^TA)=r(A)\)</span>；<span class="math inline">\(r(AB)\ge r(A)+r(B)-n\)</span>。</li><li><span class="math inline">\(r(A)=r(PAQ)\)</span>（<span class="math inline">\(P,Q\)</span> 可逆）；初等变换不改变秩。</li><li>矩阵等价：<span class="math inline">\(A\)</span> 与 <span class="math inline">\(B\)</span> 等价 <span class="math inline">\(\Leftrightarrow\)</span> 同型且秩相等。</li><li>分块矩阵的秩：<span class="math inline">\(\begin{pmatrix}A&amp;0\\0&amp;B\end{pmatrix}\)</span> 的秩为 <span class="math inline">\(r(A)+r(B)\)</span>；<span class="math inline">\(\begin{pmatrix}A&amp;*\\0&amp;B\end{pmatrix}\)</span> 的秩至少为 <span class="math inline">\(r(A)+r(B)\)</span>。</li><li>秩 1 矩阵：若 <span class="math inline">\(A=\alpha\beta^T\)</span>，则 <span class="math inline">\(A^k=(\beta^T\alpha)^{k-1}A\)</span>；<span class="math inline">\(r(A)\le1\)</span>。</li><li>幂等矩阵：<span class="math inline">\(A^2=A\)</span> 时可对角化，特征值 0/1；<span class="math inline">\(r(A)=\operatorname{tr}(A)\)</span>。</li><li>幂零矩阵：<span class="math inline">\(A^k=0\)</span> 时特征值全为 0，<span class="math inline">\(A\)</span> 不可对角化（除非 <span class="math inline">\(A=0\)</span>）。</li></ul>
+<h3 id="sec-11" class="toc-h3">2.3 矩阵的幂<a class="anchor" href="#sec-11" aria-label="链接"></a></h3>
+<p>常用方法：</p>
+<ol><li><strong>对角化</strong>：若 <span class="math inline">\(A=PDP^{-1}\)</span>，则 <span class="math inline">\(A^n=PD^nP^{-1}\)</span>。</li><li><strong>Cayley-Hamilton</strong>：若特征多项式为 <span class="math inline">\(f(\lambda)\)</span>，则 <span class="math inline">\(f(A)=0\)</span>；可用于降幂。</li><li><strong>拆成可交换的两部分</strong>：如 <span class="math inline">\(A=\lambda E+N\)</span>，<span class="math inline">\(N\)</span> 幂零，则 <span class="math inline">\(A^n=\sum\binom nk\lambda^{n-k}N^k\)</span>。</li><li><strong>秩 1 矩阵</strong>：<span class="math inline">\(A=\alpha\beta^T\)</span>，则 <span class="math inline">\(A^n=(\beta^T\alpha)^{n-1}A\)</span>。</li><li><strong>归纳法/找规律</strong>：算 <span class="math inline">\(A^2,A^3\)</span>，猜 <span class="math inline">\(A^n\)</span>，归纳证明。</li><li><strong>相似标准形（Jordan）</strong>：若不可对角化，用 Jordan 标准形（本课程多可通过拆分解）。</li></ol>
+<h3 id="sec-12" class="toc-h3">2.4 真题例<a class="anchor" href="#sec-12" aria-label="链接"></a></h3>
+<p><strong>例 2.1（2025.1.7 一1）</strong> 三阶矩阵 <span class="math inline">\(A\)</span> 的特征值为 <span class="math inline">\(1,4,-2\)</span>，求 <span class="math inline">\(\det(E+A^*)\)</span>。</p>
+<p>解：<span class="math inline">\(\det A=1\cdot4\cdot(-2)=-8\)</span>。<span class="math inline">\(A^*=\det A\cdot A^{-1}=-8A^{-1}\)</span>，故 <span class="math inline">\(A^*\)</span> 的特征值为 <span class="math inline">\(-8,-2,4\)</span>；<span class="math inline">\(E+A^*\)</span> 的特征值为 <span class="math inline">\(-7,-1,5\)</span>，行列式为 <span class="math inline">\(35\)</span>。</p>
+<p><strong>例 2.2（2025.6.11 一1）</strong> 四阶矩阵 <span class="math inline">\(A\)</span> 的特征值为 <span class="math inline">\(-2,-1,1,3\)</span>，求 <span class="math inline">\(\det(A^{-1}+A^*)\)</span>。</p>
+<p>解：<span class="math inline">\(\det A=6\)</span>，<span class="math inline">\(A^{-1}+A^*=A^{-1}+6A^{-1}=7A^{-1}\)</span>，故行列式为 <span class="math inline">\(7^4\cdot\frac1{6}=\frac{2401}{6}\)</span>。</p>
+<p><strong>例 2.3（2025.6.11 一2）</strong> 构造 <span class="math inline">\(A\in\mathbb R^{2\times2}\)</span> 使 <span class="math inline">\(A^8=E\)</span> 但 <span class="math inline">\(A^4\ne E\)</span>。</p>
+<p>解：取旋转矩阵</p>
+<div class="math-display">\[A=\begin{pmatrix}\cos\frac\pi4&amp;-\sin\frac\pi4\\ \sin\frac\pi4&amp;\cos\frac\pi4\end{pmatrix}
+=\begin{pmatrix}\frac{\sqrt2}{2}&amp;-\frac{\sqrt2}{2}\\ \frac{\sqrt2}{2}&amp;\frac{\sqrt2}{2}\end{pmatrix},\]</div>
+<p>则 <span class="math inline">\(A^8=E\)</span>，而 <span class="math inline">\(A^4=-E\ne E\)</span>。思路：用复数/旋转；也可取 <span class="math inline">\(A^4=-E\)</span> 的矩阵。</p>
+<p><strong>例 2.4（2026.1.7 一1）</strong> 设</p>
+<div class="math-display">\[A=\begin{pmatrix}2&amp;1&amp;0\\1&amp;1&amp;1\\-1&amp;3&amp;1\end{pmatrix},\]</div>
+<p>求 <span class="math inline">\(\det(A^{2025}+A^{2024}+\cdots+A+E_3)\)</span>。先求特征多项式得 <span class="math inline">\((\lambda-2)(\lambda-3)(\lambda+1)\)</span>，特征值为 <span class="math inline">\(2,3,-1\)</span>。设 <span class="math inline">\(f(\lambda)=\sum_{k=0}^{2025}\lambda^k=\frac{\lambda^{2026}-1}{\lambda-1}\)</span>（<span class="math inline">\(\lambda\ne1\)</span>），则 <span class="math inline">\(\det f(A)=f(2)f(3)f(-1)\)</span>。因为 <span class="math inline">\(f(-1)=1-1+\cdots+1-1=0\)</span>（共 2026 项，交错抵消），故行列式为 <span class="math inline">\(0\)</span>。</p>
+<p><strong>例 2.5（2026.6.22 一1）</strong> <span class="math inline">\(A=\begin{pmatrix}1&amp;1&amp;1\\0&amp;2&amp;1\\0&amp;0&amp;1\end{pmatrix}\)</span>，求 <span class="math inline">\(((A^*)^T)^{-1}\)</span>。</p>
+<p>解：<span class="math inline">\(\det A=2\)</span>，<span class="math inline">\(A^*=2A^{-1}\)</span>，故 <span class="math inline">\(((A^*)^T)^{-1}=\frac12A^T=\begin{pmatrix}\frac12&amp;0&amp;0\\ \frac12&amp;1&amp;0\\ \frac12&amp;\frac12&amp;\frac12\end{pmatrix}\)</span>。</p>
+<p><strong>例 2.6（2026.6.22 三）</strong> <span class="math inline">\(A=\begin{pmatrix}-1&amp;3&amp;1\\0&amp;2&amp;-1\\0&amp;0&amp;1\end{pmatrix}\)</span>，求 <span class="math inline">\(A^n\)</span>。</p>
+<p>解：特征值 <span class="math inline">\(-1,2,1\)</span>。可对角化（三个不同特征值），求特征向量后用 <span class="math inline">\(A^n=PD^nP^{-1}\)</span>，得</p>
+<div class="math-display">\[A^n=\begin{pmatrix}
+(-1)^n&amp;2^n-(-1)^n&amp;2-2^n-(-1)^n\\
+0&amp;2^n&amp;1-2^n\\
+0&amp;0&amp;1
+\end{pmatrix}.\]</div>
+<h3 id="sec-13" class="toc-h3">2.5 易错点<a class="anchor" href="#sec-13" aria-label="链接"></a></h3>
+<ul><li><span class="math inline">\(\det(A+B)\ne\det A+\det B\)</span>；<span class="math inline">\(\det(kA)=k^n\det A\)</span>，不要漏 <span class="math inline">\(n\)</span> 次方。</li><li><span class="math inline">\(A^*\)</span> 的公式只在 <span class="math inline">\(A\)</span> 可逆时与 <span class="math inline">\(A^{-1}\)</span> 直接挂钩；不可逆时用 <span class="math inline">\(AA^*=\det A\cdot E\)</span> 和秩的结论。</li><li><span class="math inline">\((AB)^*=B^*A^*\)</span>，顺序不能反。</li><li>分块矩阵求逆/行列式要验证可逆条件；不能直接套 2 阶公式。</li><li>秩不等式方向记错；<span class="math inline">\(r(AB)\)</span> 与 <span class="math inline">\(r(BA)\)</span> 不一定相等。</li><li>矩阵幂用二项式展开时，<span class="math inline">\(A,B\)</span> 必须可交换；否则不能展开。</li><li>求 <span class="math inline">\(A^n\)</span> 时不要只算 <span class="math inline">\(A^2\)</span> 就断言规律，需归纳证明或对角化。</li></ul>
+<h2 id="sec-14" class="toc-h2">3. 线性方程组与向量组<a class="anchor" href="#sec-14" aria-label="链接"></a></h2>
+<h3 id="sec-15" class="toc-h3">3.1 线性方程组<a class="anchor" href="#sec-15" aria-label="链接"></a></h3>
+<p><strong>齐次方程组</strong> <span class="math inline">\(Ax=0\)</span>：</p>
+<ul><li>一定有零解；只有零解 <span class="math inline">\(\Leftrightarrow r(A)=n\)</span>；有非零解 <span class="math inline">\(\Leftrightarrow r(A)&lt;n\)</span>。</li><li>基础解系含 <span class="math inline">\(n-r(A)\)</span> 个线性无关的解；通解为 <span class="math inline">\(c_1\xi_1+\cdots+c_{n-r}\xi_{n-r}\)</span>。</li></ul>
+<p><strong>非齐次方程组</strong> <span class="math inline">\(Ax=b\)</span>：</p>
+<ul><li>有解 <span class="math inline">\(\Leftrightarrow r(A)=r(A,b)\)</span>；唯一解 <span class="math inline">\(\Leftrightarrow r(A)=r(A,b)=n\)</span>；有无穷多解 <span class="math inline">\(\Leftrightarrow r(A)=r(A,b)&lt;n\)</span>。</li><li>通解 = 特解 + 齐次通解。</li><li>解的结构：若 <span class="math inline">\(\eta_1,\eta_2\)</span> 是 <span class="math inline">\(Ax=b\)</span> 的解，则 <span class="math inline">\(\eta_1-\eta_2\)</span> 是 <span class="math inline">\(Ax=0\)</span> 的解；<span class="math inline">\(k\eta_1+(1-k)\eta_2\)</span> 是 <span class="math inline">\(Ax=b\)</span> 的解。</li></ul>
+<p><strong>求解步骤</strong>：写增广矩阵 → 初等行变换化 RREF → 判断秩 → 选自由变量 → 写基础解系/特解 → 写通解。</p>
+<h3 id="sec-16" class="toc-h3">3.2 向量组的线性相关性<a class="anchor" href="#sec-16" aria-label="链接"></a></h3>
+<ul><li>向量组 <span class="math inline">\(\alpha_1,\ldots,\alpha_s\)</span> 线性相关 <span class="math inline">\(\Leftrightarrow\)</span> 存在不全为零的数 <span class="math inline">\(k_i\)</span> 使 <span class="math inline">\(\sum k_i\alpha_i=0\)</span> <span class="math inline">\(\Leftrightarrow\)</span> 齐次方程 <span class="math inline">\((\alpha_1,\ldots,\alpha_s)x=0\)</span> 有非零解。</li><li>线性无关 <span class="math inline">\(\Leftrightarrow\)</span> 齐次方程只有零解 <span class="math inline">\(\Leftrightarrow\)</span> 秩等于向量个数。</li><li>极大线性无关组：向量组的秩 = 极大无关组所含向量个数；其余向量可由极大无关组线性表示。</li><li>若向量组可由另一向量组线性表示，则 <span class="math inline">\(r(\text{前者})\le r(\text{后者})\)</span>。</li><li>矩阵的列秩 = 行秩 = 秩；初等行变换不改变列向量组的线性关系。</li></ul>
+<p><strong>例 3.1（2026.6.22 六）</strong> 设 <span class="math inline">\(\alpha_1=e_1+e_2\)</span>，<span class="math inline">\(\alpha_2=e_1+e_2+e_3+e_4\)</span>，<span class="math inline">\(\alpha_3=e_2+e_3\)</span>，<span class="math inline">\(\alpha_4=e_1+ae_4\)</span>。问 <span class="math inline">\(a\)</span> 取何值时 <span class="math inline">\(\alpha_1,\alpha_2,\alpha_3,\alpha_4\)</span> 不是 <span class="math inline">\(\mathbb R^4\)</span> 的一组基？并求 <span class="math inline">\(a=2\)</span> 时 <span class="math inline">\(e_1+2e_2+3e_3+4e_4\)</span> 用 <span class="math inline">\(\alpha_i\)</span> 的表示。</p>
+<p>解：以坐标向量为列作矩阵</p>
+<div class="math-display">\[P=\begin{pmatrix}1&amp;1&amp;0&amp;1\\1&amp;1&amp;1&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;1&amp;0&amp;a\end{pmatrix},\]</div>
+<p>则 <span class="math inline">\(\det P=1-a\)</span>。故 <span class="math inline">\(a=1\)</span> 时线性相关，不是基；<span class="math inline">\(a\ne1\)</span> 时是基。<span class="math inline">\(a=2\)</span> 时解方程 <span class="math inline">\(Py=(1,2,3,4)^T\)</span>，得表示式（按官方答案整理）：</p>
+<div class="math-display">\[e_1+2e_2+3e_3+4e_4=-\alpha_1+3\alpha_3+2\alpha_4.\]</div>
+<h3 id="sec-17" class="toc-h3">3.3 解空间与正交补<a class="anchor" href="#sec-17" aria-label="链接"></a></h3>
+<ul><li>齐次方程 <span class="math inline">\(Ax=0\)</span> 的解空间 <span class="math inline">\(N(A)\)</span> 的维数为 <span class="math inline">\(n-r(A)\)</span>。</li><li>与向量组 <span class="math inline">\(\alpha_1,\ldots,\alpha_s\)</span> 都正交的向量全体构成 <span class="math inline">\(N(A)\)</span>，其中 <span class="math inline">\(A\)</span> 是以 <span class="math inline">\(\alpha_i^T\)</span> 为行的矩阵。</li><li>对子空间 <span class="math inline">\(W\subseteq\mathbb R^n\)</span>，<span class="math inline">\(W^\perp=\{x\mid x^Tw=0,\ \forall w\in W\}\)</span>；<span class="math inline">\(\dim W+\dim W^\perp=n\)</span>；<span class="math inline">\((W^\perp)^\perp=W\)</span>。</li><li>若 <span class="math inline">\(A\)</span> 为 <span class="math inline">\(m\times n\)</span> 实矩阵，则 <span class="math inline">\(\ker A\perp\operatorname{Im}A^T\)</span>，且 <span class="math inline">\(\ker A\)</span> 与 <span class="math inline">\(\operatorname{Im}A^T\)</span> 互为正交补。</li></ul>
+<p><strong>例 3.2（2026.1.7 一4）</strong> 求 <span class="math inline">\(\begin{pmatrix}1&amp;2&amp;0&amp;1\\2&amp;1&amp;3&amp;2\end{pmatrix}X=0\)</span> 的解空间中与 <span class="math inline">\((1,4,1,2)^T\)</span> 正交的向量。</p>
+<p>解：由前两行得解空间为 <span class="math inline">\(s(-2,1,1,0)^T+t(-1,0,0,1)^T\)</span>。再与 <span class="math inline">\((1,4,1,2)^T\)</span> 正交：</p>
+<div class="math-display">\[(-2s-t)+4s+s+2t=3s+t=0\Rightarrow t=-3s,\]</div>
+<p>故所求为 <span class="math inline">\(k(1,1,1,-3)^T\)</span>（<span class="math inline">\(k\in\mathbb R\)</span>）。</p>
+<p><strong>例 3.3（2025.6.11 一4）</strong> 求 <span class="math inline">\(\mathbb R^4\)</span> 中和 <span class="math inline">\((1,2,0,0)^T,(1,1,-1,1)^T\)</span> 都正交的向量全体构成的空间的一组基。</p>
+<p>解：解齐次方程 <span class="math inline">\(Ax=0\)</span>，<span class="math inline">\(A\)</span> 的两行为上述两个向量，得基础解系</p>
+<div class="math-display">\[\gamma_1=(2,-1,1,0)^T,\qquad \gamma_2=(-2,1,0,1)^T.\]</div>
+<p><strong>例 3.4（2026.1.7 二）</strong> 证明线性方程组 <span class="math inline">\(A^TAX=A^Tb\)</span> 一定有解。</p>
+<p>证明思路：先证 <span class="math inline">\(r(A^TA)=r(A)\)</span>（<span class="math inline">\(\ker A^TA=\ker A\)</span>），再证 <span class="math inline">\(r(A^TA)\le r(A^TA,A^Tb)\le r(A^T)\)</span>，故等号成立；由有解判据得方程组一定有解。也可以从最小二乘法的法方程角度理解。</p>
+<h3 id="sec-18" class="toc-h3">3.4 易错点<a class="anchor" href="#sec-18" aria-label="链接"></a></h3>
+<ul><li>基础解系的个数是 <span class="math inline">\(n-r(A)\)</span>，不是 <span class="math inline">\(m-r(A)\)</span>。</li><li>非齐次方程组通解要写“特解 + 齐次通解”，不要漏特解。</li><li>正交补是“与整个子空间正交”，不是只与基向量正交；但检验时只需与基向量正交。</li><li>求与向量组正交的空间时，矩阵行向量是这些向量；不要写成列向量转置错误。</li><li>用 <span class="math inline">\(r(A^TA)=r(A)\)</span> 时需要实矩阵；复数情形要用共轭转置。</li><li>线性相关/无关的判定与方程组有解/唯一解混淆。</li></ul>
+<h2 id="sec-19" class="toc-h2">4. 线性空间与线性变换<a class="anchor" href="#sec-19" aria-label="链接"></a></h2>
+<h3 id="sec-20" class="toc-h3">4.1 线性空间<a class="anchor" href="#sec-20" aria-label="链接"></a></h3>
+<ul><li>数域 <span class="math inline">\(\mathbb F\)</span> 上的向量空间 <span class="math inline">\(V\)</span>：对加法、数乘封闭，且满足八条运算律。</li><li>子空间：非空，对加法、数乘封闭；判定时验证零向量、加法、数乘即可。</li><li>基：线性无关且能生成 <span class="math inline">\(V\)</span> 的向量组；维数：基所含向量个数。</li><li>坐标：若 <span class="math inline">\(\xi=x_1\alpha_1+\cdots+x_n\alpha_n\)</span>，则 <span class="math inline">\((x_1,\ldots,x_n)^T\)</span> 为 <span class="math inline">\(\xi\)</span> 在基 <span class="math inline">\(\alpha\)</span> 下的坐标。</li><li>基变换与坐标变换：</li></ul>
+<div class="math-display">\[(\beta_1,\ldots,\beta_n)=(\alpha_1,\ldots,\alpha_n)P,\]</div>
+<p>其中 <span class="math inline">\(P\)</span> 为过渡矩阵（从基 <span class="math inline">\(\alpha\)</span> 到基 <span class="math inline">\(\beta\)</span>）。若 <span class="math inline">\(\xi=(\alpha_1,\ldots,\alpha_n)x=(\beta_1,\ldots,\beta_n)y\)</span>，则</p>
+<div class="math-display">\[x=Py,\qquad y=P^{-1}x.\]</div>
+<p><strong>注意方向</strong>：<span class="math inline">\(P\)</span> 的列是 <span class="math inline">\(\beta_i\)</span> 在基 <span class="math inline">\(\alpha\)</span> 下的坐标；从 <span class="math inline">\(\beta\)</span> 到 <span class="math inline">\(\alpha\)</span> 的过渡矩阵是 <span class="math inline">\(P^{-1}\)</span>。</p>
+<figure class="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDQwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQ0MCIgcm9sZT0iaW1nIj48dGl0bGU+5Z+65Y+Y5o2i5LiO5Z2Q5qCHPC90aXRsZT48c3R5bGU+dGV4dHtmb250LWZhbWlseTonTWljcm9zb2Z0IFlhSGVpJywnUGluZ0ZhbmcgU0MnLCdTZWdvZSBVSScsc2Fucy1zZXJpZjtmaWxsOiMxZjI5Mzd9LmF4aXN7c3Ryb2tlOiMzMzQxNTU7c3Ryb2tlLXdpZHRoOjJ9LmdyaWR7c3Ryb2tlOiNlOGVlZjY7c3Ryb2tlLXdpZHRoOjF9Lm11dGVke2ZpbGw6IzY0NzQ4Yn08L3N0eWxlPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDQwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiLz48ZGVmcz48bWFya2VyIGlkPSJhcnIyNTYzZWIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMyNTYzZWIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwNTk2NjkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwNTk2NjkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI3YzNhZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM3YzNhZWQiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkYzI2MjYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkYzI2MjYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkOTc3MDYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkOTc3MDYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIzMzQxNTUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMzMzQxNTUiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI2NDc0OGIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM2NDc0OGIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIxMGI5ODEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMxMGI5ODEiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwZWE1ZTkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwZWE1ZTkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJmNDNmNWUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmNDNmNWUiLz48L21hcmtlcj48L2RlZnM+DQo8bGluZSB4MT0iMTQwLjAiIHkxPSI1MDguMCIgeDI9IjE0MC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iNTQwLjAiIHgyPSI2NTIuMCIgeTI9IjU0MC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iMjIwLjAiIHkxPSI1MDguMCIgeDI9IjIyMC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iNDYwLjAiIHgyPSI2NTIuMCIgeTI9IjQ2MC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iMzAwLjAiIHkxPSI1MDguMCIgeDI9IjMwMC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iMzgwLjAiIHgyPSI2NTIuMCIgeTI9IjM4MC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iMzgwLjAiIHkxPSI1MDguMCIgeDI9IjM4MC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iMzAwLjAiIHgyPSI2NTIuMCIgeTI9IjMwMC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iNDYwLjAiIHkxPSI1MDguMCIgeDI9IjQ2MC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iMjIwLjAiIHgyPSI2NTIuMCIgeTI9IjIyMC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iNTQwLjAiIHkxPSI1MDguMCIgeDI9IjU0MC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iMTQwLjAiIHgyPSI2NTIuMCIgeTI9IjE0MC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iNjIwLjAiIHkxPSI1MDguMCIgeDI9IjYyMC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iNjAuMCIgeDI9IjY1Mi4wIiB5Mj0iNjAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjEwOC4wIiB5MT0iMzAwLjAiIHgyPSI2NjAuMCIgeTI9IjMwMC4wIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FycjY0NzQ4YikiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjM4MC4wIiB5MT0iNTA4LjAiIHgyPSIzODAuMCIgeTI9Ijc2LjAiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYXJyNjQ3NDhiKSIgb3BhY2l0eT0iMS4wIi8+DQo8dGV4dCB4PSI2NTYuMCIgeT0iMjg5LjYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjQwMCIgb3BhY2l0eT0iMS4wIj5lMTwvdGV4dD4NCjx0ZXh0IHg9IjM3Mi4wIiB5PSI4MC4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNDAwIiBvcGFjaXR5PSIxLjAiPmUyPC90ZXh0Pg0KPGxpbmUgeDE9IjM4MC4wIiB5MT0iMzAwLjAiIHgyPSI0OTYuMCIgeTI9IjI3Mi4wIiBzdHJva2U9IiM3YzNhZWQiIHN0cm9rZS13aWR0aD0iMi42IiBtYXJrZXItZW5kPSJ1cmwoI2FycjdjM2FlZCkiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iNTAyLjQiIHk9IjI2NS42IiBmb250LXNpemU9IjE0IiBmaWxsPSIjN2MzYWVkIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+zrExPC90ZXh0Pg0KPGxpbmUgeDE9IjM4MC4wIiB5MT0iMzAwLjAiIHgyPSI0MTYuMCIgeTI9IjE5Mi4wIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMi42IiBtYXJrZXItZW5kPSJ1cmwoI2FycjA1OTY2OSkiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iNDIyLjQiIHk9IjIwOC4wIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDU5NjY5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+zrEyPC90ZXh0Pg0KPGxpbmUgeDE9IjQ5Ni4wIiB5MT0iMjcyLjAiIHgyPSI1MjEuMiIgeTI9IjE5Ni40IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjQxNi4wIiB5MT0iMTkyLjAiIHgyPSI1MjEuMiIgeTI9IjE5Ni40IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjM4MC4wIiB5MT0iMzAwLjAiIHgyPSI1MjEuMiIgeTI9IjE5Ni40IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMi44IiBtYXJrZXItZW5kPSJ1cmwoI2FycmRjMjYyNikiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iNTI5LjIiIHk9IjE4OC40IiBmb250LXNpemU9IjE1IiBmaWxsPSIjZGMyNjI2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+djwvdGV4dD4NCjx0ZXh0IHg9IjQwLjAiIHk9IjY2LjAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMzMzQxNTUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj7lkIzkuIDlkJHph48gdiDlnKjkuI3lkIzln7rkuIvnmoTlnZDmoIfkuI3lkIw8L3RleHQ+DQo8dGV4dCB4PSI0MC4wIiB5PSI5NC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiIG9wYWNpdHk9IjEuMCI+KM6xMSwgzrEyKSA9IChlMSwgZTIpIFDvvIwgIHhfZSA9IFAgeF/OsTwvdGV4dD4NCjx0ZXh0IHg9IjQwLjAiIHk9IjQwMi4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiIG9wYWNpdHk9IjEuMCI+5Zu+5LitIHYgPSAxLjAgzrExICsgMC43IM6xMu+8m+i/h+a4oeefqemYtSBQIOeahOWIl+aYryDOsWkg5Zyo5qCH5YeG5Z+65LiL55qE5Z2Q5qCH44CCPC90ZXh0Pg0KPC9zdmc+" alt="图 4-1 同一向量在不同基下的坐标不同：基变换与过渡矩阵"><figcaption>图 4-1 同一向量在不同基下的坐标不同：基变换与过渡矩阵</figcaption></figure>
+<h3 id="sec-21" class="toc-h3">4.2 常用线性空间与维数<a class="anchor" href="#sec-21" aria-label="链接"></a></h3>
+<ul><li><span class="math inline">\(\mathbb R^n\)</span>：维数 <span class="math inline">\(n\)</span>。</li><li>次数不超过 <span class="math inline">\(n\)</span> 的实系数多项式 <span class="math inline">\(\mathbb R_n[x]\)</span>：基 <span class="math inline">\(1,x,\ldots,x^n\)</span>，维数 <span class="math inline">\(n+1\)</span>。</li><li><span class="math inline">\(m\times n\)</span> 实矩阵空间 <span class="math inline">\(M_{m\times n}(\mathbb R)\)</span>：维数 <span class="math inline">\(mn\)</span>。</li><li>实 <span class="math inline">\(n\)</span> 阶方阵全体 <span class="math inline">\(\mathbb R^{n\times n}\)</span>：维数 <span class="math inline">\(n^2\)</span>。</li><li>迹为零的 <span class="math inline">\(n\)</span> 阶方阵 <span class="math inline">\(sl_n(\mathbb R)=\{A\in\mathbb R^{n\times n}\mid\operatorname{tr}A=0\}\)</span>：维数 <span class="math inline">\(n^2-1\)</span>。一组基：<span class="math inline">\(E_{ij}\ (i\ne j)\)</span> 及 <span class="math inline">\(E_{ii}-E_{nn}\ (i=1,\ldots,n-1)\)</span>。</li><li>实 <span class="math inline">\(n\)</span> 阶上三角矩阵全体 <span class="math inline">\(b_n^+\)</span>：维数 <span class="math inline">\(\frac{n(n+1)}2\)</span>；下三角 <span class="math inline">\(b_n^-\)</span> 同。<span class="math inline">\(b_n^++b_n^-=\mathfrak{gl}_n\)</span>，<span class="math inline">\(b_n^+\cap b_n^-\)</span> 为对角矩阵，维数 <span class="math inline">\(n\)</span>。</li><li>对称矩阵全体：维数 <span class="math inline">\(\frac{n(n+1)}2\)</span>；反对称矩阵全体：维数 <span class="math inline">\(\frac{n(n-1)}2\)</span>。</li><li>子空间的和与交：<span class="math inline">\(\dim(U+V)=\dim U+\dim V-\dim(U\cap V)\)</span>。</li></ul>
+<h3 id="sec-22" class="toc-h3">4.3 线性变换（简）<a class="anchor" href="#sec-22" aria-label="链接"></a></h3>
+<ul><li>线性变换 <span class="math inline">\(T\)</span> 满足 <span class="math inline">\(T(\alpha+\beta)=T\alpha+T\beta\)</span>，<span class="math inline">\(T(k\alpha)=kT\alpha\)</span>。</li><li>核 <span class="math inline">\(\ker T\)</span>、像 <span class="math inline">\(\operatorname{Im}T\)</span>；秩-零化度：<span class="math inline">\(\dim\ker T+\dim\operatorname{Im}T=\dim V\)</span>。</li><li>在线性变换下，矩阵表示依赖基的选择；不同基下的矩阵相似：<span class="math inline">\(B=P^{-1}AP\)</span>。</li><li>本课程试卷更多直接考“基/坐标/过渡矩阵/子空间维数”，线性变换一般以矩阵形式出现；掌握矩阵表示与相似即可。</li></ul>
+<h3 id="sec-23" class="toc-h3">4.4 真题例<a class="anchor" href="#sec-23" aria-label="链接"></a></h3>
+<p><strong>例 4.1（2026.6.22 一4）</strong> 写出 <span class="math inline">\(\cos3x+\cos2x\)</span> 在线性空间 <span class="math inline">\(V=\{c_1+c_2\cos x+c_3\cos^2x+c_4\cos^3x\}\)</span> 的基 <span class="math inline">\(1,\cos x,\cos^2x,\cos^3x\)</span> 下的坐标。</p>
+<p>解：<span class="math inline">\(\cos2x=2\cos^2x-1\)</span>，<span class="math inline">\(\cos3x=4\cos^3x-3\cos x\)</span>，所以</p>
+<div class="math-display">\[\cos3x+\cos2x=-1-3\cos x+2\cos^2x+4\cos^3x,\]</div>
+<p>坐标为 <span class="math inline">\((-1,-3,2,4)^T\)</span>。</p>
+<p><strong>例 4.2（2026.1.7 五）</strong> 求 <span class="math inline">\(sl_2(\mathbb R),sl_3(\mathbb R),sl_n(\mathbb R)\)</span> 的维数。</p>
+<p>解：<span class="math inline">\(\operatorname{tr}A=0\)</span> 是一个非零线性约束，故维数 <span class="math inline">\(n^2-1\)</span>；<span class="math inline">\(sl_2\)</span> 维数 <span class="math inline">\(3\)</span>，<span class="math inline">\(sl_3\)</span> 维数 <span class="math inline">\(8\)</span>。基见 4.2 节。</p>
+<p><strong>例 4.3（2026.1.7 六）</strong> <span class="math inline">\(p_1=x^3,\ p_2=(x-1)^3,\ p_3=(x+1)^3,\ p_4=(x+2)^3\)</span>，问它们是否为 <span class="math inline">\(\mathbb R_3[x]\)</span> 的基？并用它们表示 <span class="math inline">\(1,x,x^2\)</span>。</p>
+<p>方法：取基 <span class="math inline">\(1,x,x^2,x^3\)</span>，写坐标矩阵</p>
+<div class="math-display">\[P=\begin{pmatrix}
+0&amp;-1&amp;1&amp;8\\
+0&amp;3&amp;3&amp;12\\
+0&amp;-3&amp;3&amp;6\\
+1&amp;1&amp;1&amp;1
+\end{pmatrix},\]</div>
+<p><span class="math inline">\(\det P\ne0\)</span>（或行变换看秩为 4），故为基。再解 <span class="math inline">\(P y=(1,0,0,0)^T\)</span> 等，得到 <span class="math inline">\(1,x,x^2\)</span> 的坐标。具体系数按官方答案：例如 <span class="math inline">\(1\)</span> 可表示为 <span class="math inline">\(p_1,p_2,p_3,p_4\)</span> 的组合，计算时只需解同一个系数矩阵、不同右端项。</p>
+<p><strong>例 4.4（2025.1.7 六）</strong> 已知 <span class="math inline">\(\alpha_1=\varepsilon_1+\varepsilon_2+2\varepsilon_3\)</span>，<span class="math inline">\(\alpha_2=-2\varepsilon_1-\varepsilon_3\)</span>，<span class="math inline">\(\alpha_3=2\varepsilon_1-\varepsilon_2+\varepsilon_3\)</span>，求从 <span class="math inline">\(\alpha_1,\alpha_2,\alpha_3\)</span> 到 <span class="math inline">\(\varepsilon_1,\varepsilon_2,\varepsilon_3\)</span> 的过渡矩阵，并把 <span class="math inline">\(3\varepsilon_1+\varepsilon_2-3\varepsilon_3\)</span> 用 <span class="math inline">\(\alpha_i\)</span> 表示。</p>
+<p>方法：先写 <span class="math inline">\((\alpha_1,\alpha_2,\alpha_3)=(\varepsilon_1,\varepsilon_2,\varepsilon_3)P\)</span>，则从 <span class="math inline">\(\alpha\)</span> 到 <span class="math inline">\(\varepsilon\)</span> 的过渡矩阵为 <span class="math inline">\(P^{-1}\)</span>；坐标变换 <span class="math inline">\(x_\varepsilon=P x_\alpha\)</span>。官方答案：<span class="math inline">\(3\varepsilon_1+\varepsilon_2-3\varepsilon_3=-3\alpha_1-7\alpha_2-4\alpha_3\)</span>。</p>
+<p><strong>例 4.5（2025.6.11 六）</strong> 已知从基 <span class="math inline">\(\varepsilon_1,\varepsilon_2,\varepsilon_3\)</span> 到 <span class="math inline">\(\alpha_1,\alpha_2,\alpha_3\)</span> 的过渡矩阵为 <span class="math inline">\(N=\begin{pmatrix}1&amp;-2&amp;0\\0&amp;3&amp;-1\\-1&amp;0&amp;1\end{pmatrix}\)</span>。求反向过渡矩阵 <span class="math inline">\(M=N^{-1}\)</span>；再求使 <span class="math inline">\(a\varepsilon_1+b\varepsilon_2+c\varepsilon_3=a\alpha_1+b\alpha_2+c\alpha_3\)</span> 的 <span class="math inline">\(a,b,c\)</span>。</p>
+<p>方法：由坐标唯一性，左边在基 <span class="math inline">\(\varepsilon\)</span> 下的坐标为 <span class="math inline">\(y=(a,b,c)^T\)</span>，右边在基 <span class="math inline">\(\varepsilon\)</span> 下的坐标为 <span class="math inline">\(Ny\)</span>，故需解 <span class="math inline">\((E-N)y=0\)</span>。因为 <span class="math inline">\(\det(E-N)\ne0\)</span>，只有零解，所以 <span class="math inline">\(a=b=c=0\)</span>。</p>
+<h3 id="sec-24" class="toc-h3">4.5 易错点<a class="anchor" href="#sec-24" aria-label="链接"></a></h3>
+<ul><li>过渡矩阵方向写反：先明确“从哪个基到哪个基”，再写 <span class="math inline">\((\beta)=(\alpha)P\)</span>。</li><li>坐标变换公式写成 <span class="math inline">\(y=Px\)</span>（方向反了）；记住 <span class="math inline">\(x=Py,\ y=P^{-1}x\)</span>。</li><li>验证子空间时忘记验证非空/零向量；只验证加法不验证数乘。</li><li>维数公式：<span class="math inline">\(\mathbb R_n[x]\)</span> 的维数是 <span class="math inline">\(n+1\)</span>，不是 <span class="math inline">\(n\)</span>。</li><li>对角矩阵在上下三角交集中的维数为 <span class="math inline">\(n\)</span>；不要与迹零空间混淆。</li><li>用行列式判断基时，矩阵的列必须是坐标向量（按所选基写）。</li></ul>
+<h2 id="sec-25" class="toc-h2">5. 特征值、特征向量与相似<a class="anchor" href="#sec-25" aria-label="链接"></a></h2>
+<h3 id="sec-26" class="toc-h3">5.1 定义与基本性质<a class="anchor" href="#sec-26" aria-label="链接"></a></h3>
+<ul><li>特征值/特征向量：<span class="math inline">\(A\xi=\lambda\xi\)</span>（<span class="math inline">\(\xi\ne0\)</span>）；<span class="math inline">\(\lambda\)</span> 为特征多项式 <span class="math inline">\(\det(\lambda E-A)=0\)</span> 的根。</li><li>特征多项式：<span class="math inline">\(f(\lambda)=\det(\lambda E-A)=\lambda^n-\operatorname{tr}(A)\lambda^{n-1}+\cdots+(-1)^n\det A\)</span>。</li><li>特征子空间：<span class="math inline">\(V_\lambda=\ker(\lambda E-A)\)</span>；几何重数 <span class="math inline">\(\dim V_\lambda\)</span>；代数重数 = <span class="math inline">\(\lambda\)</span> 在特征多项式中的重数。</li><li>基本关系：<ul><li><span class="math inline">\(\sum\lambda_i=\operatorname{tr}A\)</span>，<span class="math inline">\(\prod\lambda_i=\det A\)</span>；</li><li>不同特征值的特征向量线性无关；</li><li><span class="math inline">\(A\)</span> 可逆 <span class="math inline">\(\Leftrightarrow\)</span> 所有 <span class="math inline">\(\lambda_i\ne0\)</span>；</li><li><span class="math inline">\(A^k\)</span> 的特征值为 <span class="math inline">\(\lambda_i^k\)</span>；<span class="math inline">\(f(A)\)</span> 的特征值为 <span class="math inline">\(f(\lambda_i)\)</span>；</li><li><span class="math inline">\(A^{-1}\)</span> 的特征值为 <span class="math inline">\(1/\lambda_i\)</span>；<span class="math inline">\(A^*\)</span> 的特征值为 <span class="math inline">\(\det A/\lambda_i\)</span>（<span class="math inline">\(A\)</span> 可逆）。</li></ul></li><li>实对称矩阵的特征值全为实数，不同特征值的特征向量正交。</li></ul>
+<p>矩阵不仅是一张数表，也是 <span class="math inline">\(\mathbb R^2\)</span> 或 <span class="math inline">\(\mathbb R^n\)</span> 上的线性变换：网格被拉伸、剪切、旋转或压扁；行列式给出面积/体积的缩放倍数，特征向量则给出变换中方向不变的直线。下图与交互动画可以帮助建立这个几何图像。</p>
+<figure class="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NDAgNDcwIiB3aWR0aD0iOTQwIiBoZWlnaHQ9IjQ3MCIgcm9sZT0iaW1nIj48dGl0bGU+55+p6Zi15L2c5Li65LqM57u057q/5oCn5Y+Y5o2iPC90aXRsZT48c3R5bGU+dGV4dHtmb250LWZhbWlseTonTWljcm9zb2Z0IFlhSGVpJywnUGluZ0ZhbmcgU0MnLCdTZWdvZSBVSScsc2Fucy1zZXJpZjtmaWxsOiMxZjI5Mzd9LmF4aXN7c3Ryb2tlOiMzMzQxNTU7c3Ryb2tlLXdpZHRoOjJ9LmdyaWR7c3Ryb2tlOiNlOGVlZjY7c3Ryb2tlLXdpZHRoOjF9Lm11dGVke2ZpbGw6IzY0NzQ4Yn08L3N0eWxlPjxyZWN0IHdpZHRoPSI5NDAiIGhlaWdodD0iNDcwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiLz48ZGVmcz48bWFya2VyIGlkPSJhcnIyNTYzZWIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMyNTYzZWIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwNTk2NjkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwNTk2NjkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI3YzNhZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM3YzNhZWQiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkYzI2MjYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkYzI2MjYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkOTc3MDYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkOTc3MDYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIzMzQxNTUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMzMzQxNTUiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI2NDc0OGIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM2NDc0OGIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIxMGI5ODEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMxMGI5ODEiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwZWE1ZTkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwZWE1ZTkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJmNDNmNWUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmNDNmNWUiLz48L21hcmtlcj48L2RlZnM+DQo8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSI0NDAiIGhlaWdodD0iNDMwIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIyMzguMCIgeT0iNDguMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzMzNDE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj7ljp/nvZHmoLw8L3RleHQ+DQo8cmVjdCB4PSI0ODIiIHk9IjE4IiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQzMCIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNzAyLjAiIHk9IjQ4LjAiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiMzMzQxNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+5LmY5LulIEEg5ZCO55qE572R5qC8PC90ZXh0Pg0KPGxpbmUgeDE9IjE1Mi4wIiB5MT0iMzE2LjAiIHgyPSIxNTIuMCIgeTI9IjE0NC4wIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iMTk1LjAiIHkxPSIzMTYuMCIgeDI9IjE5NS4wIiB5Mj0iMTQ0LjAiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSIyMzguMCIgeTE9IjMxNi4wIiB4Mj0iMjM4LjAiIHkyPSIxNDQuMCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjI4MS4wIiB5MT0iMzE2LjAiIHgyPSIyODEuMCIgeTI9IjE0NC4wIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iMzI0LjAiIHkxPSIzMTYuMCIgeDI9IjMyNC4wIiB5Mj0iMTQ0LjAiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSIxNTIuMCIgeTE9IjMxNi4wIiB4Mj0iMzI0LjAiIHkyPSIzMTYuMCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjE1Mi4wIiB5MT0iMjczLjAiIHgyPSIzMjQuMCIgeTI9IjI3My4wIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iMTUyLjAiIHkxPSIyMzAuMCIgeDI9IjMyNC4wIiB5Mj0iMjMwLjAiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSIxNTIuMCIgeTE9IjE4Ny4wIiB4Mj0iMzI0LjAiIHkyPSIxODcuMCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjE1Mi4wIiB5MT0iMTQ0LjAiIHgyPSIzMjQuMCIgeTI9IjE0NC4wIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz4NCjxwb2x5Z29uIHBvaW50cz0iMjM4LjAsMjMwLjAgMjgxLjAsMjMwLjAgMjgxLjAsMTg3LjAgMjM4LjAsMTg3LjAiIGZpbGw9IiMyNTYzZWIiIG9wYWNpdHk9IjAuMTQiLz4NCjxwb2x5Z29uIHBvaW50cz0iMjM4LjAsMjMwLjAgMjgxLjAsMjMwLjAgMjgxLjAsMTg3LjAgMjM4LjAsMTg3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4NCjxsaW5lIHgxPSI2MTYuMCIgeTE9IjMxNi4wIiB4Mj0iNjE2LjAiIHkyPSIxNDQuMCIgc3Ryb2tlPSIjZjFmNWY5IiBzdHJva2Utd2lkdGg9IjEuMCIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjY1OS4wIiB5MT0iMzE2LjAiIHgyPSI2NTkuMCIgeTI9IjE0NC4wIiBzdHJva2U9IiNmMWY1ZjkiIHN0cm9rZS13aWR0aD0iMS4wIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNzAyLjAiIHkxPSIzMTYuMCIgeDI9IjcwMi4wIiB5Mj0iMTQ0LjAiIHN0cm9rZT0iI2YxZjVmOSIgc3Ryb2tlLXdpZHRoPSIxLjAiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI3NDUuMCIgeTE9IjMxNi4wIiB4Mj0iNzQ1LjAiIHkyPSIxNDQuMCIgc3Ryb2tlPSIjZjFmNWY5IiBzdHJva2Utd2lkdGg9IjEuMCIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9Ijc4OC4wIiB5MT0iMzE2LjAiIHgyPSI3ODguMCIgeTI9IjE0NC4wIiBzdHJva2U9IiNmMWY1ZjkiIHN0cm9rZS13aWR0aD0iMS4wIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNjE2LjAiIHkxPSIzMTYuMCIgeDI9Ijc4OC4wIiB5Mj0iMzE2LjAiIHN0cm9rZT0iI2YxZjVmOSIgc3Ryb2tlLXdpZHRoPSIxLjAiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI2MTYuMCIgeTE9IjI3My4wIiB4Mj0iNzg4LjAiIHkyPSIyNzMuMCIgc3Ryb2tlPSIjZjFmNWY5IiBzdHJva2Utd2lkdGg9IjEuMCIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjYxNi4wIiB5MT0iMjMwLjAiIHgyPSI3ODguMCIgeTI9IjIzMC4wIiBzdHJva2U9IiNmMWY1ZjkiIHN0cm9rZS13aWR0aD0iMS4wIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNjE2LjAiIHkxPSIxODcuMCIgeDI9Ijc4OC4wIiB5Mj0iMTg3LjAiIHN0cm9rZT0iI2YxZjVmOSIgc3Ryb2tlLXdpZHRoPSIxLjAiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI2MTYuMCIgeTE9IjE0NC4wIiB4Mj0iNzg4LjAiIHkyPSIxNDQuMCIgc3Ryb2tlPSIjZjFmNWY5IiBzdHJva2Utd2lkdGg9IjEuMCIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iNTMwLjAiIHkxPSIzNDEuOCIgeDI9IjYzMy4yIiB5Mj0iMTUyLjYiIHN0cm9rZT0iI2RkZDZmZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI1OTAuMiIgeTE9IjMzMy4yIiB4Mj0iNjkzLjQiIHkyPSIxNDQuMCIgc3Ryb2tlPSIjZGRkNmZlIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjY1MC40IiB5MT0iMzI0LjYiIHgyPSI3NTMuNiIgeTI9IjEzNS40IiBzdHJva2U9IiNkZGQ2ZmUiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNzEwLjYiIHkxPSIzMTYuMCIgeDI9IjgxMy44IiB5Mj0iMTI2LjgiIHN0cm9rZT0iI2RkZDZmZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI3NzAuOCIgeTE9IjMwNy40IiB4Mj0iODc0LjAiIHkyPSIxMTguMiIgc3Ryb2tlPSIjZGRkNmZlIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjUzMC4wIiB5MT0iMzQxLjgiIHgyPSI3NzAuOCIgeTI9IjMwNy40IiBzdHJva2U9IiNkZGQ2ZmUiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNTU1LjgiIHkxPSIyOTQuNSIgeDI9Ijc5Ni42IiB5Mj0iMjYwLjEiIHN0cm9rZT0iI2RkZDZmZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPjxsaW5lIHgxPSI1ODEuNiIgeTE9IjI0Ny4yIiB4Mj0iODIyLjQiIHkyPSIyMTIuOCIgc3Ryb2tlPSIjZGRkNmZlIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMS4wIi8+PGxpbmUgeDE9IjYwNy40IiB5MT0iMTk5LjkiIHgyPSI4NDguMiIgeTI9IjE2NS41IiBzdHJva2U9IiNkZGQ2ZmUiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIxLjAiLz48bGluZSB4MT0iNjMzLjIiIHkxPSIxNTIuNiIgeDI9Ijg3NC4wIiB5Mj0iMTE4LjIiIHN0cm9rZT0iI2RkZDZmZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIG9wYWNpdHk9IjEuMCIvPg0KPHBvbHlnb24gcG9pbnRzPSI3MDIuMCwyMzAuMCA3NjIuMiwyMjEuNCA3ODguMCwxNzQuMSA3MjcuOCwxODIuNyIgZmlsbD0iIzdjM2FlZCIgb3BhY2l0eT0iMC4xOCIvPg0KPHBvbHlnb24gcG9pbnRzPSI3MDIuMCwyMzAuMCA3NjIuMiwyMjEuNCA3ODguMCwxNzQuMSA3MjcuOCwxODIuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2MzYWVkIiBzdHJva2Utd2lkdGg9IjIuMiIvPg0KPGxpbmUgeDE9IjIzOC4wIiB5MT0iMjMwLjAiIHgyPSIyODEuMCIgeTI9IjIzMC4wIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2FycmRjMjYyNikiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iMjg3LjAiIHk9IjIyNC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjZGMyNjI2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+ZTE8L3RleHQ+DQo8bGluZSB4MT0iMjM4LjAiIHkxPSIyMzAuMCIgeDI9IjIzOC4wIiB5Mj0iMTg3LjAiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjYXJyMjU2M2ViKSIgb3BhY2l0eT0iMS4wIi8+DQo8dGV4dCB4PSIyNDQuMCIgeT0iMTgxLjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMyNTYzZWIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj5lMjwvdGV4dD4NCjxsaW5lIHgxPSI3MDIuMCIgeTE9IjIzMC4wIiB4Mj0iNzYyLjIiIHkyPSIyMjEuNCIgc3Ryb2tlPSIjZGMyNjI2IiBzdHJva2Utd2lkdGg9IjIuNiIgbWFya2VyLWVuZD0idXJsKCNhcnJkYzI2MjYpIiBvcGFjaXR5PSIxLjAiLz4NCjx0ZXh0IHg9Ijc2OC4yIiB5PSIyMTUuNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2RjMjYyNiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNzAwIiBvcGFjaXR5PSIxLjAiPkFlMTwvdGV4dD4NCjxsaW5lIHgxPSI3MDIuMCIgeTE9IjIzMC4wIiB4Mj0iNzI3LjgiIHkyPSIxODIuNyIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjIuNiIgbWFya2VyLWVuZD0idXJsKCNhcnIyNTYzZWIpIiBvcGFjaXR5PSIxLjAiLz4NCjx0ZXh0IHg9IjczMy44IiB5PSIxNzYuNyIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzI1NjNlYiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNzAwIiBvcGFjaXR5PSIxLjAiPkFlMjwvdGV4dD4NCjx0ZXh0IHg9IjcwMi4wIiB5PSI0NTAuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzdjM2FlZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj5kZXQgQSA9IDEuNDLvvJrpnaLnp6/mlL7lpKfliLAgMS40MiDlgI08L3RleHQ+DQo8dGV4dCB4PSIyMzguMCIgeT0iNDUwLjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM2NDc0OGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI0MDAiIG9wYWNpdHk9IjEuMCI+5Y2V5L2N5q2j5pa55b2iPC90ZXh0Pg0KPC9zdmc+" alt="图 5-1 矩阵 A 对二维网格的作用：面积缩放因子为 |det A|"><figcaption>图 5-1 矩阵 A 对二维网格的作用：面积缩放因子为 |det A|</figcaption></figure>
+<blockquote><p><strong>交互动画（HTML 版）</strong>：在“拉伸、剪切、旋转、反射、奇异”矩阵之间切换，拖动 t 观察平面网格如何连续变形，以及特征方向是否保持。</p></blockquote>
+<div class="anim-card">
+  <div class="anim-head">
+    <div class="anim-title">交互动画：矩阵作为二维线性变换</div>
+    <span class="anim-tag">选择矩阵 / 播放</span>
+  </div>
+  <div class="anim-body">
+    <div class="anim-stage"><canvas id="laTransformCanvas" width="900" height="430"></canvas></div>
+    <div class="anim-controls">
+      <label>矩阵
+        <select id="laPreset">
+          <option value="stretch">拉伸 diag(1.6, 0.7)</option>
+          <option value="shear">剪切 [[1,1],[0,1]]</option>
+          <option value="rotate">旋转 45°</option>
+          <option value="reflect">反射 [[1,0],[0,-1]]</option>
+          <option value="singular">奇异 [[1,2],[2,4]]</option>
+        </select>
+      </label>
+      <button id="laPlay" type="button">暂停</button>
+      <button id="laReset" type="button" class="ghost">重置</button>
+      <label>t <input id="laT" type="range" min="0" max="100" step="1" value="0"><span class="anim-readout" id="laTVal">0.00</span></label>
+      <span class="anim-readout" id="laMatrixInfo"></span>
+    </div>
+    <div class="anim-note">浅灰：原网格；紫色：变换后的网格。红/蓝箭头是变换后的 e1、e2；虚线是 A 的实特征方向（若存在）。观察行列式与面积缩放、奇异矩阵把平面压到一条线上的现象。</div>
+  </div>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById('laTransformCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var preset = document.getElementById('laPreset');
+  var playBtn = document.getElementById('laPlay');
+  var resetBtn = document.getElementById('laReset');
+  var tInput = document.getElementById('laT');
+  var tVal = document.getElementById('laTVal');
+  var info = document.getElementById('laMatrixInfo');
+  var W = canvas.width, H = canvas.height;
+  var presets = {
+    stretch: { A: [[1.6, 0], [0, 0.7]], name: '拉伸' },
+    shear: { A: [[1, 1], [0, 1]], name: '剪切' },
+    rotate: { A: [[Math.cos(Math.PI / 4), -Math.sin(Math.PI / 4)], [Math.sin(Math.PI / 4), Math.cos(Math.PI / 4)]], name: '旋转 45°' },
+    reflect: { A: [[1, 0], [0, -1]], name: '反射' },
+    singular: { A: [[1, 2], [2, 4]], name: '奇异' }
+  };
+  var key = 'stretch', A = presets[key].A;
+  var t = 0, playing = true, dir = 1, last = null;
+  var cx = 450, cy = 225, scale = 38;
+
+  function matMul(M, v) {
+    return [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1]];
+  }
+  function interp(t) {
+    return [[1 - t + t * A[0][0], t * A[0][1]], [t * A[1][0], 1 - t + t * A[1][1]]];
+  }
+  function toScreen(M, v) {
+    var q = matMul(M, v);
+    return [cx + q[0] * scale, cy - q[1] * scale];
+  }
+  function lineSeg(a, b, color, width, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1.2;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function arrow(x1, y1, x2, y2, color, width) {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    var ang = Math.atan2(y2 - y1, x2 - x1), h = 8;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - h * Math.cos(ang - 0.45), y2 - h * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - h * Math.cos(ang + 0.45), y2 - h * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+  }
+  function eigen(A) {
+    var tr = A[0][0] + A[1][1], det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+    var disc = tr * tr - 4 * det;
+    if (disc < -1e-9) return { real: false };
+    var l1 = (tr + Math.sqrt(Math.max(0, disc))) / 2;
+    var l2 = (tr - Math.sqrt(Math.max(0, disc))) / 2;
+    function vec(l) {
+      var a = A[0][0] - l, b = A[0][1];
+      if (Math.abs(b) > 1e-9) return [b, l - A[0][0]];
+      if (Math.abs(a) > 1e-9) return [0, 1];
+      return [1, 0];
+    }
+    var v1 = vec(l1), v2 = vec(l2);
+    if (disc < 1e-9) v2 = null;
+    return { real: true, l1: l1, l2: l2, v1: v1, v2: v2 };
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    var M = interp(t);
+    // original grid
+    for (var k = -4; k <= 4; k++) {
+      lineSeg(toScreen([[1, 0], [0, 1]], [k, -4]), toScreen([[1, 0], [0, 1]], [k, 4]), '#eef2f7', 1);
+      lineSeg(toScreen([[1, 0], [0, 1]], [-4, k]), toScreen([[1, 0], [0, 1]], [4, k]), '#eef2f7', 1);
+    }
+    // transformed grid
+    for (var k2 = -4; k2 <= 4; k2++) {
+      lineSeg(toScreen(M, [k2, -4]), toScreen(M, [k2, 4]), '#c4b5fd', 1.25);
+      lineSeg(toScreen(M, [-4, k2]), toScreen(M, [4, k2]), '#c4b5fd', 1.25);
+    }
+    // transformed unit square
+    var sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (v) { return toScreen(M, v); });
+    ctx.fillStyle = 'rgba(124,58,237,.16)';
+    ctx.beginPath(); ctx.moveTo(sq[0][0], sq[0][1]);
+    for (var i = 1; i < sq.length; i++) ctx.lineTo(sq[i][0], sq[i][1]);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2; ctx.stroke();
+    // transformed basis vectors
+    var o = toScreen(M, [0, 0]);
+    var e1 = toScreen(M, [1, 0]), e2 = toScreen(M, [0, 1]);
+    arrow(o[0], o[1], e1[0], e1[1], '#dc2626', 2.4);
+    arrow(o[0], o[1], e2[0], e2[1], '#2563eb', 2.4);
+    ctx.fillStyle = '#dc2626'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+    ctx.fillText('Ae1', e1[0] + 6, e1[1] - 6);
+    ctx.fillStyle = '#2563eb'; ctx.fillText('Ae2', e2[0] + 6, e2[1] - 6);
+
+    // eigenvectors of A
+    var eg = eigen(A);
+    if (eg.real) {
+      var alpha = Math.min(1, t * 1.4);
+      ctx.globalAlpha = alpha;
+      var vecs = [[eg.v1, eg.l1]];
+      if (eg.v2) vecs.push([eg.v2, eg.l2]);
+      vecs.forEach(function (pair) {
+        var v = pair[0], lam = pair[1];
+        var L = 6 / Math.hypot(v[0], v[1]);
+        var p1 = toScreen(M, [-v[0] * L, -v[1] * L]), p2 = toScreen(M, [v[0] * L, v[1] * L]);
+        lineSeg(p1, p2, '#0f172a', 1.3, [7, 5]);
+        ctx.fillStyle = '#0f172a'; ctx.font = '12px "Microsoft YaHei", sans-serif';
+        var pp = toScreen(M, [v[0] * L * 0.75, v[1] * L * 0.75]);
+        ctx.fillText('λ=' + lam.toFixed(2), pp[0] + 6, pp[1] - 6);
+      });
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = '#64748b'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('该矩阵无实特征方向（旋转）', 30, 60);
+    }
+    // determinant text
+    ctx.fillStyle = '#334155'; ctx.font = '14px "Microsoft YaHei", sans-serif';
+    ctx.fillText('A = [[' + A[0][0].toFixed(2) + ', ' + A[0][1].toFixed(2) + '], [' + A[1][0].toFixed(2) + ', ' + A[1][1].toFixed(2) + ']]', 30, 36);
+    var det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+    ctx.fillText('det(M(t)) = ' + det.toFixed(3), 30, H - 22);
+  }
+
+  function updateInfo() {
+    var det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+    var eg = eigen(A);
+    var s = 'det A = ' + det.toFixed(3);
+    if (eg.real) {
+      s += '；λ = ' + eg.l1.toFixed(2) + (eg.v2 ? ', ' + eg.l2.toFixed(2) : '（重根）');
+    } else {
+      s += '；无实特征值';
+    }
+    info.textContent = s;
+  }
+
+  function loop(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    if (playing) {
+      t += dir * dt * 0.45;
+      if (t >= 1) { t = 1; dir = -1; }
+      if (t <= 0) { t = 0; dir = 1; }
+      tInput.value = String(Math.round(t * 100));
+      tVal.textContent = t.toFixed(2);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  preset.addEventListener('change', function () {
+    key = preset.value; A = presets[key].A;
+    t = 0; dir = 1; playing = true; playBtn.textContent = '暂停';
+    tInput.value = '0'; tVal.textContent = '0.00';
+    updateInfo();
+  });
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? '暂停' : '播放';
+  });
+  resetBtn.addEventListener('click', function () {
+    t = 0; dir = 1; tInput.value = '0'; tVal.textContent = '0.00';
+    playing = false; playBtn.textContent = '播放';
+  });
+  tInput.addEventListener('input', function () {
+    t = Number(tInput.value) / 100;
+    tVal.textContent = t.toFixed(2);
+    playing = false; playBtn.textContent = '播放';
+  });
+  updateInfo();
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<h3 id="sec-27" class="toc-h3">5.2 相似与对角化<a class="anchor" href="#sec-27" aria-label="链接"></a></h3>
+<ul><li>相似：<span class="math inline">\(B=P^{-1}AP\)</span>。相似矩阵有相同的特征多项式、特征值、迹、行列式、秩；相同特征值不一定相似。</li><li>可对角化判据：<ol><li>有 <span class="math inline">\(n\)</span> 个线性无关的特征向量；</li><li>每个特征值的几何重数 = 代数重数；</li><li>有 <span class="math inline">\(n\)</span> 个不同特征值（充分条件）。</li></ol></li><li>若 <span class="math inline">\(A=PDP^{-1}\)</span>，则 <span class="math inline">\(A^k=PD^kP^{-1}\)</span>，<span class="math inline">\(f(A)=Pf(D)P^{-1}\)</span>。</li><li>实对称矩阵：一定存在正交矩阵 <span class="math inline">\(Q\)</span> 使 <span class="math inline">\(Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)</span>；求法：求特征值 → 求特征向量 → 同一特征值的特征向量正交化 → 单位化 → 拼成正交矩阵。</li><li>不可对角化时：用 Jordan 标准形；本课程常见题型是“判断能否对角化”，或利用相似标准形处理幂。</li></ul>
+<h3 id="sec-28" class="toc-h3">5.3 真题例<a class="anchor" href="#sec-28" aria-label="链接"></a></h3>
+<p><strong>例 5.1（2025.1.7 二）</strong> 判断</p>
+<div class="math-display">\[A=\begin{pmatrix}1&amp;1&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2\end{pmatrix},\qquad
+B=\begin{pmatrix}1&amp;1&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{pmatrix}\]</div>
+<p>是否相似；若相似，求可逆矩阵 <span class="math inline">\(P\)</span> 使 <span class="math inline">\(P^{-1}AP=B\)</span>。</p>
+<p>解：两者特征值都是 <span class="math inline">\(1,1,2\)</span>。对 <span class="math inline">\(A\)</span>，<span class="math inline">\(\lambda=1\)</span> 的几何重数为 <span class="math inline">\(3-r(E-A)=3-2=1&lt;2\)</span>，故 <span class="math inline">\(A\)</span> 不可对角化；对 <span class="math inline">\(B\)</span>，<span class="math inline">\(\lambda=1\)</span> 的几何重数为 <span class="math inline">\(3-r(E-B)=3-1=2\)</span>，故 <span class="math inline">\(B\)</span> 可对角化。相似矩阵的对角化性质相同，故 <span class="math inline">\(A,B\)</span> 不相似。也可用“若 <span class="math inline">\(P^{-1}AP=B\)</span>，则 <span class="math inline">\(A\)</span> 的线性无关特征向量个数应与 <span class="math inline">\(B\)</span> 相同”反证。</p>
+<p><strong>例 5.2（2026.1.7 三）</strong> 设</p>
+<div class="math-display">\[A=\begin{pmatrix}3&amp;1&amp;0&amp;1\\-1&amp;5&amp;4&amp;1\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;4\end{pmatrix},\]</div>
+<p>求特征值、特征向量，判断是否可对角化。</p>
+<p>解：<span class="math inline">\(\det(\lambda E-A)=(\lambda-2)(\lambda-4)^3\)</span>，特征值 <span class="math inline">\(2\)</span>（一重）、<span class="math inline">\(4\)</span>（三重）。<span class="math inline">\(\lambda=2\)</span> 时 <span class="math inline">\(2E-A\)</span> 的秩为 3，几何重数 <span class="math inline">\(1\)</span>；<span class="math inline">\(\lambda=4\)</span> 时 <span class="math inline">\(4E-A\)</span> 的秩为 2，几何重数 <span class="math inline">\(2&lt;3\)</span>。因此只有 3 个线性无关特征向量，不可对角化。</p>
+<p><strong>例 5.3（2025.6.11 二）</strong> 求 <span class="math inline">\(A^n\)</span>（<span class="math inline">\(A\)</span> 为具体三阶矩阵）。先求特征值 <span class="math inline">\(\lambda=0,2,4\)</span>，对应特征向量 <span class="math inline">\(\alpha_1=(-1,1,1)^T\)</span>，<span class="math inline">\(\alpha_2=(1,1,-1)^T\)</span>，<span class="math inline">\(\alpha_3=(1,-1,1)^T\)</span>，令 <span class="math inline">\(P=(\alpha_1,\alpha_2,\alpha_3)\)</span>，则</p>
+<div class="math-display">\[A^n=P\operatorname{diag}(0,2^n,4^n)P^{-1}.\]</div>
+<p><strong>例 5.4（2025.1.7 五）</strong> 设 <span class="math inline">\(A\)</span> 为正交矩阵，证明若 <span class="math inline">\(\det A=-1\)</span>，则 <span class="math inline">\(-1\)</span> 为 <span class="math inline">\(A\)</span> 的特征值。</p>
+<p>证明：<span class="math inline">\(A\)</span> 正交，<span class="math inline">\(AA^T=E\)</span>。于是</p>
+<div class="math-display">\[\det(E+A)=\det(A A^T+A)=\det A\cdot\det(A^T+E)=-\det(E+A),\]</div>
+<p>故 <span class="math inline">\(\det(E+A)=0\)</span>，即 <span class="math inline">\(\det(-E-A)=(-1)^n\det(E+A)=0\)</span>，所以 <span class="math inline">\(\lambda=-1\)</span> 是特征值。</p>
+<p><strong>例 5.5（2025.6.11 五）</strong> 证明：若一个正交矩阵同时是上三角矩阵，则该矩阵是对角线上为 <span class="math inline">\(\pm1\)</span> 的对角矩阵。</p>
+<p>证明思路：设 <span class="math inline">\(A\)</span> 上三角且正交。则 <span class="math inline">\(A^{-1}=A^T\)</span>。上三角矩阵的逆仍是上三角，而 <span class="math inline">\(A^T\)</span> 是下三角；一个矩阵既上三角又下三角，只能是对角矩阵。再由 <span class="math inline">\(AA^T=E\)</span> 得对角元平方为 1，即对角元 <span class="math inline">\(\pm1\)</span>。</p>
+<p><strong>例 5.6（2026.6.22 七）</strong> 设 <span class="math inline">\(A\in\mathbb R^{n\times n}\)</span> 是对称正交矩阵。证明：(1) 特征值只有 <span class="math inline">\(1\)</span> 和 <span class="math inline">\(-1\)</span>；(2) 存在两两正交的单位向量 <span class="math inline">\(\beta_1,\ldots,\beta_r,\gamma_1,\ldots,\gamma_{n-r}\)</span> 使 <span class="math inline">\(A\beta_i=\beta_i\)</span>，<span class="math inline">\(A\gamma_j=-\gamma_j\)</span>；(3) 当 <span class="math inline">\(-1\)</span> 的特征值重数为 <span class="math inline">\(s\)</span> 时，存在两两正交的单位向量 <span class="math inline">\(\gamma_1,\ldots,\gamma_s\)</span>，令 <span class="math inline">\(G=(\gamma_1,\ldots,\gamma_s)\)</span>，则 <span class="math inline">\(A=E-2GG^T\)</span>。</p>
+<p>证明要点：</p>
+<ul><li>(1) <span class="math inline">\(A^T A=E\)</span> 且 <span class="math inline">\(A\)</span> 对称，故 <span class="math inline">\(A^2=E\)</span>，特征值满足 <span class="math inline">\(\lambda^2=1\)</span>；又 <span class="math inline">\(A\)</span> 实对称，特征值为实数，故 <span class="math inline">\(\lambda=\pm1\)</span>。</li><li>(2) 实对称矩阵正交对角化，<span class="math inline">\(A=Q\operatorname{diag}(E_r,-E_s)Q^T\)</span>；取 <span class="math inline">\(Q\)</span> 的列向量即得。</li><li>(3) 取 <span class="math inline">\(-1\)</span> 对应的标准正交特征向量组成 <span class="math inline">\(G\)</span>，则 <span class="math inline">\(G^TG=E_s\)</span>，<span class="math inline">\(A\)</span> 在 <span class="math inline">\(E\)</span> 特征空间上为 <span class="math inline">\(I\)</span>、在 <span class="math inline">\(-1\)</span> 特征空间上为 <span class="math inline">\(-I\)</span>，故 <span class="math inline">\(A=E-2GG^T\)</span>。</li></ul>
+<h3 id="sec-29" class="toc-h3">5.4 易错点<a class="anchor" href="#sec-29" aria-label="链接"></a></h3>
+<ul><li>代数重数与几何重数混淆；判断可对角化要逐特征值比较。</li><li>两个矩阵特征值相同、行列式相同、迹相同，不能直接断言相似；还要看 Jordan 结构/可对角化。</li><li>求特征向量时忘记“非零”；特征向量可以乘任意非零常数。</li><li>实对称矩阵不同特征值的特征向量已正交，但同一特征值的多个特征向量需要再正交化。</li><li>正交矩阵的特征值不一定全是实数；实正交矩阵的复特征值成共轭对，实特征值只有 <span class="math inline">\(\pm1\)</span>。</li><li>用 <span class="math inline">\(A^*\)</span> 的特征值 <span class="math inline">\(\det A/\lambda\)</span> 时必须 <span class="math inline">\(A\)</span> 可逆。</li><li>求 <span class="math inline">\(A^n\)</span> 时若 <span class="math inline">\(A\)</span> 不可对角化，不能写 <span class="math inline">\(PD^nP^{-1}\)</span>，要另找规律/Jordan 标准形。</li></ul>
+<h2 id="sec-30" class="toc-h2">6. 内积空间与正交变换<a class="anchor" href="#sec-30" aria-label="链接"></a></h2>
+<h3 id="sec-31" class="toc-h3">6.1 内积与正交<a class="anchor" href="#sec-31" aria-label="链接"></a></h3>
+<ul><li>实内积：<span class="math inline">\((\alpha,\beta)=\alpha^T\beta\)</span>；对称、线性、正定。</li><li>范数：<span class="math inline">\(\lVert\alpha\rVert=\sqrt{(\alpha,\alpha)}\)</span>；Cauchy-Schwarz：<span class="math inline">\(\lvert(\alpha,\beta)\rvert\le\lVert\alpha\rVert\lVert\beta\rVert\)</span>。</li><li>正交：<span class="math inline">\((\alpha,\beta)=0\)</span>；正交向量组线性无关；标准正交组：两两正交且长度为 1。</li><li>正交补：<span class="math inline">\(W^\perp=\{x\mid(x,w)=0,\ \forall w\in W\}\)</span>；<span class="math inline">\(\dim W+\dim W^\perp=n\)</span>。</li><li>投影：若 <span class="math inline">\(\alpha_1,\ldots,\alpha_r\)</span> 是 <span class="math inline">\(W\)</span> 的标准正交基，则 <span class="math inline">\(\operatorname{proj}_W y=\sum_{i=1}^r(y,\alpha_i)\alpha_i\)</span>。</li><li>若 <span class="math inline">\(A\)</span> 列满秩，投影矩阵为 <span class="math inline">\(P=A(A^TA)^{-1}A^T\)</span>；<span class="math inline">\(P^2=P\)</span>，<span class="math inline">\(P^T=P\)</span>。</li></ul>
+<h3 id="sec-32" class="toc-h3">6.2 Gram-Schmidt 正交化<a class="anchor" href="#sec-32" aria-label="链接"></a></h3>
+<p>给定线性无关向量组 <span class="math inline">\(\alpha_1,\ldots,\alpha_r\)</span>：</p>
+<div class="math-display">\[\beta_1=\alpha_1,\]</div>
+<div class="math-display">\[\beta_k=\alpha_k-\sum_{j=1}^{k-1}\frac{(\alpha_k,\beta_j)}{(\beta_j,\beta_j)}\beta_j,\qquad k=2,\ldots,r.\]</div>
+<p>再单位化：<span class="math inline">\(\gamma_k=\beta_k/\lVert\beta_k\rVert\)</span>。</p>
+<figure class="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDMwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzMCIgcm9sZT0iaW1nIj48dGl0bGU+R3JhbS1TY2htaWR0IOato+S6pOWMljwvdGl0bGU+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J01pY3Jvc29mdCBZYUhlaScsJ1BpbmdGYW5nIFNDJywnU2Vnb2UgVUknLHNhbnMtc2VyaWY7ZmlsbDojMWYyOTM3fS5heGlze3N0cm9rZTojMzM0MTU1O3N0cm9rZS13aWR0aDoyfS5ncmlke3N0cm9rZTojZThlZWY2O3N0cm9rZS13aWR0aDoxfS5tdXRlZHtmaWxsOiM2NDc0OGJ9PC9zdHlsZT48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzMCIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iYXJyMjU2M2ViIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMjU2M2ViIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyMDU5NjY5IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMDU5NjY5Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyN2MzYWVkIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjN2MzYWVkIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyZGMyNjI2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZGMyNjI2Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyZDk3NzA2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZDk3NzA2Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyMzM0MTU1IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMzM0MTU1Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyNjQ3NDhiIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjNjQ3NDhiIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyMTBiOTgxIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMTBiOTgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyMGVhNWU5IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMGVhNWU5Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYXJyZjQzZjVlIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZjQzZjVlIi8+PC9tYXJrZXI+PC9kZWZzPg0KPGxpbmUgeDE9IjEyMC4wIiB5MT0iNTM4LjAiIHgyPSIxMjAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjU3MC4wIiB4Mj0iNjMyLjAiIHkyPSI1NzAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjIwMC4wIiB5MT0iNTM4LjAiIHgyPSIyMDAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjQ5MC4wIiB4Mj0iNjMyLjAiIHkyPSI0OTAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjI4MC4wIiB5MT0iNTM4LjAiIHgyPSIyODAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjQxMC4wIiB4Mj0iNjMyLjAiIHkyPSI0MTAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjM2MC4wIiB5MT0iNTM4LjAiIHgyPSIzNjAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjMzMC4wIiB4Mj0iNjMyLjAiIHkyPSIzMzAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjQ0MC4wIiB5MT0iNTM4LjAiIHgyPSI0NDAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjI1MC4wIiB4Mj0iNjMyLjAiIHkyPSIyNTAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjUyMC4wIiB5MT0iNTM4LjAiIHgyPSI1MjAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjE3MC4wIiB4Mj0iNjMyLjAiIHkyPSIxNzAuMCIgc3Ryb2tlPSIjZWVmMmY3IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjYwMC4wIiB5MT0iNTM4LjAiIHgyPSI2MDAuMCIgeTI9IjE1NC4wIiBzdHJva2U9IiNlZWYyZjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iODguMCIgeTE9IjkwLjAiIHgyPSI2MzIuMCIgeTI9IjkwLjAiIHN0cm9rZT0iI2VlZjJmNyIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIxLjAiLz4NCjxsaW5lIHgxPSI4OC4wIiB5MT0iMzMwLjAiIHgyPSI2NDAuMCIgeTI9IjMzMC4wIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FycjY0NzQ4YikiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjM2MC4wIiB5MT0iNTM4LjAiIHgyPSIzNjAuMCIgeTI9IjE0Ni4wIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FycjY0NzQ4YikiIG9wYWNpdHk9IjEuMCIvPg0KPGxpbmUgeDE9IjM2MC4wIiB5MT0iMzMwLjAiIHgyPSI2MTYuMCIgeTI9IjI5NC4wIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMi44IiBtYXJrZXItZW5kPSJ1cmwoI2FycjI1NjNlYikiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iNjAxLjYiIHk9IjI3OS42IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMjU2M2ViIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+zrExPC90ZXh0Pg0KPGxpbmUgeDE9IjM2MC4wIiB5MT0iMzMwLjAiIHgyPSI0NTIuMCIgeTI9IjEyNi4wIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMi44IiBtYXJrZXItZW5kPSJ1cmwoI2FycmQ5NzcwNikiIG9wYWNpdHk9IjEuMCIvPg0KPHRleHQgeD0iNDYwLjAiIHk9IjExOC4wIiBmb250LXNpemU9IjE1IiBmaWxsPSIjZDk3NzA2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+zrEyPC90ZXh0Pg0KPGxpbmUgeDE9IjM2MC4wIiB5MT0iMzMwLjAiIHgyPSI0NzguMyIgeTI9IjMxMy40IiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtZGFzaGFycmF5PSI2IDQiIG1hcmtlci1lbmQ9InVybCgjYXJyMDU5NjY5KSIgb3BhY2l0eT0iMS4wIi8+DQo8dGV4dCB4PSI0ODIuMyIgeT0iMzQxLjQiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMwNTk2NjkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj5wcm9qIM6xMjwvdGV4dD4NCjxsaW5lIHgxPSI0NzguMyIgeTE9IjMxMy40IiB4Mj0iNDUyLjAiIHkyPSIxMjYuMCIgc3Ryb2tlPSIjN2MzYWVkIiBzdHJva2Utd2lkdGg9IjIuNiIgbWFya2VyLWVuZD0idXJsKCNhcnI3YzNhZWQpIiBvcGFjaXR5PSIxLjAiLz4NCjx0ZXh0IHg9IjQ5NC4zIiB5PSIyNTMuNCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzdjM2FlZCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNzAwIiBvcGFjaXR5PSIxLjAiPs6yMjwvdGV4dD4NCjxwb2x5bGluZSBwb2ludHM9IjQ2MC45LDMxNS44IDQ1OC41LDI5OC40IDQ3NS45LDI5NS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS40Ii8+DQo8dGV4dCB4PSI0MC4wIiB5PSI2Ni4wIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMzM0MTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+zrIyID0gzrEyIOKIkiAozrEywrfOsTEpLyjOsTHCt86xMSkgzrExPC90ZXh0Pg0KPHRleHQgeD0iNDAuMCIgeT0iOTQuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzY0NzQ4YiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0iNDAwIiBvcGFjaXR5PSIxLjAiPuWFiOWHj+WOu+WcqCDOsTEg5LiK55qE5oqV5b2x77yM5Ymp5LiL55qEIM6yMiDkuI4gzrExIOato+S6pOOAgjwvdGV4dD4NCjx0ZXh0IHg9IjQwLjAiIHk9IjQwNS4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI0MDAiIG9wYWNpdHk9IjEuMCI+6Iul5YaN5Y2V5L2N5YyW77yazrMxID0gzrExL3zOsTF877yMzrMyID0gzrIyL3zOsjJ877yM5b6X5Yiw5qCH5YeG5q2j5Lqk57uE44CCPC90ZXh0Pg0KPC9zdmc+" alt="图 6-1 Gram-Schmidt 正交化：减去投影，得到正交分量"><figcaption>图 6-1 Gram-Schmidt 正交化：减去投影，得到正交分量</figcaption></figure>
+<blockquote><p><strong>交互动画（HTML 版）</strong>：点击“下一步”，逐步观察 α1、α2、α2 在 α1 上的投影，以及正交的 β2。</p></blockquote>
+<div class="anim-card">
+  <div class="anim-head">
+    <div class="anim-title">交互动画：Gram-Schmidt 正交化</div>
+    <span class="anim-tag">下一步 / 重置</span>
+  </div>
+  <div class="anim-body">
+    <div class="anim-stage"><canvas id="gsCanvas" width="900" height="360"></canvas></div>
+    <div class="anim-controls">
+      <button id="gsNext" type="button">下一步</button>
+      <button id="gsReset" type="button" class="ghost">重置</button>
+      <span class="anim-readout" id="gsStep">第 1 步：画出 α1、α2</span>
+    </div>
+    <div class="anim-note">第 1 步画出 α1、α2；第 2 步作 α2 在 α1 上的投影；第 3 步用 α2 减去投影，得到与 α1 正交的 β2。重复下去可得到标准正交组。</div>
+  </div>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById('gsCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var nextBtn = document.getElementById('gsNext');
+  var resetBtn = document.getElementById('gsReset');
+  var stepEl = document.getElementById('gsStep');
+  var W = canvas.width, H = canvas.height;
+  var step = 0;
+  var cx = 300, cy = 300, scale = 80;
+  var a1 = [3.0, 0.5], a2 = [1.2, 2.6];
+  var dot = a2[0] * a1[0] + a2[1] * a1[1];
+  var denom = a1[0] * a1[0] + a1[1] * a1[1];
+  var k = dot / denom;
+  var proj = [k * a1[0], k * a1[1]];
+  var beta2 = [a2[0] - proj[0], a2[1] - proj[1]];
+  var steps = [
+    '第 1 步：画出 α1、α2',
+    '第 2 步：α2 在 α1 上的投影',
+    '第 3 步：β2 = α2 − proj α2'
+  ];
+
+  function P(v) { return [cx + v[0] * scale, cy - v[1] * scale]; }
+  function line(a, b, color, width, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1.2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function arrow(v, color, width, label) {
+    var p0 = P([0, 0]), p1 = P(v);
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 2.6;
+    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    var ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), h = 9;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]);
+    ctx.lineTo(p1[0] - h * Math.cos(ang - 0.45), p1[1] - h * Math.sin(ang - 0.45));
+    ctx.lineTo(p1[0] - h * Math.cos(ang + 0.45), p1[1] - h * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText(label, p1[0] + 8, p1[1] - 8);
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    // grid
+    for (var kk = -3; kk <= 4; kk++) {
+      line(P([kk, -3]), P([kk, 3.1]), '#eef2f7', 1);
+      line(P([-3, kk]), P([4, kk]), '#eef2f7', 1);
+    }
+    line(P([-3, 0]), P([4, 0]), '#94a3b8', 1.6);
+    line(P([0, -3]), P([0, 3.1]), '#94a3b8', 1.6);
+    arrow(a1, '#2563eb', 2.8, 'α1');
+    arrow(a2, '#d97706', 2.8, 'α2');
+    if (step >= 1) {
+      // projection segment from origin to proj, dashed
+      var pp = P(proj);
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#059669'; ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('proj α2', pp[0] + 6, pp[1] + 6);
+    }
+    if (step >= 2) {
+      // beta2 arrow from proj to a2
+      var p0 = P(proj), p1 = P(a2);
+      ctx.strokeStyle = '#7c3aed'; ctx.fillStyle = '#7c3aed'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      var ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), h = 9;
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p1[0] - h * Math.cos(ang - 0.45), p1[1] - h * Math.sin(ang - 0.45));
+      ctx.lineTo(p1[0] - h * Math.cos(ang + 0.45), p1[1] - h * Math.sin(ang + 0.45));
+      ctx.closePath(); ctx.fill();
+      ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('β2', p1[0] + 10, p1[1] + 4);
+      // right-angle marker at proj
+      var ux = a1[0] / Math.hypot(a1[0], a1[1]), uy = a1[1] / Math.hypot(a1[0], a1[1]);
+      var vx = beta2[0] / Math.hypot(beta2[0], beta2[1]), vy = beta2[1] / Math.hypot(beta2[0], beta2[1]);
+      var side = 0.22;
+      var q1 = [proj[0] - side * ux, proj[1] - side * uy];
+      var q2 = [q1[0] + side * vx, q1[1] + side * vy];
+      var q3 = [proj[0] + side * vx, proj[1] + side * vy];
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(P(q1)[0], P(q1)[1]); ctx.lineTo(P(q2)[0], P(q2)[1]); ctx.lineTo(P(q3)[0], P(q3)[1]); ctx.stroke();
+      // info text
+      ctx.fillStyle = '#334155'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('β2 = α2 − (α2·α1 / α1·α1) α1，β2 ⟂ α1', 30, 34);
+      ctx.fillText('下一步：把 β2 单位化后，再对 α3 重复相同步骤。', 30, 58);
+    }
+    stepEl.textContent = steps[step];
+  }
+  nextBtn.addEventListener('click', function () {
+    step = (step + 1) % 3;
+    draw();
+  });
+  resetBtn.addEventListener('click', function () {
+    step = 0; draw();
+  });
+  draw();
+})();
+</script>
+
+<p><strong>例 6.1（2025.1.7 一2）</strong> 将 <span class="math inline">\(\alpha_1=(1,1,1)^T,\ \alpha_2=(0,1,1)^T,\ \alpha_3=(1,0,2)^T\)</span> 标准正交化。</p>
+<p>解：</p>
+<div class="math-display">\[\beta_1=(1,1,1)^T,\qquad
+\beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1
+=-\frac13(-2,1,1)^T,\]</div>
+<div class="math-display">\[\beta_3=\alpha_3-\frac{(\alpha_3,\beta_1)}{(\beta_1,\beta_1)}\beta_1
+-\frac{(\alpha_3,\beta_2)}{(\beta_2,\beta_2)}\beta_2
+=(0,-1,1)^T.\]</div>
+<p>单位化得</p>
+<div class="math-display">\[\gamma_1=\frac1{\sqrt3}(1,1,1)^T,\quad
+\gamma_2=\frac1{\sqrt6}(-2,1,1)^T,\quad
+\gamma_3=\frac1{\sqrt2}(0,-1,1)^T.\]</div>
+<p><strong>例 6.2（2026.6.22 一3）</strong> 将 <span class="math inline">\(\alpha_1=(1,1,0)^T,\ \alpha_2=(0,2,1)^T,\ \alpha_3=(-1,-2,3)^T\)</span> 施密特正交化。按同样公式计算，所得正交向量为</p>
+<div class="math-display">\[\xi_1=(1,1,0)^T,\quad
+\xi_2=(-1,1,1)^T,\quad
+\xi_3=\frac76(1,-1,2)^T\]</div>
+<p>（最后再依次单位化即可；具体系数以题目计算为准）。</p>
+<h3 id="sec-33" class="toc-h3">6.3 正交矩阵<a class="anchor" href="#sec-33" aria-label="链接"></a></h3>
+<ul><li>定义：<span class="math inline">\(Q^TQ=QQ^T=E\)</span>；等价于列（行）向量组是标准正交组。</li><li>性质：<span class="math inline">\(Q^{-1}=Q^T\)</span>；<span class="math inline">\(\det Q=\pm1\)</span>；<span class="math inline">\(\lVert Qx\rVert=\lVert x\rVert\)</span>；正交矩阵的乘积、逆仍是正交矩阵。</li><li>实正交矩阵的特征值模为 1，复特征值成共轭对出现；实特征值为 <span class="math inline">\(\pm1\)</span>。</li><li>正交矩阵的列向量构成标准正交基。</li><li>若 <span class="math inline">\(A\)</span> 实对称，则存在正交矩阵 <span class="math inline">\(Q\)</span> 使 <span class="math inline">\(Q^TAQ=\operatorname{diag}(\lambda_i)\)</span>。</li></ul>
+<h3 id="sec-34" class="toc-h3">6.4 QR 分解<a class="anchor" href="#sec-34" aria-label="链接"></a></h3>
+<p><strong>定理</strong>：设 <span class="math inline">\(A\)</span> 为实可逆 <span class="math inline">\(n\)</span> 阶矩阵，则存在正交矩阵 <span class="math inline">\(Q\)</span> 和主对角元全为正的上三角矩阵 <span class="math inline">\(R\)</span>，使 <span class="math inline">\(A=QR\)</span>；且分解唯一。</p>
+<p><strong>存在性证明（Gram-Schmidt）</strong>：记 <span class="math inline">\(A=(\alpha_1,\ldots,\alpha_n)\)</span>。对 <span class="math inline">\(\alpha_1,\ldots,\alpha_n\)</span> 施密特正交化、单位化，得标准正交组 <span class="math inline">\(\gamma_1,\ldots,\gamma_n\)</span>，令 <span class="math inline">\(Q=(\gamma_1,\ldots,\gamma_n)\)</span>。由正交化过程，</p>
+<div class="math-display">\[\alpha_j=\sum_{i=1}^j r_{ij}\gamma_i,\qquad r_{ii}=\lVert\beta_i\rVert&gt;0,\]</div>
+<p>故 <span class="math inline">\(A=QR\)</span>，其中 <span class="math inline">\(R=(r_{ij})\)</span> 为上三角，且主对角元为正。</p>
+<p><strong>唯一性证明</strong>：设 <span class="math inline">\(A=Q_1R_1=Q_2R_2\)</span>，则 <span class="math inline">\(Q_2^TQ_1=R_2R_1^{-1}\)</span>。左边是正交矩阵，右边是主对角元为正的上三角矩阵；一个矩阵既是正交矩阵又是主对角元为正的上三角矩阵，只能为单位矩阵（上三角正交矩阵必为对角 ±1，正对角元给出 <span class="math inline">\(+1\)</span>）。故 <span class="math inline">\(Q_1=Q_2\)</span>，<span class="math inline">\(R_1=R_2\)</span>。</p>
+<p><strong>例 6.3（2026.1.7 七）</strong> 题目要求利用 Schmidt 正交化证明存在正交矩阵 <span class="math inline">\(Q\)</span> 和主对角元均为正实数的上三角矩阵 <span class="math inline">\(R\)</span> 使 <span class="math inline">\(A=QR\)</span>，并证明分解唯一。按上面模板书写即可。</p>
+<h3 id="sec-35" class="toc-h3">6.5 真题例<a class="anchor" href="#sec-35" aria-label="链接"></a></h3>
+<p><strong>例 6.4（2025.6.11 一4）</strong> 求 <span class="math inline">\(\mathbb R^4\)</span> 中与 <span class="math inline">\(\alpha=(1,2,0,0)^T,\ \beta=(1,1,-1,1)^T\)</span> 都正交的向量全体构成的空间的一组基。</p>
+<p>解：解方程 <span class="math inline">\(\alpha^Tx=0,\ \beta^Tx=0\)</span>，得基础解系 <span class="math inline">\((2,-1,1,0)^T,\ (-2,1,0,1)^T\)</span>。</p>
+<p><strong>例 6.5（2025.6.11 五）</strong> 见例 5.5：正交且上三角 <span class="math inline">\(\Rightarrow\)</span> 对角矩阵，对角元 <span class="math inline">\(\pm1\)</span>。</p>
+<p><strong>例 6.6（2026.6.22 七）</strong> 见例 5.6：对称正交矩阵的谱分解 <span class="math inline">\(A=E-2GG^T\)</span>。</p>
+<h3 id="sec-36" class="toc-h3">6.6 易错点<a class="anchor" href="#sec-36" aria-label="链接"></a></h3>
+<ul><li>Gram-Schmidt 公式中减的是“投影”，不是“坐标”；分母是 <span class="math inline">\(\lVert\beta_j\rVert^2\)</span>。</li><li>施密特正交化只保证正交，不保证单位；最后要单位化。</li><li>正交矩阵的列向量/行向量都是标准正交组；验证 <span class="math inline">\(Q^TQ=E\)</span> 即可。</li><li>正交补与解空间的关系：<span class="math inline">\(W^\perp=N(A)\)</span>，其中 <span class="math inline">\(A\)</span> 的行是 <span class="math inline">\(W\)</span> 的基向量；不要弄成列。</li><li>QR 分解中 <span class="math inline">\(R\)</span> 的主对角元为正的条件不能丢；否则唯一性不成立。</li><li>投影矩阵 <span class="math inline">\(A(A^TA)^{-1}A^T\)</span> 只对列满秩 <span class="math inline">\(A\)</span> 直接使用；<span class="math inline">\(A^TA\)</span> 可逆时才可以求逆。</li><li>正交变换不改变长度、夹角、内积；用它化二次型时，变换矩阵必须是正交矩阵，不只是可逆矩阵。</li></ul>
+<h2 id="sec-37" class="toc-h2">7. 二次型与正定矩阵<a class="anchor" href="#sec-37" aria-label="链接"></a></h2>
+<h3 id="sec-38" class="toc-h3">7.1 二次型与矩阵表示<a class="anchor" href="#sec-38" aria-label="链接"></a></h3>
+<p>二次型 <span class="math inline">\(f(x)=x^TAx\)</span>，其中 <span class="math inline">\(A\)</span> 为实对称矩阵：</p>
+<div class="math-display">\[A_{ii}=\text{平方项系数},\qquad A_{ij}=A_{ji}=\frac12\text{（}x_ix_j\text{ 项系数）}.\]</div>
+<ul><li>二次型的秩 = <span class="math inline">\(r(A)\)</span>。</li><li>标准形：只含平方项 <span class="math inline">\(d_1y_1^2+\cdots+d_ny_n^2\)</span>。</li><li>规范形：系数为 <span class="math inline">\(1,-1,0\)</span>；正惯性指数 <span class="math inline">\(p\)</span>，负惯性指数 <span class="math inline">\(q\)</span>，<span class="math inline">\(p+q=r(A)\)</span>。</li><li>惯性定理：实二次型的正、负惯性指数在可逆线性变换下不变。</li><li>合同：<span class="math inline">\(B=C^TAC\)</span>（<span class="math inline">\(C\)</span> 可逆）；合同矩阵有相同的秩和惯性指数；实对称矩阵合同的充要条件是惯性指数相同。</li><li>化标准形：<ol><li>正交变换：<span class="math inline">\(x=Qy\)</span>，<span class="math inline">\(Q^TQ=E\)</span>，<span class="math inline">\(A=Q\Lambda Q^T\)</span>；系数为特征值。</li><li>配方法：可逆线性变换，系数不一定为特征值；适合含参数/判断惯性指数。</li><li>合同初等变换：对 <span class="math inline">\((A\mid E)\)</span> 做合同变换。</li></ol></li><li>正定：<span class="math inline">\(x^TAx&gt;0\)</span> 对所有 <span class="math inline">\(x\ne0\)</span>。</li><li>正定判据：<ul><li>所有特征值 <span class="math inline">\(&gt;0\)</span>；</li><li>所有顺序主子式 <span class="math inline">\(&gt;0\)</span>；</li><li><span class="math inline">\(A\)</span> 与 <span class="math inline">\(E\)</span> 合同；</li><li>存在可逆 <span class="math inline">\(P\)</span> 使 <span class="math inline">\(A=P^TP\)</span>；</li><li><span class="math inline">\(A\)</span> 为正定矩阵 <span class="math inline">\(\Rightarrow\)</span> 对角元 <span class="math inline">\(&gt;0\)</span>，<span class="math inline">\(\det A&gt;0\)</span>。</li></ul></li><li>半正定：特征值 <span class="math inline">\(\ge0\)</span>；<span class="math inline">\(A=P^TP\)</span>（<span class="math inline">\(P\)</span> 可方阵）；所有主子式 <span class="math inline">\(\ge0\)</span>。</li></ul>
+<figure class="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MzAgNDMwIiB3aWR0aD0iOTMwIiBoZWlnaHQ9IjQzMCIgcm9sZT0iaW1nIj48dGl0bGU+5LqM5qyh5Z6L55qE562J5YC857q/PC90aXRsZT48c3R5bGU+dGV4dHtmb250LWZhbWlseTonTWljcm9zb2Z0IFlhSGVpJywnUGluZ0ZhbmcgU0MnLCdTZWdvZSBVSScsc2Fucy1zZXJpZjtmaWxsOiMxZjI5Mzd9LmF4aXN7c3Ryb2tlOiMzMzQxNTU7c3Ryb2tlLXdpZHRoOjJ9LmdyaWR7c3Ryb2tlOiNlOGVlZjY7c3Ryb2tlLXdpZHRoOjF9Lm11dGVke2ZpbGw6IzY0NzQ4Yn08L3N0eWxlPjxyZWN0IHdpZHRoPSI5MzAiIGhlaWdodD0iNDMwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiLz48ZGVmcz48bWFya2VyIGlkPSJhcnIyNTYzZWIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMyNTYzZWIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwNTk2NjkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwNTk2NjkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI3YzNhZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM3YzNhZWQiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkYzI2MjYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkYzI2MjYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJkOTc3MDYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNkOTc3MDYiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIzMzQxNTUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMzMzQxNTUiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnI2NDc0OGIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM2NDc0OGIiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIxMGI5ODEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMxMGI5ODEiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnIwZWE1ZTkiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMwZWE1ZTkiLz48L21hcmtlcj48bWFya2VyIGlkPSJhcnJmNDNmNWUiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmNDNmNWUiLz48L21hcmtlcj48L2RlZnM+DQo8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSI0MzYiIGhlaWdodD0iMzkyIiByeD0iMTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIyMzYuMCIgeT0iNDguMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzMzNDE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjcwMCIgb3BhY2l0eT0iMS4wIj7mraPlrprvvJrpl63lkIjmpK3lnIY8L3RleHQ+DQo8cmVjdCB4PSI0NzYiIHk9IjE4IiB3aWR0aD0iNDM2IiBoZWlnaHQ9IjM5MiIgcng9IjE0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNjk0LjAiIHk9IjQ4LjAiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiMzMzQxNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiIG9wYWNpdHk9IjEuMCI+5LiN5a6a77ya5Y+M5puy57q/PC90ZXh0Pg0KPGxpbmUgeDE9IjU2LjIiIHkxPSIyMjQuMCIgeDI9IjQyMS42IiB5Mj0iMjI0LjAiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYXJyNjQ3NDhiKSIgb3BhY2l0eT0iMS4wIi8+DQo8bGluZSB4MT0iMjM2LjAiIHkxPSIzODYuNCIgeDI9IjIzNi4wIiB5Mj0iNTUuOCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNhcnI2NDc0OGIpIiBvcGFjaXR5PSIxLjAiLz4NCjxwb2x5bGluZSBwb2ludHM9IjI0Ny45LDIwNC43IDI0Ni4xLDIwMy42IDI0NC40LDIwMi42IDI0Mi42LDIwMS42IDI0MC44LDIwMC42IDIzOS4wLDE5OS42IDIzNy4yLDE5OC42IDIzNS40LDE5Ny43IDIzMy41LDE5Ni45IDIzMS43LDE5Ni4wIDIyOS45LDE5NS4yIDIyOC4xLDE5NC40IDIyNi40LDE5My43IDIyNC42LDE5My4wIDIyMi44LDE5Mi4zIDIyMS4xLDE5MS43IDIxOS40LDE5MS4xIDIxNy42LDE5MC42IDIxNi4wLDE5MC4xIDIxNC4zLDE4OS42IDIxMi43LDE4OS4yIDIxMS4xLDE4OC44IDIwOS41LDE4OC41IDIwOC4wLDE4OC4yIDIwNi41LDE4Ny45IDIwNS4wLDE4Ny43IDIwMy42LDE4Ny41IDIwMi4yLDE4Ny40IDIwMC44LDE4Ny4zIDE5OS41LDE4Ny4zIDE5OC4yLDE4Ny4zIDE5Ny4wLDE4Ny40IDE5NS44LDE4Ny41IDE5NC43LDE4Ny42IDE5My43LDE4Ny44IDE5Mi42LDE4OC4xIDE5MS43LDE4OC40IDE5MC44LDE4OC43IDE4OS45LDE4OS4xIDE4OS4xLDE4OS41IDE4OC4zLDE4OS45IDE4Ny43LDE5MC40IDE4Ny4wLDE5MS4wIDE4Ni41LDE5MS41IDE4Ni4wLDE5Mi4xIDE4NS41LDE5Mi44IDE4NS4xLDE5My41IDE4NC44LDE5NC4yIDE4NC41LDE5NS4wIDE4NC4zLDE5NS44IDE4NC4yLDE5Ni42IDE4NC4xLDE5Ny41IDE4NC4xLDE5OC40IDE4NC4yLDE5OS4zIDE4NC4zLDIwMC4zIDE4NC41LDIwMS4zIDE4NC43LDIwMi4zIDE4NS4wLDIwMy4zIDE4NS40LDIwNC40IDE4NS44LDIwNS41IDE4Ni4zLDIwNi42IDE4Ni45LDIwNy44IDE4Ny41LDIwOC45IDE4OC4xLDIxMC4xIDE4OC45LDIxMS4zIDE4OS43LDIxMi41IDE5MC41LDIxMy43IDE5MS40LDIxNS4wIDE5Mi40LDIxNi4yIDE5My40LDIxNy41IDE5NC40LDIxOC43IDE5NS41LDIyMC4wIDE5Ni43LDIyMS4zIDE5Ny45LDIyMi41IDE5OS4xLDIyMy44IDIwMC40LDIyNS4xIDIwMS44LDIyNi40IDIwMy4yLDIyNy43IDIwNC42LDIyOC45IDIwNi4wLDIzMC4yIDIwNy41LDIzMS40IDIwOS4xLDIzMi43IDIxMC42LDIzMy45IDIxMi4yLDIzNS4yIDIxMy44LDIzNi40IDIxNS41LDIzNy42IDIxNy4yLDIzOC44IDIxOC45LDIzOS45IDIyMC42LDI0MS4xIDIyMi4zLDI0Mi4yIDIyNC4xLDI0My4zIDIyNS45LDI0NC40IDIyNy42LDI0NS40IDIyOS40LDI0Ni40IDIzMS4yLDI0Ny40IDIzMy4wLDI0OC40IDIzNC44LDI0OS40IDIzNi42LDI1MC4zIDIzOC41LDI1MS4xIDI0MC4zLDI1Mi4wIDI0Mi4xLDI1Mi44IDI0My45LDI1My42IDI0NS42LDI1NC4zIDI0Ny40LDI1NS4wIDI0OS4yLDI1NS43IDI1MC45LDI1Ni4zIDI1Mi42LDI1Ni45IDI1NC40LDI1Ny40IDI1Ni4wLDI1Ny45IDI1Ny43LDI1OC40IDI1OS4zLDI1OC44IDI2MC45LDI1OS4yIDI2Mi41LDI1OS41IDI2NC4wLDI1OS44IDI2NS41LDI2MC4xIDI2Ny4wLDI2MC4zIDI2OC40LDI2MC41IDI2OS44LDI2MC42IDI3MS4yLDI2MC43IDI3Mi41LDI2MC43IDI3My44LDI2MC43IDI3NS4wLDI2MC42IDI3Ni4yLDI2MC41IDI3Ny4zLDI2MC40IDI3OC4zLDI2MC4yIDI3OS40LDI1OS45IDI4MC4zLDI1OS42IDI4MS4yLDI1OS4zIDI4Mi4xLDI1OC45IDI4Mi45LDI1OC41IDI4My43LDI1OC4xIDI4NC4zLDI1Ny42IDI4NS4wLDI1Ny4wIDI4NS41LDI1Ni41IDI4Ni4wLDI1NS45IDI4Ni41LDI1NS4yIDI4Ni45LDI1NC41IDI4Ny4yLDI1My44IDI4Ny41LDI1My4wIDI4Ny43LDI1Mi4yIDI4Ny44LDI1MS40IDI4Ny45LDI1MC41IDI4Ny45LDI0OS42IDI4Ny44LDI0OC43IDI4Ny43LDI0Ny43IDI4Ny41LDI0Ni43IDI4Ny4zLDI0NS43IDI4Ny4wLDI0NC43IDI4Ni42LDI0My42IDI4Ni4yLDI0Mi41IDI4NS43LDI0MS40IDI4NS4xLDI0MC4yIDI4NC41LDIzOS4xIDI4My45LDIzNy45IDI4My4xLDIzNi43IDI4Mi4zLDIzNS41IDI4MS41LDIzNC4zIDI4MC42LDIzMy4wIDI3OS42LDIzMS44IDI3OC42LDIzMC41IDI3Ny42LDIyOS4zIDI3Ni41LDIyOC4wIDI3NS4zLDIyNi43IDI3NC4xLDIyNS41IDI3Mi45LDIyNC4yIDI3MS42LDIyMi45IDI3MC4yLDIyMS42IDI2OC44LDIyMC4zIDI2Ny40LDIxOS4xIDI2Ni4wLDIxNy44IDI2NC41LDIxNi42IDI2Mi45LDIxNS4zIDI2MS40LDIxNC4xIDI1OS44LDIxMi44IDI1OC4yLDIxMS42IDI1Ni41LDIxMC40IDI1NC44LDIwOS4yIDI1My4xLDIwOC4xIDI1MS40LDIwNi45IDI0OS43LDIwNS44IDI0Ny45LDIwNC43IiBmaWxsPSJub25lIiBzdHJva2U9IiM3YzNhZWQiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iMjUyLjksMTk2LjcgMjUwLjQsMTk1LjIgMjQ3LjgsMTkzLjcgMjQ1LjMsMTkyLjMgMjQyLjgsMTkwLjkgMjQwLjIsMTg5LjUgMjM3LjYsMTg4LjEgMjM1LjEsMTg2LjkgMjMyLjUsMTg1LjYgMjMwLjAsMTg0LjQgMjI3LjQsMTgzLjMgMjI0LjksMTgyLjIgMjIyLjQsMTgxLjEgMjE5LjgsMTgwLjEgMjE3LjQsMTc5LjIgMjE0LjksMTc4LjMgMjEyLjUsMTc3LjUgMjEwLjAsMTc2LjcgMjA3LjcsMTc2LjAgMjA1LjMsMTc1LjMgMjAzLjAsMTc0LjcgMjAwLjcsMTc0LjIgMTk4LjUsMTczLjcgMTk2LjMsMTczLjMgMTk0LjIsMTczLjAgMTkyLjEsMTcyLjcgMTkwLjEsMTcyLjQgMTg4LjEsMTcyLjMgMTg2LjIsMTcyLjIgMTg0LjQsMTcyLjEgMTgyLjYsMTcyLjEgMTgwLjksMTcyLjIgMTc5LjIsMTcyLjQgMTc3LjYsMTcyLjYgMTc2LjEsMTcyLjkgMTc0LjcsMTczLjIgMTczLjMsMTczLjYgMTcyLjAsMTc0LjEgMTcwLjgsMTc0LjYgMTY5LjcsMTc1LjIgMTY4LjYsMTc1LjggMTY3LjYsMTc2LjUgMTY2LjgsMTc3LjMgMTY1LjksMTc4LjEgMTY1LjIsMTc4LjkgMTY0LjYsMTc5LjkgMTY0LjEsMTgwLjggMTYzLjYsMTgxLjkgMTYzLjIsMTgzLjAgMTYyLjksMTg0LjEgMTYyLjgsMTg1LjMgMTYyLjcsMTg2LjUgMTYyLjYsMTg3LjggMTYyLjcsMTg5LjEgMTYyLjksMTkwLjUgMTYzLjEsMTkxLjkgMTYzLjUsMTkzLjMgMTYzLjksMTk0LjggMTY0LjQsMTk2LjMgMTY1LjAsMTk3LjggMTY1LjcsMTk5LjQgMTY2LjUsMjAxLjAgMTY3LjQsMjAyLjcgMTY4LjMsMjA0LjMgMTY5LjQsMjA2LjAgMTcwLjUsMjA3LjcgMTcxLjcsMjA5LjUgMTcyLjksMjExLjIgMTc0LjMsMjEzLjAgMTc1LjcsMjE0LjcgMTc3LjIsMjE2LjUgMTc4LjgsMjE4LjMgMTgwLjQsMjIwLjEgMTgyLjEsMjIxLjkgMTgzLjksMjIzLjcgMTg1LjcsMjI1LjYgMTg3LjYsMjI3LjQgMTg5LjUsMjI5LjIgMTkxLjYsMjMxLjAgMTkzLjYsMjMyLjggMTk1LjcsMjM0LjUgMTk3LjksMjM2LjMgMjAwLjEsMjM4LjEgMjAyLjQsMjM5LjggMjA0LjcsMjQxLjUgMjA3LjAsMjQzLjIgMjA5LjQsMjQ0LjkgMjExLjgsMjQ2LjUgMjE0LjIsMjQ4LjEgMjE2LjcsMjQ5LjcgMjE5LjEsMjUxLjMgMjIxLjYsMjUyLjggMjI0LjIsMjU0LjMgMjI2LjcsMjU1LjcgMjI5LjIsMjU3LjEgMjMxLjgsMjU4LjUgMjM0LjQsMjU5LjkgMjM2LjksMjYxLjEgMjM5LjUsMjYyLjQgMjQyLjAsMjYzLjYgMjQ0LjYsMjY0LjcgMjQ3LjEsMjY1LjggMjQ5LjYsMjY2LjkgMjUyLjIsMjY3LjkgMjU0LjYsMjY4LjggMjU3LjEsMjY5LjcgMjU5LjUsMjcwLjUgMjYyLjAsMjcxLjMgMjY0LjMsMjcyLjAgMjY2LjcsMjcyLjcgMjY5LjAsMjczLjMgMjcxLjMsMjczLjggMjczLjUsMjc0LjMgMjc1LjcsMjc0LjcgMjc3LjgsMjc1LjAgMjc5LjksMjc1LjMgMjgxLjksMjc1LjYgMjgzLjksMjc1LjcgMjg1LjgsMjc1LjggMjg3LjYsMjc1LjkgMjg5LjQsMjc1LjkgMjkxLjEsMjc1LjggMjkyLjgsMjc1LjYgMjk0LjQsMjc1LjQgMjk1LjksMjc1LjEgMjk3LjMsMjc0LjggMjk4LjcsMjc0LjQgMzAwLjAsMjczLjkgMzAxLjIsMjczLjQgMzAyLjMsMjcyLjggMzAzLjQsMjcyLjIgMzA0LjQsMjcxLjUgMzA1LjIsMjcwLjcgMzA2LjEsMjY5LjkgMzA2LjgsMjY5LjEgMzA3LjQsMjY4LjEgMzA3LjksMjY3LjIgMzA4LjQsMjY2LjEgMzA4LjgsMjY1LjAgMzA5LjEsMjYzLjkgMzA5LjIsMjYyLjcgMzA5LjMsMjYxLjUgMzA5LjQsMjYwLjIgMzA5LjMsMjU4LjkgMzA5LjEsMjU3LjUgMzA4LjksMjU2LjEgMzA4LjUsMjU0LjcgMzA4LjEsMjUzLjIgMzA3LjYsMjUxLjcgMzA3LjAsMjUwLjIgMzA2LjMsMjQ4LjYgMzA1LjUsMjQ3LjAgMzA0LjYsMjQ1LjMgMzAzLjcsMjQzLjcgMzAyLjYsMjQyLjAgMzAxLjUsMjQwLjMgMzAwLjMsMjM4LjUgMjk5LjEsMjM2LjggMjk3LjcsMjM1LjAgMjk2LjMsMjMzLjMgMjk0LjgsMjMxLjUgMjkzLjIsMjI5LjcgMjkxLjYsMjI3LjkgMjg5LjksMjI2LjEgMjg4LjEsMjI0LjMgMjg2LjMsMjIyLjQgMjg0LjQsMjIwLjYgMjgyLjUsMjE4LjggMjgwLjQsMjE3LjAgMjc4LjQsMjE1LjIgMjc2LjMsMjEzLjUgMjc0LjEsMjExLjcgMjcxLjksMjA5LjkgMjY5LjYsMjA4LjIgMjY3LjMsMjA2LjUgMjY1LjAsMjA0LjggMjYyLjYsMjAzLjEgMjYwLjIsMjAxLjUgMjU3LjgsMTk5LjkgMjU1LjMsMTk4LjMgMjUyLjksMTk2LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSIyNTcuNSwxODkuMiAyNTQuMywxODcuMyAyNTEuMSwxODUuNCAyNDcuOSwxODMuNSAyNDQuNiwxODEuNyAyNDEuNCwxODAuMCAyMzguMSwxNzguMyAyMzQuOCwxNzYuNyAyMzEuNiwxNzUuMSAyMjguMywxNzMuNiAyMjUuMSwxNzIuMSAyMjEuOCwxNzAuNyAyMTguNiwxNjkuNCAyMTUuNCwxNjguMSAyMTIuMiwxNjYuOSAyMDkuMSwxNjUuOCAyMDYuMCwxNjQuNyAyMDIuOSwxNjMuNyAxOTkuOSwxNjIuOCAxOTYuOSwxNjIuMCAxOTQuMCwxNjEuMiAxOTEuMSwxNjAuNSAxODguMiwxNTkuOSAxODUuNSwxNTkuNCAxODIuNywxNTguOSAxODAuMSwxNTguNiAxNzcuNSwxNTguMyAxNzUuMCwxNTguMSAxNzIuNiwxNTcuOSAxNzAuMiwxNTcuOSAxNjcuOSwxNTcuOSAxNjUuNywxNTguMCAxNjMuNiwxNTguMiAxNjEuNiwxNTguNSAxNTkuNywxNTguOCAxNTcuOCwxNTkuMiAxNTYuMSwxNTkuOCAxNTQuNCwxNjAuMyAxNTIuOSwxNjEuMCAxNTEuNCwxNjEuNyAxNTAuMSwxNjIuNiAxNDguOSwxNjMuNSAxNDcuNywxNjQuNCAxNDYuNywxNjUuNSAxNDUuOCwxNjYuNiAxNDUuMCwxNjcuNyAxNDQuMywxNjkuMCAxNDMuNywxNzAuMyAxNDMuMiwxNzEuNyAxNDIuOSwxNzMuMSAxNDIuNiwxNzQuNiAxNDIuNSwxNzYuMiAxNDIuNSwxNzcuOCAxNDIuNiwxNzkuNSAxNDIuOCwxODEuMiAxNDMuMSwxODMuMCAxNDMuNiwxODQuOSAxNDQuMSwxODYuOCAxNDQuOCwxODguNyAxNDUuNSwxOTAuNyAxNDYuNCwxOTIuNyAxNDcuNCwxOTQuNyAxNDguNSwxOTYuOCAxNDkuNywxOTguOSAxNTEuMCwyMDEuMSAxNTIuNSwyMDMuMyAxNTQuMCwyMDUuNSAxNTUuNiwyMDcuNyAxNTcuMywyMDkuOSAxNTkuMSwyMTIuMiAxNjEuMCwyMTQuNSAxNjMuMCwyMTYuOCAxNjUuMSwyMTkuMSAxNjcuMywyMjEuNCAxNjkuNSwyMjMuNyAxNzEuOSwyMjYuMCAxNzQuMywyMjguMyAxNzYuOCwyMzAuNiAxNzkuMywyMzIuOSAxODIuMCwyMzUuMiAxODQuNywyMzcuNCAxODcuNCwyMzkuNyAxOTAuMywyNDEuOSAxOTMuMSwyNDQuMSAxOTYuMSwyNDYuMyAxOTkuMCwyNDguNSAyMDIuMSwyNTAuNiAyMDUuMSwyNTIuNyAyMDguMiwyNTQuOCAyMTEuMywyNTYuOCAyMTQuNSwyNTguOCAyMTcuNywyNjAuNyAyMjAuOSwyNjIuNiAyMjQuMSwyNjQuNSAyMjcuNCwyNjYuMyAyMzAuNiwyNjguMCAyMzMuOSwyNjkuNyAyMzcuMiwyNzEuMyAyNDAuNCwyNzIuOSAyNDMuNywyNzQuNCAyNDYuOSwyNzUuOSAyNTAuMiwyNzcuMyAyNTMuNCwyNzguNiAyNTYuNiwyNzkuOSAyNTkuOCwyODEuMSAyNjIuOSwyODIuMiAyNjYuMCwyODMuMyAyNjkuMSwyODQuMyAyNzIuMSwyODUuMiAyNzUuMSwyODYuMCAyNzguMCwyODYuOCAyODAuOSwyODcuNSAyODMuOCwyODguMSAyODYuNSwyODguNiAyODkuMywyODkuMSAyOTEuOSwyODkuNCAyOTQuNSwyODkuNyAyOTcuMCwyODkuOSAyOTkuNCwyOTAuMSAzMDEuOCwyOTAuMSAzMDQuMSwyOTAuMSAzMDYuMywyOTAuMCAzMDguNCwyODkuOCAzMTAuNCwyODkuNSAzMTIuMywyODkuMiAzMTQuMiwyODguOCAzMTUuOSwyODguMiAzMTcuNiwyODcuNyAzMTkuMSwyODcuMCAzMjAuNiwyODYuMyAzMjEuOSwyODUuNCAzMjMuMSwyODQuNSAzMjQuMywyODMuNiAzMjUuMywyODIuNSAzMjYuMiwyODEuNCAzMjcuMCwyODAuMyAzMjcuNywyNzkuMCAzMjguMywyNzcuNyAzMjguOCwyNzYuMyAzMjkuMSwyNzQuOSAzMjkuNCwyNzMuNCAzMjkuNSwyNzEuOCAzMjkuNSwyNzAuMiAzMjkuNCwyNjguNSAzMjkuMiwyNjYuOCAzMjguOSwyNjUuMCAzMjguNCwyNjMuMSAzMjcuOSwyNjEuMiAzMjcuMiwyNTkuMyAzMjYuNSwyNTcuMyAzMjUuNiwyNTUuMyAzMjQuNiwyNTMuMyAzMjMuNSwyNTEuMiAzMjIuMywyNDkuMSAzMjEuMCwyNDYuOSAzMTkuNSwyNDQuNyAzMTguMCwyNDIuNSAzMTYuNCwyNDAuMyAzMTQuNywyMzguMSAzMTIuOSwyMzUuOCAzMTEuMCwyMzMuNSAzMDkuMCwyMzEuMiAzMDYuOSwyMjguOSAzMDQuNywyMjYuNiAzMDIuNSwyMjQuMyAzMDAuMSwyMjIuMCAyOTcuNywyMTkuNyAyOTUuMiwyMTcuNCAyOTIuNywyMTUuMSAyOTAuMCwyMTIuOCAyODcuMywyMTAuNiAyODQuNiwyMDguMyAyODEuNywyMDYuMSAyNzguOSwyMDMuOSAyNzUuOSwyMDEuNyAyNzMuMCwxOTkuNSAyNjkuOSwxOTcuNCAyNjYuOSwxOTUuMyAyNjMuOCwxOTMuMiAyNjAuNywxOTEuMiAyNTcuNSwxODkuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2MzYWVkIiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9IjI2Mi4wLDE4Mi4wIDI1OC4xLDE3OS42IDI1NC4yLDE3Ny4zIDI1MC4zLDE3NS4xIDI0Ni40LDE3Mi45IDI0Mi41LDE3MC44IDIzOC41LDE2OC43IDIzNC42LDE2Ni44IDIzMC42LDE2NC45IDIyNi43LDE2My4wIDIyMi44LDE2MS4yIDIxOC45LDE1OS42IDIxNS4wLDE1Ny45IDIxMS4xLDE1Ni40IDIwNy4zLDE1NS4wIDIwMy41LDE1My42IDE5OS43LDE1Mi4zIDE5Ni4wLDE1MS4xIDE5Mi4zLDE1MC4wIDE4OC43LDE0OS4wIDE4NS4yLDE0OC4xIDE4MS43LDE0Ny4zIDE3OC4yLDE0Ni41IDE3NC45LDE0NS45IDE3MS42LDE0NS4zIDE2OC40LDE0NC45IDE2NS4zLDE0NC41IDE2Mi4yLDE0NC4zIDE1OS4zLDE0NC4xIDE1Ni40LDE0NC4xIDE1My43LDE0NC4xIDE1MS4wLDE0NC4yIDE0OC41LDE0NC41IDE0Ni4wLDE0NC44IDE0My43LDE0NS4yIDE0MS41LDE0NS43IDEzOS40LDE0Ni4zIDEzNy40LDE0Ny4wIDEzNS41LDE0Ny44IDEzMy44LDE0OC43IDEzMi4xLDE0OS43IDEzMC42LDE1MC44IDEyOS4zLDE1Mi4wIDEyOC4wLDE1My4yIDEyNi45LDE1NC42IDEyNi4wLDE1Ni4wIDEyNS4xLDE1Ny41IDEyNC40LDE1OS4xIDEyMy44LDE2MC44IDEyMy40LDE2Mi41IDEyMy4xLDE2NC4zIDEyMy4wLDE2Ni4yIDEyMi45LDE2OC4yIDEyMy4xLDE3MC4yIDEyMy4zLDE3Mi4zIDEyMy43LDE3NC41IDEyNC4yLDE3Ni43IDEyNC45LDE3OS4wIDEyNS43LDE4MS4zIDEyNi42LDE4My43IDEyNy43LDE4Ni4xIDEyOC45LDE4OC42IDEzMC4yLDE5MS4xIDEzMS43LDE5My43IDEzMy4zLDE5Ni4zIDEzNS4wLDE5OC45IDEzNi44LDIwMS42IDEzOC44LDIwNC4zIDE0MC45LDIwNy4wIDE0My4xLDIwOS43IDE0NS40LDIxMi41IDE0Ny44LDIxNS4zIDE1MC4zLDIxOC4wIDE1Mi45LDIyMC44IDE1NS43LDIyMy42IDE1OC41LDIyNi40IDE2MS40LDIyOS4yIDE2NC40LDIzMi4wIDE2Ny41LDIzNC43IDE3MC43LDIzNy41IDE3NC4wLDI0MC4yIDE3Ny4zLDI0My4wIDE4MC43LDI0NS43IDE4NC4yLDI0OC4zIDE4Ny43LDI1MS4wIDE5MS4zLDI1My42IDE5NS4wLDI1Ni4yIDE5OC43LDI1OC43IDIwMi40LDI2MS4yIDIwNi4yLDI2My42IDIxMC4wLDI2Ni4wIDIxMy45LDI2OC40IDIxNy44LDI3MC43IDIyMS43LDI3Mi45IDIyNS42LDI3NS4xIDIyOS41LDI3Ny4yIDIzMy41LDI3OS4zIDIzNy40LDI4MS4yIDI0MS40LDI4My4xIDI0NS4zLDI4NS4wIDI0OS4yLDI4Ni44IDI1My4xLDI4OC40IDI1Ny4wLDI5MC4xIDI2MC45LDI5MS42IDI2NC43LDI5My4wIDI2OC41LDI5NC40IDI3Mi4zLDI5NS43IDI3Ni4wLDI5Ni45IDI3OS43LDI5OC4wIDI4My4zLDI5OS4wIDI4Ni44LDI5OS45IDI5MC4zLDMwMC43IDI5My44LDMwMS41IDI5Ny4xLDMwMi4xIDMwMC40LDMwMi43IDMwMy42LDMwMy4xIDMwNi43LDMwMy41IDMwOS44LDMwMy43IDMxMi43LDMwMy45IDMxNS42LDMwMy45IDMxOC4zLDMwMy45IDMyMS4wLDMwMy44IDMyMy41LDMwMy41IDMyNi4wLDMwMy4yIDMyOC4zLDMwMi44IDMzMC41LDMwMi4zIDMzMi42LDMwMS43IDMzNC42LDMwMS4wIDMzNi41LDMwMC4yIDMzOC4yLDI5OS4zIDMzOS45LDI5OC4zIDM0MS40LDI5Ny4yIDM0Mi43LDI5Ni4wIDM0NC4wLDI5NC44IDM0NS4xLDI5My40IDM0Ni4wLDI5Mi4wIDM0Ni45LDI5MC41IDM0Ny42LDI4OC45IDM0OC4yLDI4Ny4yIDM0OC42LDI4NS41IDM0OC45LDI4My43IDM0OS4wLDI4MS44IDM0OS4xLDI3OS44IDM0OC45LDI3Ny44IDM0OC43LDI3NS43IDM0OC4zLDI3My41IDM0Ny44LDI3MS4zIDM0Ny4xLDI2OS4wIDM0Ni4zLDI2Ni43IDM0NS40LDI2NC4zIDM0NC4zLDI2MS45IDM0My4xLDI1OS40IDM0MS44LDI1Ni45IDM0MC4zLDI1NC4zIDMzOC43LDI1MS43IDMzNy4wLDI0OS4xIDMzNS4yLDI0Ni40IDMzMy4yLDI0My43IDMzMS4xLDI0MS4wIDMyOC45LDIzOC4zIDMyNi42LDIzNS41IDMyNC4yLDIzMi43IDMyMS43LDIzMC4wIDMxOS4xLDIyNy4yIDMxNi4zLDIyNC40IDMxMy41LDIyMS42IDMxMC42LDIxOC44IDMwNy42LDIxNi4wIDMwNC41LDIxMy4zIDMwMS4zLDIxMC41IDI5OC4wLDIwNy44IDI5NC43LDIwNS4wIDI5MS4zLDIwMi4zIDI4Ny44LDE5OS43IDI4NC4zLDE5Ny4wIDI4MC43LDE5NC40IDI3Ny4wLDE5MS44IDI3My4zLDE4OS4zIDI2OS42LDE4Ni44IDI2NS44LDE4NC40IDI2Mi4wLDE4Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM3YzNhZWQiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHRleHQgeD0iMjM2LjAiIHk9IjM5Mi4wIiBmb250LXNpemU9IjE0IiBmaWxsPSIjN2MzYWVkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNzAwIiBvcGFjaXR5PSIxLjAiPnAgPSAyLCBxID0gMO+8muato+WumjwvdGV4dD4NCjxsaW5lIHgxPSI1MTQuMiIgeTE9IjIyNC4wIiB4Mj0iODc5LjYiIHkyPSIyMjQuMCIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNhcnI2NDc0OGIpIiBvcGFjaXR5PSIxLjAiLz4NCjxsaW5lIHgxPSI2OTQuMCIgeTE9IjM4Ni40IiB4Mj0iNjk0LjAiIHkyPSI1NS44IiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2FycjY0NzQ4YikiIG9wYWNpdHk9IjEuMCIvPg0KPHBvbHlsaW5lIHBvaW50cz0iNTYxLjIsMzUxLjYgNTYzLjcsMzQ5LjAgNTY2LjEsMzQ2LjUgNTY4LjYsMzQzLjkgNTcxLjAsMzQxLjQgNTczLjQsMzM4LjggNTc1LjksMzM2LjMgNTc4LjMsMzMzLjcgNTgwLjcsMzMxLjIgNTgzLjEsMzI4LjYgNTg1LjUsMzI2LjEgNTg3LjksMzIzLjUgNTkwLjMsMzIxLjAgNTkyLjcsMzE4LjQgNTk1LjEsMzE1LjkgNTk3LjQsMzEzLjMgNTk5LjgsMzEwLjggNjAyLjEsMzA4LjIgNjA0LjUsMzA1LjcgNjA2LjgsMzAzLjEgNjA5LjEsMzAwLjYgNjExLjQsMjk4LjAgNjEzLjcsMjk1LjUgNjE1LjksMjkyLjkgNjE4LjIsMjkwLjQgNjIwLjQsMjg3LjggNjIyLjYsMjg1LjIgNjI0LjgsMjgyLjcgNjI2LjksMjgwLjEgNjI5LjEsMjc3LjYgNjMxLjEsMjc1LjAgNjMzLjIsMjcyLjUgNjM1LjIsMjY5LjkgNjM3LjIsMjY3LjQgNjM5LjEsMjY0LjggNjQxLjAsMjYyLjMgNjQyLjgsMjU5LjcgNjQ0LjUsMjU3LjIgNjQ2LjIsMjU0LjYgNjQ3LjgsMjUyLjEgNjQ5LjMsMjQ5LjUgNjUwLjcsMjQ3LjAgNjUyLjAsMjQ0LjQgNjUzLjIsMjQxLjkgNjU0LjMsMjM5LjMgNjU1LjIsMjM2LjggNjU1LjksMjM0LjIgNjU2LjUsMjMxLjcgNjU3LjAsMjI5LjEgNjU3LjIsMjI2LjYgNjU3LjMsMjI0LjAgNjU3LjIsMjIxLjQgNjU3LjAsMjE4LjkgNjU2LjUsMjE2LjMgNjU1LjksMjEzLjggNjU1LjIsMjExLjIgNjU0LjMsMjA4LjcgNjUzLjIsMjA2LjEgNjUyLjAsMjAzLjYgNjUwLjcsMjAxLjAgNjQ5LjMsMTk4LjUgNjQ3LjgsMTk1LjkgNjQ2LjIsMTkzLjQgNjQ0LjUsMTkwLjggNjQyLjgsMTg4LjMgNjQxLjAsMTg1LjcgNjM5LjEsMTgzLjIgNjM3LjIsMTgwLjYgNjM1LjIsMTc4LjEgNjMzLjIsMTc1LjUgNjMxLjEsMTczLjAgNjI5LjEsMTcwLjQgNjI2LjksMTY3LjkgNjI0LjgsMTY1LjMgNjIyLjYsMTYyLjggNjIwLjQsMTYwLjIgNjE4LjIsMTU3LjYgNjE1LjksMTU1LjEgNjEzLjcsMTUyLjUgNjExLjQsMTUwLjAgNjA5LjEsMTQ3LjQgNjA2LjgsMTQ0LjkgNjA0LjUsMTQyLjMgNjAyLjEsMTM5LjggNTk5LjgsMTM3LjIgNTk3LjQsMTM0LjcgNTk1LjEsMTMyLjEgNTkyLjcsMTI5LjYgNTkwLjMsMTI3LjAgNTg3LjksMTI0LjUgNTg1LjUsMTIxLjkgNTgzLjEsMTE5LjQgNTgwLjcsMTE2LjggNTc4LjMsMTE0LjMgNTc1LjksMTExLjcgNTczLjQsMTA5LjIgNTcxLjAsMTA2LjYgNTY4LjYsMTA0LjEgNTY2LjEsMTAxLjUgNTYzLjcsOTkuMCA1NjEuMiw5Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iODI2LjgsMzUxLjYgODI0LjMsMzQ5LjAgODIxLjksMzQ2LjUgODE5LjQsMzQzLjkgODE3LjAsMzQxLjQgODE0LjYsMzM4LjggODEyLjEsMzM2LjMgODA5LjcsMzMzLjcgODA3LjMsMzMxLjIgODA0LjksMzI4LjYgODAyLjUsMzI2LjEgODAwLjEsMzIzLjUgNzk3LjcsMzIxLjAgNzk1LjMsMzE4LjQgNzkyLjksMzE1LjkgNzkwLjYsMzEzLjMgNzg4LjIsMzEwLjggNzg1LjksMzA4LjIgNzgzLjUsMzA1LjcgNzgxLjIsMzAzLjEgNzc4LjksMzAwLjYgNzc2LjYsMjk4LjAgNzc0LjMsMjk1LjUgNzcyLjEsMjkyLjkgNzY5LjgsMjkwLjQgNzY3LjYsMjg3LjggNzY1LjQsMjg1LjIgNzYzLjIsMjgyLjcgNzYxLjEsMjgwLjEgNzU4LjksMjc3LjYgNzU2LjksMjc1LjAgNzU0LjgsMjcyLjUgNzUyLjgsMjY5LjkgNzUwLjgsMjY3LjQgNzQ4LjksMjY0LjggNzQ3LjAsMjYyLjMgNzQ1LjIsMjU5LjcgNzQzLjUsMjU3LjIgNzQxLjgsMjU0LjYgNzQwLjIsMjUyLjEgNzM4LjcsMjQ5LjUgNzM3LjMsMjQ3LjAgNzM2LjAsMjQ0LjQgNzM0LjgsMjQxLjkgNzMzLjcsMjM5LjMgNzMyLjgsMjM2LjggNzMyLjEsMjM0LjIgNzMxLjUsMjMxLjcgNzMxLjAsMjI5LjEgNzMwLjgsMjI2LjYgNzMwLjcsMjI0LjAgNzMwLjgsMjIxLjQgNzMxLjAsMjE4LjkgNzMxLjUsMjE2LjMgNzMyLjEsMjEzLjggNzMyLjgsMjExLjIgNzMzLjcsMjA4LjcgNzM0LjgsMjA2LjEgNzM2LjAsMjAzLjYgNzM3LjMsMjAxLjAgNzM4LjcsMTk4LjUgNzQwLjIsMTk1LjkgNzQxLjgsMTkzLjQgNzQzLjUsMTkwLjggNzQ1LjIsMTg4LjMgNzQ3LjAsMTg1LjcgNzQ4LjksMTgzLjIgNzUwLjgsMTgwLjYgNzUyLjgsMTc4LjEgNzU0LjgsMTc1LjUgNzU2LjksMTczLjAgNzU4LjksMTcwLjQgNzYxLjEsMTY3LjkgNzYzLjIsMTY1LjMgNzY1LjQsMTYyLjggNzY3LjYsMTYwLjIgNzY5LjgsMTU3LjYgNzcyLjEsMTU1LjEgNzc0LjMsMTUyLjUgNzc2LjYsMTUwLjAgNzc4LjksMTQ3LjQgNzgxLjIsMTQ0LjkgNzgzLjUsMTQyLjMgNzg1LjksMTM5LjggNzg4LjIsMTM3LjIgNzkwLjYsMTM0LjcgNzkyLjksMTMyLjEgNzk1LjMsMTI5LjYgNzk3LjcsMTI3LjAgODAwLjEsMTI0LjUgODAyLjUsMTIxLjkgODA0LjksMTE5LjQgODA3LjMsMTE2LjggODA5LjcsMTE0LjMgODEyLjEsMTExLjcgODE0LjYsMTA5LjIgODE3LjAsMTA2LjYgODE5LjQsMTA0LjEgODIxLjksMTAxLjUgODI0LjMsOTkuMCA4MjYuOCw5Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iNjU3LjMsMjI0LjAgNjU2LjQsMjMyLjIgNjU1LjUsMjM1LjcgNjU0LjYsMjM4LjQgNjUzLjcsMjQwLjcgNjUyLjgsMjQyLjggNjUxLjksMjQ0LjcgNjUxLjAsMjQ2LjUgNjUwLjAsMjQ4LjIgNjQ5LjEsMjQ5LjggNjQ4LjIsMjUxLjQgNjQ3LjMsMjUyLjkgNjQ2LjQsMjU0LjMgNjQ1LjUsMjU1LjcgNjQ0LjYsMjU3LjEgNjQzLjcsMjU4LjQgNjQyLjgsMjU5LjggNjQxLjksMjYxLjEgNjQxLjAsMjYyLjMgNjQwLjAsMjYzLjYgNjM5LjEsMjY0LjggNjM4LjIsMjY2LjAgNjM3LjMsMjY3LjIgNjM2LjQsMjY4LjQgNjM1LjUsMjY5LjYgNjM0LjYsMjcwLjcgNjMzLjcsMjcxLjkgNjMyLjgsMjczLjAgNjMxLjksMjc0LjIgNjMxLjAsMjc1LjMgNjMwLjAsMjc2LjQgNjI5LjEsMjc3LjUgNjI4LjIsMjc4LjYgNjI3LjMsMjc5LjcgNjI2LjQsMjgwLjggNjI1LjUsMjgxLjkgNjI0LjYsMjgyLjkgNjIzLjcsMjg0LjAgNjIyLjgsMjg1LjEgNjIxLjksMjg2LjEgNjIxLjAsMjg3LjIgNjIwLjAsMjg4LjIgNjE5LjEsMjg5LjMgNjE4LjIsMjkwLjMgNjE3LjMsMjkxLjMgNjE2LjQsMjkyLjQgNjE1LjUsMjkzLjQgNjE0LjYsMjk0LjQgNjEzLjcsMjk1LjUgNjEyLjgsMjk2LjUgNjExLjksMjk3LjUgNjEwLjksMjk4LjUgNjEwLjAsMjk5LjUgNjA5LjEsMzAwLjUgNjA4LjIsMzAxLjUgNjA3LjMsMzAyLjUgNjA2LjQsMzAzLjUgNjA1LjUsMzA0LjUgNjA0LjYsMzA1LjUgNjAzLjcsMzA2LjUgNjAyLjgsMzA3LjUgNjAxLjksMzA4LjUgNjAwLjksMzA5LjUgNjAwLjAsMzEwLjUgNTk5LjEsMzExLjUgNTk4LjIsMzEyLjUgNTk3LjMsMzEzLjUgNTk2LjQsMzE0LjQgNTk1LjUsMzE1LjQgNTk0LjYsMzE2LjQgNTkzLjcsMzE3LjQgNTkyLjgsMzE4LjQgNTkxLjksMzE5LjMgNTkwLjksMzIwLjMgNTkwLjAsMzIxLjMgNTg5LjEsMzIyLjIgNTg4LjIsMzIzLjIgNTg3LjMsMzI0LjIgNTg2LjQsMzI1LjIgNTg1LjUsMzI2LjEgNTg0LjYsMzI3LjEgNTgzLjcsMzI4LjAgNTgyLjgsMzI5LjAgNTgxLjksMzMwLjAgNTgwLjksMzMwLjkgNTgwLjAsMzMxLjkgNTc5LjEsMzMyLjkgNTc4LjIsMzMzLjggNTc3LjMsMzM0LjggNTc2LjQsMzM1LjcgNTc1LjUsMzM2LjcgNTc0LjYsMzM3LjYgNTczLjcsMzM4LjYgNTcyLjgsMzM5LjYgNTcxLjksMzQwLjUgNTcwLjksMzQxLjUgNTcwLjAsMzQyLjQgNTY5LjEsMzQzLjQgNTY4LjIsMzQ0LjMgNTY3LjMsMzQ1LjMgNTY2LjQsMzQ2LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI3MzAuNywyMjQuMCA3MzEuNiwyMzIuMiA3MzIuNSwyMzUuNyA3MzMuNCwyMzguNCA3MzQuMywyNDAuNyA3MzUuMiwyNDIuOCA3MzYuMSwyNDQuNyA3MzcuMCwyNDYuNSA3MzguMCwyNDguMiA3MzguOSwyNDkuOCA3MzkuOCwyNTEuNCA3NDAuNywyNTIuOSA3NDEuNiwyNTQuMyA3NDIuNSwyNTUuNyA3NDMuNCwyNTcuMSA3NDQuMywyNTguNCA3NDUuMiwyNTkuOCA3NDYuMSwyNjEuMSA3NDcuMCwyNjIuMyA3NDguMCwyNjMuNiA3NDguOSwyNjQuOCA3NDkuOCwyNjYuMCA3NTAuNywyNjcuMiA3NTEuNiwyNjguNCA3NTIuNSwyNjkuNiA3NTMuNCwyNzAuNyA3NTQuMywyNzEuOSA3NTUuMiwyNzMuMCA3NTYuMSwyNzQuMiA3NTcuMCwyNzUuMyA3NTguMCwyNzYuNCA3NTguOSwyNzcuNSA3NTkuOCwyNzguNiA3NjAuNywyNzkuNyA3NjEuNiwyODAuOCA3NjIuNSwyODEuOSA3NjMuNCwyODIuOSA3NjQuMywyODQuMCA3NjUuMiwyODUuMSA3NjYuMSwyODYuMSA3NjcuMCwyODcuMiA3NjguMCwyODguMiA3NjguOSwyODkuMyA3NjkuOCwyOTAuMyA3NzAuNywyOTEuMyA3NzEuNiwyOTIuNCA3NzIuNSwyOTMuNCA3NzMuNCwyOTQuNCA3NzQuMywyOTUuNSA3NzUuMiwyOTYuNSA3NzYuMSwyOTcuNSA3NzcuMSwyOTguNSA3NzguMCwyOTkuNSA3NzguOSwzMDAuNSA3NzkuOCwzMDEuNSA3ODAuNywzMDIuNSA3ODEuNiwzMDMuNSA3ODIuNSwzMDQuNSA3ODMuNCwzMDUuNSA3ODQuMywzMDYuNSA3ODUuMiwzMDcuNSA3ODYuMSwzMDguNSA3ODcuMSwzMDkuNSA3ODguMCwzMTAuNSA3ODguOSwzMTEuNSA3ODkuOCwzMTIuNSA3OTAuNywzMTMuNSA3OTEuNiwzMTQuNCA3OTIuNSwzMTUuNCA3OTMuNCwzMTYuNCA3OTQuMywzMTcuNCA3OTUuMiwzMTguNCA3OTYuMSwzMTkuMyA3OTcuMSwzMjAuMyA3OTguMCwzMjEuMyA3OTguOSwzMjIuMiA3OTkuOCwzMjMuMiA4MDAuNywzMjQuMiA4MDEuNiwzMjUuMiA4MDIuNSwzMjYuMSA4MDMuNCwzMjcuMSA4MDQuMywzMjguMCA4MDUuMiwzMjkuMCA4MDYuMSwzMzAuMCA4MDcuMSwzMzAuOSA4MDguMCwzMzEuOSA4MDguOSwzMzIuOSA4MDkuOCwzMzMuOCA4MTAuNywzMzQuOCA4MTEuNiwzMzUuNyA4MTIuNSwzMzYuNyA4MTMuNCwzMzcuNiA4MTQuMywzMzguNiA4MTUuMiwzMzkuNiA4MTYuMSwzNDAuNSA4MTcuMSwzNDEuNSA4MTguMCwzNDIuNCA4MTguOSwzNDMuNCA4MTkuOCwzNDQuMyA4MjAuNywzNDUuMyA4MjEuNiwzNDYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk3NzA2IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9IjY1Ny4zLDIyNC4wIDY1Ni40LDIxNS44IDY1NS41LDIxMi4zIDY1NC42LDIwOS42IDY1My43LDIwNy4zIDY1Mi44LDIwNS4yIDY1MS45LDIwMy4zIDY1MS4wLDIwMS41IDY1MC4wLDE5OS44IDY0OS4xLDE5OC4yIDY0OC4yLDE5Ni42IDY0Ny4zLDE5NS4xIDY0Ni40LDE5My43IDY0NS41LDE5Mi4zIDY0NC42LDE5MC45IDY0My43LDE4OS42IDY0Mi44LDE4OC4yIDY0MS45LDE4Ni45IDY0MS4wLDE4NS43IDY0MC4wLDE4NC40IDYzOS4xLDE4My4yIDYzOC4yLDE4Mi4wIDYzNy4zLDE4MC44IDYzNi40LDE3OS42IDYzNS41LDE3OC40IDYzNC42LDE3Ny4zIDYzMy43LDE3Ni4xIDYzMi44LDE3NS4wIDYzMS45LDE3My44IDYzMS4wLDE3Mi43IDYzMC4wLDE3MS42IDYyOS4xLDE3MC41IDYyOC4yLDE2OS40IDYyNy4zLDE2OC4zIDYyNi40LDE2Ny4yIDYyNS41LDE2Ni4xIDYyNC42LDE2NS4xIDYyMy43LDE2NC4wIDYyMi44LDE2Mi45IDYyMS45LDE2MS45IDYyMS4wLDE2MC44IDYyMC4wLDE1OS44IDYxOS4xLDE1OC43IDYxOC4yLDE1Ny43IDYxNy4zLDE1Ni43IDYxNi40LDE1NS42IDYxNS41LDE1NC42IDYxNC42LDE1My42IDYxMy43LDE1Mi41IDYxMi44LDE1MS41IDYxMS45LDE1MC41IDYxMC45LDE0OS41IDYxMC4wLDE0OC41IDYwOS4xLDE0Ny41IDYwOC4yLDE0Ni41IDYwNy4zLDE0NS41IDYwNi40LDE0NC41IDYwNS41LDE0My41IDYwNC42LDE0Mi41IDYwMy43LDE0MS41IDYwMi44LDE0MC41IDYwMS45LDEzOS41IDYwMC45LDEzOC41IDYwMC4wLDEzNy41IDU5OS4xLDEzNi41IDU5OC4yLDEzNS41IDU5Ny4zLDEzNC41IDU5Ni40LDEzMy42IDU5NS41LDEzMi42IDU5NC42LDEzMS42IDU5My43LDEzMC42IDU5Mi44LDEyOS42IDU5MS45LDEyOC43IDU5MC45LDEyNy43IDU5MC4wLDEyNi43IDU4OS4xLDEyNS44IDU4OC4yLDEyNC44IDU4Ny4zLDEyMy44IDU4Ni40LDEyMi44IDU4NS41LDEyMS45IDU4NC42LDEyMC45IDU4My43LDEyMC4wIDU4Mi44LDExOS4wIDU4MS45LDExOC4wIDU4MC45LDExNy4xIDU4MC4wLDExNi4xIDU3OS4xLDExNS4xIDU3OC4yLDExNC4yIDU3Ny4zLDExMy4yIDU3Ni40LDExMi4zIDU3NS41LDExMS4zIDU3NC42LDExMC40IDU3My43LDEwOS40IDU3Mi44LDEwOC40IDU3MS45LDEwNy41IDU3MC45LDEwNi41IDU3MC4wLDEwNS42IDU2OS4xLDEwNC42IDU2OC4yLDEwMy43IDU2Ny4zLDEwMi43IDU2Ni40LDEwMS44IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iNzMwLjcsMjI0LjAgNzMxLjYsMjE1LjggNzMyLjUsMjEyLjMgNzMzLjQsMjA5LjYgNzM0LjMsMjA3LjMgNzM1LjIsMjA1LjIgNzM2LjEsMjAzLjMgNzM3LjAsMjAxLjUgNzM4LjAsMTk5LjggNzM4LjksMTk4LjIgNzM5LjgsMTk2LjYgNzQwLjcsMTk1LjEgNzQxLjYsMTkzLjcgNzQyLjUsMTkyLjMgNzQzLjQsMTkwLjkgNzQ0LjMsMTg5LjYgNzQ1LjIsMTg4LjIgNzQ2LjEsMTg2LjkgNzQ3LjAsMTg1LjcgNzQ4LjAsMTg0LjQgNzQ4LjksMTgzLjIgNzQ5LjgsMTgyLjAgNzUwLjcsMTgwLjggNzUxLjYsMTc5LjYgNzUyLjUsMTc4LjQgNzUzLjQsMTc3LjMgNzU0LjMsMTc2LjEgNzU1LjIsMTc1LjAgNzU2LjEsMTczLjggNzU3LjAsMTcyLjcgNzU4LjAsMTcxLjYgNzU4LjksMTcwLjUgNzU5LjgsMTY5LjQgNzYwLjcsMTY4LjMgNzYxLjYsMTY3LjIgNzYyLjUsMTY2LjEgNzYzLjQsMTY1LjEgNzY0LjMsMTY0LjAgNzY1LjIsMTYyLjkgNzY2LjEsMTYxLjkgNzY3LjAsMTYwLjggNzY4LjAsMTU5LjggNzY4LjksMTU4LjcgNzY5LjgsMTU3LjcgNzcwLjcsMTU2LjcgNzcxLjYsMTU1LjYgNzcyLjUsMTU0LjYgNzczLjQsMTUzLjYgNzc0LjMsMTUyLjUgNzc1LjIsMTUxLjUgNzc2LjEsMTUwLjUgNzc3LjEsMTQ5LjUgNzc4LjAsMTQ4LjUgNzc4LjksMTQ3LjUgNzc5LjgsMTQ2LjUgNzgwLjcsMTQ1LjUgNzgxLjYsMTQ0LjUgNzgyLjUsMTQzLjUgNzgzLjQsMTQyLjUgNzg0LjMsMTQxLjUgNzg1LjIsMTQwLjUgNzg2LjEsMTM5LjUgNzg3LjEsMTM4LjUgNzg4LjAsMTM3LjUgNzg4LjksMTM2LjUgNzg5LjgsMTM1LjUgNzkwLjcsMTM0LjUgNzkxLjYsMTMzLjYgNzkyLjUsMTMyLjYgNzkzLjQsMTMxLjYgNzk0LjMsMTMwLjYgNzk1LjIsMTI5LjYgNzk2LjEsMTI4LjcgNzk3LjEsMTI3LjcgNzk4LjAsMTI2LjcgNzk4LjksMTI1LjggNzk5LjgsMTI0LjggODAwLjcsMTIzLjggODAxLjYsMTIyLjggODAyLjUsMTIxLjkgODAzLjQsMTIwLjkgODA0LjMsMTIwLjAgODA1LjIsMTE5LjAgODA2LjEsMTE4LjAgODA3LjEsMTE3LjEgODA4LjAsMTE2LjEgODA4LjksMTE1LjEgODA5LjgsMTE0LjIgODEwLjcsMTEzLjIgODExLjYsMTEyLjMgODEyLjUsMTExLjMgODEzLjQsMTEwLjQgODE0LjMsMTA5LjQgODE1LjIsMTA4LjQgODE2LjEsMTA3LjUgODE3LjEsMTA2LjUgODE4LjAsMTA1LjYgODE4LjksMTA0LjYgODE5LjgsMTAzLjcgODIwLjcsMTAyLjcgODIxLjYsMTAxLjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI1NTUuMCwzNTEuNiA1NTcuNCwzNDkuMCA1NTkuNywzNDYuNSA1NjIuMCwzNDMuOSA1NjQuNCwzNDEuNCA1NjYuNywzMzguOCA1NjkuMCwzMzYuMyA1NzEuMiwzMzMuNyA1NzMuNSwzMzEuMiA1NzUuOCwzMjguNiA1NzguMCwzMjYuMSA1ODAuMywzMjMuNSA1ODIuNSwzMjEuMCA1ODQuNywzMTguNCA1ODYuOSwzMTUuOSA1ODkuMSwzMTMuMyA1OTEuMywzMTAuOCA1OTMuNCwzMDguMiA1OTUuNSwzMDUuNyA1OTcuNiwzMDMuMSA1OTkuNywzMDAuNiA2MDEuOCwyOTguMCA2MDMuOCwyOTUuNSA2MDUuOCwyOTIuOSA2MDcuOCwyOTAuNCA2MDkuOCwyODcuOCA2MTEuNywyODUuMiA2MTMuNSwyODIuNyA2MTUuNCwyODAuMSA2MTcuMiwyNzcuNiA2MTguOSwyNzUuMCA2MjAuNywyNzIuNSA2MjIuMywyNjkuOSA2MjMuOSwyNjcuNCA2MjUuNSwyNjQuOCA2MjcuMCwyNjIuMyA2MjguNCwyNTkuNyA2MjkuNywyNTcuMiA2MzEuMCwyNTQuNiA2MzIuMiwyNTIuMSA2MzMuMywyNDkuNSA2MzQuNCwyNDcuMCA2MzUuMywyNDQuNCA2MzYuMSwyNDEuOSA2MzYuOSwyMzkuMyA2MzcuNSwyMzYuOCA2MzguMCwyMzQuMiA2MzguNCwyMzEuNyA2MzguNywyMjkuMSA2MzguOSwyMjYuNiA2MzkuMCwyMjQuMCA2MzguOSwyMjEuNCA2MzguNywyMTguOSA2MzguNCwyMTYuMyA2MzguMCwyMTMuOCA2MzcuNSwyMTEuMiA2MzYuOSwyMDguNyA2MzYuMSwyMDYuMSA2MzUuMywyMDMuNiA2MzQuNCwyMDEuMCA2MzMuMywxOTguNSA2MzIuMiwxOTUuOSA2MzEuMCwxOTMuNCA2MjkuNywxOTAuOCA2MjguNCwxODguMyA2MjcuMCwxODUuNyA2MjUuNSwxODMuMiA2MjMuOSwxODAuNiA2MjIuMywxNzguMSA2MjAuNywxNzUuNSA2MTguOSwxNzMuMCA2MTcuMiwxNzAuNCA2MTUuNCwxNjcuOSA2MTMuNSwxNjUuMyA2MTEuNywxNjIuOCA2MDkuOCwxNjAuMiA2MDcuOCwxNTcuNiA2MDUuOCwxNTUuMSA2MDMuOCwxNTIuNSA2MDEuOCwxNTAuMCA1OTkuNywxNDcuNCA1OTcuNiwxNDQuOSA1OTUuNSwxNDIuMyA1OTMuNCwxMzkuOCA1OTEuMywxMzcuMiA1ODkuMSwxMzQuNyA1ODYuOSwxMzIuMSA1ODQuNywxMjkuNiA1ODIuNSwxMjcuMCA1ODAuMywxMjQuNSA1NzguMCwxMjEuOSA1NzUuOCwxMTkuNCA1NzMuNSwxMTYuOCA1NzEuMiwxMTQuMyA1NjkuMCwxMTEuNyA1NjYuNywxMDkuMiA1NjQuNCwxMDYuNiA1NjIuMCwxMDQuMSA1NTkuNywxMDEuNSA1NTcuNCw5OS4wIDU1NS4wLDk2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI4MzMuMCwzNTEuNiA4MzAuNiwzNDkuMCA4MjguMywzNDYuNSA4MjYuMCwzNDMuOSA4MjMuNiwzNDEuNCA4MjEuMywzMzguOCA4MTkuMCwzMzYuMyA4MTYuOCwzMzMuNyA4MTQuNSwzMzEuMiA4MTIuMiwzMjguNiA4MTAuMCwzMjYuMSA4MDcuNywzMjMuNSA4MDUuNSwzMjEuMCA4MDMuMywzMTguNCA4MDEuMSwzMTUuOSA3OTguOSwzMTMuMyA3OTYuNywzMTAuOCA3OTQuNiwzMDguMiA3OTIuNSwzMDUuNyA3OTAuNCwzMDMuMSA3ODguMywzMDAuNiA3ODYuMiwyOTguMCA3ODQuMiwyOTUuNSA3ODIuMiwyOTIuOSA3ODAuMiwyOTAuNCA3NzguMiwyODcuOCA3NzYuMywyODUuMiA3NzQuNSwyODIuNyA3NzIuNiwyODAuMSA3NzAuOCwyNzcuNiA3NjkuMSwyNzUuMCA3NjcuMywyNzIuNSA3NjUuNywyNjkuOSA3NjQuMSwyNjcuNCA3NjIuNSwyNjQuOCA3NjEuMCwyNjIuMyA3NTkuNiwyNTkuNyA3NTguMywyNTcuMiA3NTcuMCwyNTQuNiA3NTUuOCwyNTIuMSA3NTQuNywyNDkuNSA3NTMuNiwyNDcuMCA3NTIuNywyNDQuNCA3NTEuOSwyNDEuOSA3NTEuMSwyMzkuMyA3NTAuNSwyMzYuOCA3NTAuMCwyMzQuMiA3NDkuNiwyMzEuNyA3NDkuMywyMjkuMSA3NDkuMSwyMjYuNiA3NDkuMCwyMjQuMCA3NDkuMSwyMjEuNCA3NDkuMywyMTguOSA3NDkuNiwyMTYuMyA3NTAuMCwyMTMuOCA3NTAuNSwyMTEuMiA3NTEuMSwyMDguNyA3NTEuOSwyMDYuMSA3NTIuNywyMDMuNiA3NTMuNiwyMDEuMCA3NTQuNywxOTguNSA3NTUuOCwxOTUuOSA3NTcuMCwxOTMuNCA3NTguMywxOTAuOCA3NTkuNiwxODguMyA3NjEuMCwxODUuNyA3NjIuNSwxODMuMiA3NjQuMSwxODAuNiA3NjUuNywxNzguMSA3NjcuMywxNzUuNSA3NjkuMSwxNzMuMCA3NzAuOCwxNzAuNCA3NzIuNiwxNjcuOSA3NzQuNSwxNjUuMyA3NzYuMywxNjIuOCA3NzguMiwxNjAuMiA3ODAuMiwxNTcuNiA3ODIuMiwxNTUuMSA3ODQuMiwxNTIuNSA3ODYuMiwxNTAuMCA3ODguMywxNDcuNCA3OTAuNCwxNDQuOSA3OTIuNSwxNDIuMyA3OTQuNiwxMzkuOCA3OTYuNywxMzcuMiA3OTguOSwxMzQuNyA4MDEuMSwxMzIuMSA4MDMuMywxMjkuNiA4MDUuNSwxMjcuMCA4MDcuNywxMjQuNSA4MTAuMCwxMjEuOSA4MTIuMiwxMTkuNCA4MTQuNSwxMTYuOCA4MTYuOCwxMTQuMyA4MTkuMCwxMTEuNyA4MjEuMywxMDkuMiA4MjMuNiwxMDYuNiA4MjYuMCwxMDQuMSA4MjguMywxMDEuNSA4MzAuNiw5OS4wIDgzMy4wLDk2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI2MzkuMCwyMjQuMCA2MzguMywyMzMuMCA2MzcuNSwyMzYuNyA2MzYuOCwyMzkuNiA2MzYuMSwyNDIuMSA2MzUuMywyNDQuMyA2MzQuNiwyNDYuMyA2MzMuOSwyNDguMiA2MzMuMiwyNDkuOSA2MzIuNCwyNTEuNiA2MzEuNywyNTMuMiA2MzEuMCwyNTQuNyA2MzAuMywyNTYuMiA2MjkuNSwyNTcuNiA2MjguOCwyNTguOSA2MjguMSwyNjAuMyA2MjcuNCwyNjEuNiA2MjYuNiwyNjIuOSA2MjUuOSwyNjQuMSA2MjUuMiwyNjUuMyA2MjQuNSwyNjYuNSA2MjMuNywyNjcuNyA2MjMuMCwyNjguOSA2MjIuMywyNzAuMCA2MjEuNiwyNzEuMSA2MjAuOCwyNzIuMiA2MjAuMSwyNzMuMyA2MTkuNCwyNzQuNCA2MTguNywyNzUuNSA2MTcuOSwyNzYuNSA2MTcuMiwyNzcuNiA2MTYuNSwyNzguNiA2MTUuOCwyNzkuNiA2MTUuMCwyODAuNyA2MTQuMywyODEuNyA2MTMuNiwyODIuNyA2MTIuOCwyODMuNiA2MTIuMSwyODQuNiA2MTEuNCwyODUuNiA2MTAuNywyODYuNiA2MDkuOSwyODcuNSA2MDkuMiwyODguNSA2MDguNSwyODkuNCA2MDcuOCwyOTAuNCA2MDcuMCwyOTEuMyA2MDYuMywyOTIuMyA2MDUuNiwyOTMuMiA2MDQuOSwyOTQuMSA2MDQuMSwyOTUuMCA2MDMuNCwyOTYuMCA2MDIuNywyOTYuOSA2MDIuMCwyOTcuOCA2MDEuMiwyOTguNyA2MDAuNSwyOTkuNiA1OTkuOCwzMDAuNSA1OTkuMSwzMDEuNCA1OTguMywzMDIuMyA1OTcuNiwzMDMuMSA1OTYuOSwzMDQuMCA1OTYuMiwzMDQuOSA1OTUuNCwzMDUuOCA1OTQuNywzMDYuNyA1OTQuMCwzMDcuNSA1OTMuMywzMDguNCA1OTIuNSwzMDkuMyA1OTEuOCwzMTAuMSA1OTEuMSwzMTEuMCA1OTAuNCwzMTEuOCA1ODkuNiwzMTIuNyA1ODguOSwzMTMuNSA1ODguMiwzMTQuNCA1ODcuNCwzMTUuMiA1ODYuNywzMTYuMSA1ODYuMCwzMTYuOSA1ODUuMywzMTcuOCA1ODQuNSwzMTguNiA1ODMuOCwzMTkuNSA1ODMuMSwzMjAuMyA1ODIuNCwzMjEuMSA1ODEuNiwzMjIuMCA1ODAuOSwzMjIuOCA1ODAuMiwzMjMuNiA1NzkuNSwzMjQuNSA1NzguNywzMjUuMyA1NzguMCwzMjYuMSA1NzcuMywzMjYuOSA1NzYuNiwzMjcuOCA1NzUuOCwzMjguNiA1NzUuMSwzMjkuNCA1NzQuNCwzMzAuMiA1NzMuNywzMzEuMCA1NzIuOSwzMzEuOCA1NzIuMiwzMzIuNyA1NzEuNSwzMzMuNSA1NzAuOCwzMzQuMyA1NzAuMCwzMzUuMSA1NjkuMywzMzUuOSA1NjguNiwzMzYuNyA1NjcuOSwzMzcuNSA1NjcuMSwzMzguMyA1NjYuNCwzMzkuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk3NzA2IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9Ijc0OS4wLDIyNC4wIDc0OS43LDIzMy4wIDc1MC41LDIzNi43IDc1MS4yLDIzOS42IDc1MS45LDI0Mi4xIDc1Mi43LDI0NC4zIDc1My40LDI0Ni4zIDc1NC4xLDI0OC4yIDc1NC44LDI0OS45IDc1NS42LDI1MS42IDc1Ni4zLDI1My4yIDc1Ny4wLDI1NC43IDc1Ny43LDI1Ni4yIDc1OC41LDI1Ny42IDc1OS4yLDI1OC45IDc1OS45LDI2MC4zIDc2MC42LDI2MS42IDc2MS40LDI2Mi45IDc2Mi4xLDI2NC4xIDc2Mi44LDI2NS4zIDc2My41LDI2Ni41IDc2NC4zLDI2Ny43IDc2NS4wLDI2OC45IDc2NS43LDI3MC4wIDc2Ni40LDI3MS4xIDc2Ny4yLDI3Mi4yIDc2Ny45LDI3My4zIDc2OC42LDI3NC40IDc2OS4zLDI3NS41IDc3MC4xLDI3Ni41IDc3MC44LDI3Ny42IDc3MS41LDI3OC42IDc3Mi4yLDI3OS42IDc3My4wLDI4MC43IDc3My43LDI4MS43IDc3NC40LDI4Mi43IDc3NS4yLDI4My42IDc3NS45LDI4NC42IDc3Ni42LDI4NS42IDc3Ny4zLDI4Ni42IDc3OC4xLDI4Ny41IDc3OC44LDI4OC41IDc3OS41LDI4OS40IDc4MC4yLDI5MC40IDc4MS4wLDI5MS4zIDc4MS43LDI5Mi4zIDc4Mi40LDI5My4yIDc4My4xLDI5NC4xIDc4My45LDI5NS4wIDc4NC42LDI5Ni4wIDc4NS4zLDI5Ni45IDc4Ni4wLDI5Ny44IDc4Ni44LDI5OC43IDc4Ny41LDI5OS42IDc4OC4yLDMwMC41IDc4OC45LDMwMS40IDc4OS43LDMwMi4zIDc5MC40LDMwMy4xIDc5MS4xLDMwNC4wIDc5MS44LDMwNC45IDc5Mi42LDMwNS44IDc5My4zLDMwNi43IDc5NC4wLDMwNy41IDc5NC43LDMwOC40IDc5NS41LDMwOS4zIDc5Ni4yLDMxMC4xIDc5Ni45LDMxMS4wIDc5Ny42LDMxMS44IDc5OC40LDMxMi43IDc5OS4xLDMxMy41IDc5OS44LDMxNC40IDgwMC42LDMxNS4yIDgwMS4zLDMxNi4xIDgwMi4wLDMxNi45IDgwMi43LDMxNy44IDgwMy41LDMxOC42IDgwNC4yLDMxOS41IDgwNC45LDMyMC4zIDgwNS42LDMyMS4xIDgwNi40LDMyMi4wIDgwNy4xLDMyMi44IDgwNy44LDMyMy42IDgwOC41LDMyNC41IDgwOS4zLDMyNS4zIDgxMC4wLDMyNi4xIDgxMC43LDMyNi45IDgxMS40LDMyNy44IDgxMi4yLDMyOC42IDgxMi45LDMyOS40IDgxMy42LDMzMC4yIDgxNC4zLDMzMS4wIDgxNS4xLDMzMS44IDgxNS44LDMzMi43IDgxNi41LDMzMy41IDgxNy4yLDMzNC4zIDgxOC4wLDMzNS4xIDgxOC43LDMzNS45IDgxOS40LDMzNi43IDgyMC4xLDMzNy41IDgyMC45LDMzOC4zIDgyMS42LDMzOS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iNjM5LjAsMjI0LjAgNjM4LjMsMjE1LjAgNjM3LjUsMjExLjMgNjM2LjgsMjA4LjQgNjM2LjEsMjA1LjkgNjM1LjMsMjAzLjcgNjM0LjYsMjAxLjcgNjMzLjksMTk5LjggNjMzLjIsMTk4LjEgNjMyLjQsMTk2LjQgNjMxLjcsMTk0LjggNjMxLjAsMTkzLjMgNjMwLjMsMTkxLjggNjI5LjUsMTkwLjQgNjI4LjgsMTg5LjEgNjI4LjEsMTg3LjcgNjI3LjQsMTg2LjQgNjI2LjYsMTg1LjEgNjI1LjksMTgzLjkgNjI1LjIsMTgyLjcgNjI0LjUsMTgxLjUgNjIzLjcsMTgwLjMgNjIzLjAsMTc5LjEgNjIyLjMsMTc4LjAgNjIxLjYsMTc2LjkgNjIwLjgsMTc1LjggNjIwLjEsMTc0LjcgNjE5LjQsMTczLjYgNjE4LjcsMTcyLjUgNjE3LjksMTcxLjUgNjE3LjIsMTcwLjQgNjE2LjUsMTY5LjQgNjE1LjgsMTY4LjQgNjE1LjAsMTY3LjMgNjE0LjMsMTY2LjMgNjEzLjYsMTY1LjMgNjEyLjgsMTY0LjQgNjEyLjEsMTYzLjQgNjExLjQsMTYyLjQgNjEwLjcsMTYxLjQgNjA5LjksMTYwLjUgNjA5LjIsMTU5LjUgNjA4LjUsMTU4LjYgNjA3LjgsMTU3LjYgNjA3LjAsMTU2LjcgNjA2LjMsMTU1LjcgNjA1LjYsMTU0LjggNjA0LjksMTUzLjkgNjA0LjEsMTUzLjAgNjAzLjQsMTUyLjAgNjAyLjcsMTUxLjEgNjAyLjAsMTUwLjIgNjAxLjIsMTQ5LjMgNjAwLjUsMTQ4LjQgNTk5LjgsMTQ3LjUgNTk5LjEsMTQ2LjYgNTk4LjMsMTQ1LjcgNTk3LjYsMTQ0LjkgNTk2LjksMTQ0LjAgNTk2LjIsMTQzLjEgNTk1LjQsMTQyLjIgNTk0LjcsMTQxLjMgNTk0LjAsMTQwLjUgNTkzLjMsMTM5LjYgNTkyLjUsMTM4LjcgNTkxLjgsMTM3LjkgNTkxLjEsMTM3LjAgNTkwLjQsMTM2LjIgNTg5LjYsMTM1LjMgNTg4LjksMTM0LjUgNTg4LjIsMTMzLjYgNTg3LjQsMTMyLjggNTg2LjcsMTMxLjkgNTg2LjAsMTMxLjEgNTg1LjMsMTMwLjIgNTg0LjUsMTI5LjQgNTgzLjgsMTI4LjUgNTgzLjEsMTI3LjcgNTgyLjQsMTI2LjkgNTgxLjYsMTI2LjAgNTgwLjksMTI1LjIgNTgwLjIsMTI0LjQgNTc5LjUsMTIzLjUgNTc4LjcsMTIyLjcgNTc4LjAsMTIxLjkgNTc3LjMsMTIxLjEgNTc2LjYsMTIwLjIgNTc1LjgsMTE5LjQgNTc1LjEsMTE4LjYgNTc0LjQsMTE3LjggNTczLjcsMTE3LjAgNTcyLjksMTE2LjIgNTcyLjIsMTE1LjMgNTcxLjUsMTE0LjUgNTcwLjgsMTEzLjcgNTcwLjAsMTEyLjkgNTY5LjMsMTEyLjEgNTY4LjYsMTExLjMgNTY3LjksMTEwLjUgNTY3LjEsMTA5LjcgNTY2LjQsMTA4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI3NDkuMCwyMjQuMCA3NDkuNywyMTUuMCA3NTAuNSwyMTEuMyA3NTEuMiwyMDguNCA3NTEuOSwyMDUuOSA3NTIuNywyMDMuNyA3NTMuNCwyMDEuNyA3NTQuMSwxOTkuOCA3NTQuOCwxOTguMSA3NTUuNiwxOTYuNCA3NTYuMywxOTQuOCA3NTcuMCwxOTMuMyA3NTcuNywxOTEuOCA3NTguNSwxOTAuNCA3NTkuMiwxODkuMSA3NTkuOSwxODcuNyA3NjAuNiwxODYuNCA3NjEuNCwxODUuMSA3NjIuMSwxODMuOSA3NjIuOCwxODIuNyA3NjMuNSwxODEuNSA3NjQuMywxODAuMyA3NjUuMCwxNzkuMSA3NjUuNywxNzguMCA3NjYuNCwxNzYuOSA3NjcuMiwxNzUuOCA3NjcuOSwxNzQuNyA3NjguNiwxNzMuNiA3NjkuMywxNzIuNSA3NzAuMSwxNzEuNSA3NzAuOCwxNzAuNCA3NzEuNSwxNjkuNCA3NzIuMiwxNjguNCA3NzMuMCwxNjcuMyA3NzMuNywxNjYuMyA3NzQuNCwxNjUuMyA3NzUuMiwxNjQuNCA3NzUuOSwxNjMuNCA3NzYuNiwxNjIuNCA3NzcuMywxNjEuNCA3NzguMSwxNjAuNSA3NzguOCwxNTkuNSA3NzkuNSwxNTguNiA3ODAuMiwxNTcuNiA3ODEuMCwxNTYuNyA3ODEuNywxNTUuNyA3ODIuNCwxNTQuOCA3ODMuMSwxNTMuOSA3ODMuOSwxNTMuMCA3ODQuNiwxNTIuMCA3ODUuMywxNTEuMSA3ODYuMCwxNTAuMiA3ODYuOCwxNDkuMyA3ODcuNSwxNDguNCA3ODguMiwxNDcuNSA3ODguOSwxNDYuNiA3ODkuNywxNDUuNyA3OTAuNCwxNDQuOSA3OTEuMSwxNDQuMCA3OTEuOCwxNDMuMSA3OTIuNiwxNDIuMiA3OTMuMywxNDEuMyA3OTQuMCwxNDAuNSA3OTQuNywxMzkuNiA3OTUuNSwxMzguNyA3OTYuMiwxMzcuOSA3OTYuOSwxMzcuMCA3OTcuNiwxMzYuMiA3OTguNCwxMzUuMyA3OTkuMSwxMzQuNSA3OTkuOCwxMzMuNiA4MDAuNiwxMzIuOCA4MDEuMywxMzEuOSA4MDIuMCwxMzEuMSA4MDIuNywxMzAuMiA4MDMuNSwxMjkuNCA4MDQuMiwxMjguNSA4MDQuOSwxMjcuNyA4MDUuNiwxMjYuOSA4MDYuNCwxMjYuMCA4MDcuMSwxMjUuMiA4MDcuOCwxMjQuNCA4MDguNSwxMjMuNSA4MDkuMywxMjIuNyA4MTAuMCwxMjEuOSA4MTAuNywxMjEuMSA4MTEuNCwxMjAuMiA4MTIuMiwxMTkuNCA4MTIuOSwxMTguNiA4MTMuNiwxMTcuOCA4MTQuMywxMTcuMCA4MTUuMSwxMTYuMiA4MTUuOCwxMTUuMyA4MTYuNSwxMTQuNSA4MTcuMiwxMTMuNyA4MTguMCwxMTIuOSA4MTguNywxMTIuMSA4MTkuNCwxMTEuMyA4MjAuMSwxMTAuNSA4MjAuOSwxMDkuNyA4MjEuNiwxMDguOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk3NzA2IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9IjU0Ni44LDM1MS42IDU0OS4wLDM0OS4wIDU1MS4yLDM0Ni41IDU1My40LDM0My45IDU1NS42LDM0MS40IDU1Ny43LDMzOC44IDU1OS45LDMzNi4zIDU2Mi4wLDMzMy43IDU2NC4xLDMzMS4yIDU2Ni4yLDMyOC42IDU2OC4zLDMyNi4xIDU3MC40LDMyMy41IDU3Mi40LDMyMS4wIDU3NC40LDMxOC40IDU3Ni40LDMxNS45IDU3OC40LDMxMy4zIDU4MC40LDMxMC44IDU4Mi4zLDMwOC4yIDU4NC4yLDMwNS43IDU4Ni4xLDMwMy4xIDU4OC4wLDMwMC42IDU4OS44LDI5OC4wIDU5MS42LDI5NS41IDU5My40LDI5Mi45IDU5NS4xLDI5MC40IDU5Ni44LDI4Ny44IDU5OC40LDI4NS4yIDYwMC4wLDI4Mi43IDYwMS42LDI4MC4xIDYwMy4xLDI3Ny42IDYwNC42LDI3NS4wIDYwNi4xLDI3Mi41IDYwNy40LDI2OS45IDYwOC44LDI2Ny40IDYxMC4wLDI2NC44IDYxMS4yLDI2Mi4zIDYxMi40LDI1OS43IDYxMy41LDI1Ny4yIDYxNC41LDI1NC42IDYxNS40LDI1Mi4xIDYxNi4zLDI0OS41IDYxNy4xLDI0Ny4wIDYxNy44LDI0NC40IDYxOC41LDI0MS45IDYxOS4xLDIzOS4zIDYxOS41LDIzNi44IDYxOS45LDIzNC4yIDYyMC4yLDIzMS43IDYyMC41LDIyOS4xIDYyMC42LDIyNi42IDYyMC42LDIyNC4wIDYyMC42LDIyMS40IDYyMC41LDIxOC45IDYyMC4yLDIxNi4zIDYxOS45LDIxMy44IDYxOS41LDIxMS4yIDYxOS4xLDIwOC43IDYxOC41LDIwNi4xIDYxNy44LDIwMy42IDYxNy4xLDIwMS4wIDYxNi4zLDE5OC41IDYxNS40LDE5NS45IDYxNC41LDE5My40IDYxMy41LDE5MC44IDYxMi40LDE4OC4zIDYxMS4yLDE4NS43IDYxMC4wLDE4My4yIDYwOC44LDE4MC42IDYwNy40LDE3OC4xIDYwNi4xLDE3NS41IDYwNC42LDE3My4wIDYwMy4xLDE3MC40IDYwMS42LDE2Ny45IDYwMC4wLDE2NS4zIDU5OC40LDE2Mi44IDU5Ni44LDE2MC4yIDU5NS4xLDE1Ny42IDU5My40LDE1NS4xIDU5MS42LDE1Mi41IDU4OS44LDE1MC4wIDU4OC4wLDE0Ny40IDU4Ni4xLDE0NC45IDU4NC4yLDE0Mi4zIDU4Mi4zLDEzOS44IDU4MC40LDEzNy4yIDU3OC40LDEzNC43IDU3Ni40LDEzMi4xIDU3NC40LDEyOS42IDU3Mi40LDEyNy4wIDU3MC40LDEyNC41IDU2OC4zLDEyMS45IDU2Ni4yLDExOS40IDU2NC4xLDExNi44IDU2Mi4wLDExNC4zIDU1OS45LDExMS43IDU1Ny43LDEwOS4yIDU1NS42LDEwNi42IDU1My40LDEwNC4xIDU1MS4yLDEwMS41IDU0OS4wLDk5LjAgNTQ2LjgsOTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9Ijg0MS4yLDM1MS42IDgzOS4wLDM0OS4wIDgzNi44LDM0Ni41IDgzNC42LDM0My45IDgzMi40LDM0MS40IDgzMC4zLDMzOC44IDgyOC4xLDMzNi4zIDgyNi4wLDMzMy43IDgyMy45LDMzMS4yIDgyMS44LDMyOC42IDgxOS43LDMyNi4xIDgxNy42LDMyMy41IDgxNS42LDMyMS4wIDgxMy42LDMxOC40IDgxMS42LDMxNS45IDgwOS42LDMxMy4zIDgwNy42LDMxMC44IDgwNS43LDMwOC4yIDgwMy44LDMwNS43IDgwMS45LDMwMy4xIDgwMC4wLDMwMC42IDc5OC4yLDI5OC4wIDc5Ni40LDI5NS41IDc5NC42LDI5Mi45IDc5Mi45LDI5MC40IDc5MS4yLDI4Ny44IDc4OS42LDI4NS4yIDc4OC4wLDI4Mi43IDc4Ni40LDI4MC4xIDc4NC45LDI3Ny42IDc4My40LDI3NS4wIDc4MS45LDI3Mi41IDc4MC42LDI2OS45IDc3OS4yLDI2Ny40IDc3OC4wLDI2NC44IDc3Ni44LDI2Mi4zIDc3NS42LDI1OS43IDc3NC41LDI1Ny4yIDc3My41LDI1NC42IDc3Mi42LDI1Mi4xIDc3MS43LDI0OS41IDc3MC45LDI0Ny4wIDc3MC4yLDI0NC40IDc2OS41LDI0MS45IDc2OC45LDIzOS4zIDc2OC41LDIzNi44IDc2OC4xLDIzNC4yIDc2Ny44LDIzMS43IDc2Ny41LDIyOS4xIDc2Ny40LDIyNi42IDc2Ny40LDIyNC4wIDc2Ny40LDIyMS40IDc2Ny41LDIxOC45IDc2Ny44LDIxNi4zIDc2OC4xLDIxMy44IDc2OC41LDIxMS4yIDc2OC45LDIwOC43IDc2OS41LDIwNi4xIDc3MC4yLDIwMy42IDc3MC45LDIwMS4wIDc3MS43LDE5OC41IDc3Mi42LDE5NS45IDc3My41LDE5My40IDc3NC41LDE5MC44IDc3NS42LDE4OC4zIDc3Ni44LDE4NS43IDc3OC4wLDE4My4yIDc3OS4yLDE4MC42IDc4MC42LDE3OC4xIDc4MS45LDE3NS41IDc4My40LDE3My4wIDc4NC45LDE3MC40IDc4Ni40LDE2Ny45IDc4OC4wLDE2NS4zIDc4OS42LDE2Mi44IDc5MS4yLDE2MC4yIDc5Mi45LDE1Ny42IDc5NC42LDE1NS4xIDc5Ni40LDE1Mi41IDc5OC4yLDE1MC4wIDgwMC4wLDE0Ny40IDgwMS45LDE0NC45IDgwMy44LDE0Mi4zIDgwNS43LDEzOS44IDgwNy42LDEzNy4yIDgwOS42LDEzNC43IDgxMS42LDEzMi4xIDgxMy42LDEyOS42IDgxNS42LDEyNy4wIDgxNy42LDEyNC41IDgxOS43LDEyMS45IDgyMS44LDExOS40IDgyMy45LDExNi44IDgyNi4wLDExNC4zIDgyOC4xLDExMS43IDgzMC4zLDEwOS4yIDgzMi40LDEwNi42IDgzNC42LDEwNC4xIDgzNi44LDEwMS41IDgzOS4wLDk5LjAgODQxLjIsOTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9IjYyMC42LDIyNC4wIDYyMC4xLDIzMi45IDYxOS42LDIzNi43IDYxOS4wLDIzOS41IDYxOC41LDI0Mi4wIDYxNy45LDI0NC4xIDYxNy40LDI0Ni4xIDYxNi44LDI0Ny45IDYxNi4zLDI0OS42IDYxNS44LDI1MS4yIDYxNS4yLDI1Mi43IDYxNC43LDI1NC4yIDYxNC4xLDI1NS42IDYxMy42LDI1Ni45IDYxMy4wLDI1OC4yIDYxMi41LDI1OS41IDYxMi4wLDI2MC43IDYxMS40LDI2MS45IDYxMC45LDI2My4xIDYxMC4zLDI2NC4yIDYwOS44LDI2NS4zIDYwOS4yLDI2Ni40IDYwOC43LDI2Ny41IDYwOC4yLDI2OC42IDYwNy42LDI2OS42IDYwNy4xLDI3MC42IDYwNi41LDI3MS42IDYwNi4wLDI3Mi42IDYwNS40LDI3My42IDYwNC45LDI3NC41IDYwNC40LDI3NS41IDYwMy44LDI3Ni40IDYwMy4zLDI3Ny40IDYwMi43LDI3OC4zIDYwMi4yLDI3OS4yIDYwMS43LDI4MC4xIDYwMS4xLDI4MS4wIDYwMC42LDI4MS45IDYwMC4wLDI4Mi43IDU5OS41LDI4My42IDU5OC45LDI4NC40IDU5OC40LDI4NS4zIDU5Ny45LDI4Ni4xIDU5Ny4zLDI4Ny4wIDU5Ni44LDI4Ny44IDU5Ni4yLDI4OC42IDU5NS43LDI4OS40IDU5NS4xLDI5MC4zIDU5NC42LDI5MS4xIDU5NC4xLDI5MS45IDU5My41LDI5Mi43IDU5My4wLDI5My41IDU5Mi40LDI5NC4yIDU5MS45LDI5NS4wIDU5MS4zLDI5NS44IDU5MC44LDI5Ni42IDU5MC4zLDI5Ny4zIDU4OS43LDI5OC4xIDU4OS4yLDI5OC45IDU4OC42LDI5OS42IDU4OC4xLDMwMC40IDU4Ny42LDMwMS4xIDU4Ny4wLDMwMS45IDU4Ni41LDMwMi42IDU4NS45LDMwMy40IDU4NS40LDMwNC4xIDU4NC44LDMwNC44IDU4NC4zLDMwNS42IDU4My44LDMwNi4zIDU4My4yLDMwNy4wIDU4Mi43LDMwNy43IDU4Mi4xLDMwOC41IDU4MS42LDMwOS4yIDU4MS4wLDMwOS45IDU4MC41LDMxMC42IDU4MC4wLDMxMS4zIDU3OS40LDMxMi4wIDU3OC45LDMxMi43IDU3OC4zLDMxMy40IDU3Ny44LDMxNC4xIDU3Ny4yLDMxNC44IDU3Ni43LDMxNS41IDU3Ni4yLDMxNi4yIDU3NS42LDMxNi45IDU3NS4xLDMxNy42IDU3NC41LDMxOC4zIDU3NC4wLDMxOS4wIDU3My41LDMxOS43IDU3Mi45LDMyMC4zIDU3Mi40LDMyMS4wIDU3MS44LDMyMS43IDU3MS4zLDMyMi40IDU3MC43LDMyMy4xIDU3MC4yLDMyMy43IDU2OS43LDMyNC40IDU2OS4xLDMyNS4xIDU2OC42LDMyNS43IDU2OC4wLDMyNi40IDU2Ny41LDMyNy4xIDU2Ni45LDMyNy43IDU2Ni40LDMyOC40IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHBvbHlsaW5lIHBvaW50cz0iNzY3LjQsMjI0LjAgNzY3LjksMjMyLjkgNzY4LjQsMjM2LjcgNzY5LjAsMjM5LjUgNzY5LjUsMjQyLjAgNzcwLjEsMjQ0LjEgNzcwLjYsMjQ2LjEgNzcxLjIsMjQ3LjkgNzcxLjcsMjQ5LjYgNzcyLjIsMjUxLjIgNzcyLjgsMjUyLjcgNzczLjMsMjU0LjIgNzczLjksMjU1LjYgNzc0LjQsMjU2LjkgNzc1LjAsMjU4LjIgNzc1LjUsMjU5LjUgNzc2LjAsMjYwLjcgNzc2LjYsMjYxLjkgNzc3LjEsMjYzLjEgNzc3LjcsMjY0LjIgNzc4LjIsMjY1LjMgNzc4LjgsMjY2LjQgNzc5LjMsMjY3LjUgNzc5LjgsMjY4LjYgNzgwLjQsMjY5LjYgNzgwLjksMjcwLjYgNzgxLjUsMjcxLjYgNzgyLjAsMjcyLjYgNzgyLjYsMjczLjYgNzgzLjEsMjc0LjUgNzgzLjYsMjc1LjUgNzg0LjIsMjc2LjQgNzg0LjcsMjc3LjQgNzg1LjMsMjc4LjMgNzg1LjgsMjc5LjIgNzg2LjMsMjgwLjEgNzg2LjksMjgxLjAgNzg3LjQsMjgxLjkgNzg4LjAsMjgyLjcgNzg4LjUsMjgzLjYgNzg5LjEsMjg0LjQgNzg5LjYsMjg1LjMgNzkwLjEsMjg2LjEgNzkwLjcsMjg3LjAgNzkxLjIsMjg3LjggNzkxLjgsMjg4LjYgNzkyLjMsMjg5LjQgNzkyLjksMjkwLjMgNzkzLjQsMjkxLjEgNzkzLjksMjkxLjkgNzk0LjUsMjkyLjcgNzk1LjAsMjkzLjUgNzk1LjYsMjk0LjIgNzk2LjEsMjk1LjAgNzk2LjcsMjk1LjggNzk3LjIsMjk2LjYgNzk3LjcsMjk3LjMgNzk4LjMsMjk4LjEgNzk4LjgsMjk4LjkgNzk5LjQsMjk5LjYgNzk5LjksMzAwLjQgODAwLjQsMzAxLjEgODAxLjAsMzAxLjkgODAxLjUsMzAyLjYgODAyLjEsMzAzLjQgODAyLjYsMzA0LjEgODAzLjIsMzA0LjggODAzLjcsMzA1LjYgODA0LjIsMzA2LjMgODA0LjgsMzA3LjAgODA1LjMsMzA3LjcgODA1LjksMzA4LjUgODA2LjQsMzA5LjIgODA3LjAsMzA5LjkgODA3LjUsMzEwLjYgODA4LjAsMzExLjMgODA4LjYsMzEyLjAgODA5LjEsMzEyLjcgODA5LjcsMzEzLjQgODEwLjIsMzE0LjEgODEwLjgsMzE0LjggODExLjMsMzE1LjUgODExLjgsMzE2LjIgODEyLjQsMzE2LjkgODEyLjksMzE3LjYgODEzLjUsMzE4LjMgODE0LjAsMzE5LjAgODE0LjUsMzE5LjcgODE1LjEsMzIwLjMgODE1LjYsMzIxLjAgODE2LjIsMzIxLjcgODE2LjcsMzIyLjQgODE3LjMsMzIzLjEgODE3LjgsMzIzLjcgODE4LjMsMzI0LjQgODE4LjksMzI1LjEgODE5LjQsMzI1LjcgODIwLjAsMzI2LjQgODIwLjUsMzI3LjEgODIxLjEsMzI3LjcgODIxLjYsMzI4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8cG9seWxpbmUgcG9pbnRzPSI2MjAuNiwyMjQuMCA2MjAuMSwyMTUuMSA2MTkuNiwyMTEuMyA2MTkuMCwyMDguNSA2MTguNSwyMDYuMCA2MTcuOSwyMDMuOSA2MTcuNCwyMDEuOSA2MTYuOCwyMDAuMSA2MTYuMywxOTguNCA2MTUuOCwxOTYuOCA2MTUuMiwxOTUuMyA2MTQuNywxOTMuOCA2MTQuMSwxOTIuNCA2MTMuNiwxOTEuMSA2MTMuMCwxODkuOCA2MTIuNSwxODguNSA2MTIuMCwxODcuMyA2MTEuNCwxODYuMSA2MTAuOSwxODQuOSA2MTAuMywxODMuOCA2MDkuOCwxODIuNyA2MDkuMiwxODEuNiA2MDguNywxODAuNSA2MDguMiwxNzkuNCA2MDcuNiwxNzguNCA2MDcuMSwxNzcuNCA2MDYuNSwxNzYuNCA2MDYuMCwxNzUuNCA2MDUuNCwxNzQuNCA2MDQuOSwxNzMuNSA2MDQuNCwxNzIuNSA2MDMuOCwxNzEuNiA2MDMuMywxNzAuNiA2MDIuNywxNjkuNyA2MDIuMiwxNjguOCA2MDEuNywxNjcuOSA2MDEuMSwxNjcuMCA2MDAuNiwxNjYuMSA2MDAuMCwxNjUuMyA1OTkuNSwxNjQuNCA1OTguOSwxNjMuNiA1OTguNCwxNjIuNyA1OTcuOSwxNjEuOSA1OTcuMywxNjEuMCA1OTYuOCwxNjAuMiA1OTYuMiwxNTkuNCA1OTUuNywxNTguNiA1OTUuMSwxNTcuNyA1OTQuNiwxNTYuOSA1OTQuMSwxNTYuMSA1OTMuNSwxNTUuMyA1OTMuMCwxNTQuNSA1OTIuNCwxNTMuOCA1OTEuOSwxNTMuMCA1OTEuMywxNTIuMiA1OTAuOCwxNTEuNCA1OTAuMywxNTAuNyA1ODkuNywxNDkuOSA1ODkuMiwxNDkuMSA1ODguNiwxNDguNCA1ODguMSwxNDcuNiA1ODcuNiwxNDYuOSA1ODcuMCwxNDYuMSA1ODYuNSwxNDUuNCA1ODUuOSwxNDQuNiA1ODUuNCwxNDMuOSA1ODQuOCwxNDMuMiA1ODQuMywxNDIuNCA1ODMuOCwxNDEuNyA1ODMuMiwxNDEuMCA1ODIuNywxNDAuMyA1ODIuMSwxMzkuNSA1ODEuNiwxMzguOCA1ODEuMCwxMzguMSA1ODAuNSwxMzcuNCA1ODAuMCwxMzYuNyA1NzkuNCwxMzYuMCA1NzguOSwxMzUuMyA1NzguMywxMzQuNiA1NzcuOCwxMzMuOSA1NzcuMiwxMzMuMiA1NzYuNywxMzIuNSA1NzYuMiwxMzEuOCA1NzUuNiwxMzEuMSA1NzUuMSwxMzAuNCA1NzQuNSwxMjkuNyA1NzQuMCwxMjkuMCA1NzMuNSwxMjguMyA1NzIuOSwxMjcuNyA1NzIuNCwxMjcuMCA1NzEuOCwxMjYuMyA1NzEuMywxMjUuNiA1NzAuNywxMjQuOSA1NzAuMiwxMjQuMyA1NjkuNywxMjMuNiA1NjkuMSwxMjIuOSA1NjguNiwxMjIuMyA1NjguMCwxMjEuNiA1NjcuNSwxMjAuOSA1NjYuOSwxMjAuMyA1NjYuNCwxMTkuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk3NzA2IiBzdHJva2Utd2lkdGg9IjIiLz4NCjxwb2x5bGluZSBwb2ludHM9Ijc2Ny40LDIyNC4wIDc2Ny45LDIxNS4xIDc2OC40LDIxMS4zIDc2OS4wLDIwOC41IDc2OS41LDIwNi4wIDc3MC4xLDIwMy45IDc3MC42LDIwMS45IDc3MS4yLDIwMC4xIDc3MS43LDE5OC40IDc3Mi4yLDE5Ni44IDc3Mi44LDE5NS4zIDc3My4zLDE5My44IDc3My45LDE5Mi40IDc3NC40LDE5MS4xIDc3NS4wLDE4OS44IDc3NS41LDE4OC41IDc3Ni4wLDE4Ny4zIDc3Ni42LDE4Ni4xIDc3Ny4xLDE4NC45IDc3Ny43LDE4My44IDc3OC4yLDE4Mi43IDc3OC44LDE4MS42IDc3OS4zLDE4MC41IDc3OS44LDE3OS40IDc4MC40LDE3OC40IDc4MC45LDE3Ny40IDc4MS41LDE3Ni40IDc4Mi4wLDE3NS40IDc4Mi42LDE3NC40IDc4My4xLDE3My41IDc4My42LDE3Mi41IDc4NC4yLDE3MS42IDc4NC43LDE3MC42IDc4NS4zLDE2OS43IDc4NS44LDE2OC44IDc4Ni4zLDE2Ny45IDc4Ni45LDE2Ny4wIDc4Ny40LDE2Ni4xIDc4OC4wLDE2NS4zIDc4OC41LDE2NC40IDc4OS4xLDE2My42IDc4OS42LDE2Mi43IDc5MC4xLDE2MS45IDc5MC43LDE2MS4wIDc5MS4yLDE2MC4yIDc5MS44LDE1OS40IDc5Mi4zLDE1OC42IDc5Mi45LDE1Ny43IDc5My40LDE1Ni45IDc5My45LDE1Ni4xIDc5NC41LDE1NS4zIDc5NS4wLDE1NC41IDc5NS42LDE1My44IDc5Ni4xLDE1My4wIDc5Ni43LDE1Mi4yIDc5Ny4yLDE1MS40IDc5Ny43LDE1MC43IDc5OC4zLDE0OS45IDc5OC44LDE0OS4xIDc5OS40LDE0OC40IDc5OS45LDE0Ny42IDgwMC40LDE0Ni45IDgwMS4wLDE0Ni4xIDgwMS41LDE0NS40IDgwMi4xLDE0NC42IDgwMi42LDE0My45IDgwMy4yLDE0My4yIDgwMy43LDE0Mi40IDgwNC4yLDE0MS43IDgwNC44LDE0MS4wIDgwNS4zLDE0MC4zIDgwNS45LDEzOS41IDgwNi40LDEzOC44IDgwNy4wLDEzOC4xIDgwNy41LDEzNy40IDgwOC4wLDEzNi43IDgwOC42LDEzNi4wIDgwOS4xLDEzNS4zIDgwOS43LDEzNC42IDgxMC4yLDEzMy45IDgxMC44LDEzMy4yIDgxMS4zLDEzMi41IDgxMS44LDEzMS44IDgxMi40LDEzMS4xIDgxMi45LDEzMC40IDgxMy41LDEyOS43IDgxNC4wLDEyOS4wIDgxNC41LDEyOC4zIDgxNS4xLDEyNy43IDgxNS42LDEyNy4wIDgxNi4yLDEyNi4zIDgxNi43LDEyNS42IDgxNy4zLDEyNC45IDgxNy44LDEyNC4zIDgxOC4zLDEyMy42IDgxOC45LDEyMi45IDgxOS40LDEyMi4zIDgyMC4wLDEyMS42IDgyMC41LDEyMC45IDgyMS4xLDEyMC4zIDgyMS42LDExOS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTc3MDYiIHN0cm9rZS13aWR0aD0iMiIvPg0KPHRleHQgeD0iNjk0LjAiIHk9IjM5Mi4wIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDU5NjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNzAwIiBvcGFjaXR5PSIxLjAiPnAgPSAxLCBxID0gMe+8muS4jeWumjwvdGV4dD4NCjwvc3ZnPg==" alt="图 7-1 二次型等值线：正定对应闭合椭圆，不定对应双曲线"><figcaption>图 7-1 二次型等值线：正定对应闭合椭圆，不定对应双曲线</figcaption></figure>
+<h3 id="sec-39" class="toc-h3">7.2 常用标准形/惯性指数题<a class="anchor" href="#sec-39" aria-label="链接"></a></h3>
+<p><strong>例 7.1（2025.1.7 一3）</strong> 求 <span class="math inline">\(f(x,y,z)=4x^2+z^2+4xy+4xz+2yz\)</span> 的秩。</p>
+<p>解：矩阵</p>
+<div class="math-display">\[A=\begin{pmatrix}4&amp;2&amp;2\\2&amp;0&amp;1\\2&amp;1&amp;1\end{pmatrix},\]</div>
+<p>初等变换可化为秩 2，故二次型秩为 2。也可配方：<span class="math inline">\(f=(2x+y+z)^2-y^2\)</span>，正惯性指数 1，负惯性指数 1，秩 2。</p>
+<p><strong>例 7.2（2025.1.7 四）</strong> 用配方法将</p>
+<div class="math-display">\[f(x,y,z)=x^2+4xy-2xz+8y^2+8yz+\lambda z^2\]</div>
+<p>化为标准形，并确定 <span class="math inline">\(\lambda\)</span> 使正惯性指数为 2、负惯性指数为 1。</p>
+<p>解：</p>
+<div class="math-display">\[f=(x+2y-z)^2+(2y+3z)^2+(\lambda-10)z^2.\]</div>
+<p>作可逆变换</p>
+<div class="math-display">\[u=x+2y-z,\quad v=2y+3z,\quad w=z,\]</div>
+<p>得标准形 <span class="math inline">\(u^2+v^2+(\lambda-10)w^2\)</span>。正惯性指数 2、负惯性指数 1 当且仅当 <span class="math inline">\(\lambda-10&lt;0\)</span>，即 <span class="math inline">\(\lambda&lt;10\)</span>。</p>
+<p><strong>例 7.3（2025.6.11 一3）</strong> 设二次型 <span class="math inline">\(f(x_1,x_2,x_3)=x^TAx\)</span>，<span class="math inline">\(A\)</span> 为三阶对称矩阵，其特征多项式为 <span class="math inline">\(\lambda^3-3\lambda^2-\lambda+3\)</span>。求正负惯性指数。</p>
+<p>解：因式分解</p>
+<div class="math-display">\[\lambda^3-3\lambda^2-\lambda+3=(\lambda+1)(\lambda-1)(\lambda-3),\]</div>
+<p>特征值为 <span class="math inline">\(-1,1,3\)</span>，故正惯性指数 2，负惯性指数 1。</p>
+<p><strong>例 7.4（2025.6.11 四）</strong> 将 <span class="math inline">\(f(x,y,z)=-x^2+6xz+4y^2-z^2\)</span> 用正交变换化为标准形。</p>
+<p>解：矩阵 <span class="math inline">\(A=\begin{pmatrix}-1&amp;0&amp;3\\0&amp;4&amp;0\\3&amp;0&amp;-1\end{pmatrix}\)</span>，特征值 <span class="math inline">\(-4,2,4\)</span>，对应标准正交特征向量可取</p>
+<div class="math-display">\[\beta_1=\frac1{\sqrt2}(-1,0,1)^T,\quad
+\beta_2=\frac1{\sqrt2}(1,0,1)^T,\quad
+\beta_3=(0,1,0)^T.\]</div>
+<p>令 <span class="math inline">\(Q=(\beta_1,\beta_2,\beta_3)\)</span>，则 <span class="math inline">\(Q^TAQ=\operatorname{diag}(-4,2,4)\)</span>，标准形为</p>
+<div class="math-display">\[-4y_1^2+2y_2^2+4y_3^2.\]</div>
+<p><strong>例 7.5（2026.1.7 一2）</strong> 判断实对称矩阵</p>
+<div class="math-display">\[A=\begin{pmatrix}1&amp;2&amp;3\\2&amp;4&amp;2\\3&amp;2&amp;1\end{pmatrix},\qquad
+B=\begin{pmatrix}-2&amp;1&amp;0\\1&amp;-1&amp;1\\0&amp;1&amp;3\end{pmatrix}\]</div>
+<p>是否合同；若合同，求变换矩阵。</p>
+<p>解：<span class="math inline">\(A\)</span> 与 <span class="math inline">\(B\)</span> 的正负惯性指数不同（<span class="math inline">\(A\)</span> 为 <span class="math inline">\((2,1)\)</span>，<span class="math inline">\(B\)</span> 为 <span class="math inline">\((1,2)\)</span>），故不合同；因此不存在合同变换矩阵。</p>
+<p><strong>例 7.6（2026.1.7 一3）</strong> 求 <span class="math inline">\(t\in\mathbb R\)</span> 使</p>
+<div class="math-display">\[A=\begin{pmatrix}t&amp;1&amp;1\\1&amp;t&amp;-1\\1&amp;-1&amp;t+1\end{pmatrix}\]</div>
+<p>正定。</p>
+<p>解：正定要求各阶顺序主子式 <span class="math inline">\(&gt;0\)</span>：</p>
+<ul><li>一阶：<span class="math inline">\(t&gt;0\)</span>；</li><li>二阶：<span class="math inline">\(t^2-1&gt;0\)</span>；</li><li>三阶：<span class="math inline">\(\det A=(t+1)(t^2-3)&gt;0\)</span>。</li></ul>
+<p>联立得 <span class="math inline">\(t&gt;\sqrt3\)</span>。</p>
+<p><strong>例 7.7（2026.1.7 四）</strong> 将 <span class="math inline">\(f=x^2+2xy-y^2-2yz+z^2\)</span> 用正交变换化为标准形，并指出正惯性指数。</p>
+<p>解：矩阵</p>
+<div class="math-display">\[A=\begin{pmatrix}1&amp;1&amp;0\\1&amp;-1&amp;-1\\0&amp;-1&amp;1\end{pmatrix},\]</div>
+<p>特征值为 <span class="math inline">\(1,\sqrt3,-\sqrt3\)</span>，故标准形为</p>
+<div class="math-display">\[u^2+\sqrt3v^2-\sqrt3w^2,\]</div>
+<p>正惯性指数为 2。</p>
+<p><strong>例 7.8（2026.6.22 二）</strong> 设 <span class="math inline">\(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)</span> 可逆，<span class="math inline">\(\beta=(b_1,\ldots,b_n)^T\)</span>，<span class="math inline">\(A=\begin{pmatrix}D&amp;\beta\\\beta^T&amp;a\end{pmatrix}\)</span> 为对称矩阵。</p>
+<p>(1) 求 <span class="math inline">\(\det A\)</span>；(2) 给出 <span class="math inline">\(A\)</span> 为正定矩阵的充要条件。</p>
+<p>解：用分块初等变换（Schur 补）：</p>
+<div class="math-display">\[\det A=\det D\left(a-\beta^TD^{-1}\beta\right)
+=\left(\prod_{i=1}^n\lambda_i\right)\left(a-\sum_{i=1}^n\frac{b_i^2}{\lambda_i}\right).\]</div>
+<p><span class="math inline">\(A\)</span> 正定 <span class="math inline">\(\Leftrightarrow D\)</span> 正定且 Schur 补正定 <span class="math inline">\(\Leftrightarrow \lambda_i&gt;0\)</span>（<span class="math inline">\(i=1,\ldots,n\)</span>）且 <span class="math inline">\(a&gt;\sum_{i=1}^n b_i^2/\lambda_i\)</span>。</p>
+<p><strong>例 7.9（2026.6.22 四）</strong> 将 <span class="math inline">\(f=x^2+4xu+2y^2-6yz+2z^2+u^2\)</span> 用正交变换化为标准形，并指出正惯性指数。</p>
+<p>解：矩阵</p>
+<div class="math-display">\[A=\begin{pmatrix}1&amp;0&amp;0&amp;2\\0&amp;2&amp;-3&amp;0\\0&amp;-3&amp;2&amp;0\\2&amp;0&amp;0&amp;1\end{pmatrix},\]</div>
+<p>特征值为 <span class="math inline">\(-1,-1,3,5\)</span>，故标准形为 <span class="math inline">\(-s^2-t^2+3v^2+5w^2\)</span>，正惯性指数为 2。</p>
+<h3 id="sec-40" class="toc-h3">7.3 正定矩阵证明题<a class="anchor" href="#sec-40" aria-label="链接"></a></h3>
+<p><strong>例 7.10（2025.1.7 七）</strong> 设 <span class="math inline">\(A,B\in\mathbb R^{n\times n}\)</span> 对称正定。证明：</p>
+<p>(1) 存在对称正定矩阵 <span class="math inline">\(C\)</span> 使 <span class="math inline">\(C^2=A\)</span>；(2) 存在可逆对称矩阵 <span class="math inline">\(C\)</span> 使 <span class="math inline">\(AB\)</span> 相似于 <span class="math inline">\(CBC\)</span>；(3) <span class="math inline">\((A+B)(A^{-1}+B^{-1})\)</span> 的所有特征值都不小于 <span class="math inline">\(4\)</span>。</p>
+<p>证明思路：</p>
+<ul><li>(1) 正交对角化 <span class="math inline">\(A=Q\Lambda Q^T\)</span>（<span class="math inline">\(\lambda_i&gt;0\)</span>），取 <span class="math inline">\(C=Q\Lambda^{1/2}Q^T\)</span>，则 <span class="math inline">\(C\)</span> 对称正定且 <span class="math inline">\(C^2=A\)</span>。</li><li>(2) 取上述 <span class="math inline">\(C\)</span>（<span class="math inline">\(C^2=A\)</span>），则</li></ul>
+<div class="math-display">\[C^{-1}(AB)C=C^{-1}ABC=CBC\]</div>
+<p>（因为 <span class="math inline">\(C^{-1}A=C^{-1}C^2=C\)</span>），故 <span class="math inline">\(AB\)</span> 相似于 <span class="math inline">\(CBC\)</span>。</p>
+<ul><li>(3) 记 <span class="math inline">\(C^2=A\)</span>，先算</li></ul>
+<div class="math-display">\[(A+B)(A^{-1}+B^{-1})=2E+AB^{-1}+BA^{-1}.\]</div>
+<p>两边用 <span class="math inline">\(C^{-1}\)</span> 和 <span class="math inline">\(C\)</span> 相似变换：</p>
+<div class="math-display">\[C^{-1}(2E+AB^{-1}+BA^{-1})C
+=2E+CB^{-1}C+C^{-1}BC^{-1}
+=2E+X+X^{-1},\]</div>
+<p>其中 <span class="math inline">\(X=CB^{-1}C\)</span> 是对称正定矩阵（因为 <span class="math inline">\(C\)</span> 可逆，<span class="math inline">\(B^{-1}\)</span> 正定）。设 <span class="math inline">\(X\)</span> 的特征值为 <span class="math inline">\(\mu_i&gt;0\)</span>，则 <span class="math inline">\(2E+X+X^{-1}\)</span> 的特征值为</p>
+<div class="math-display">\[2+\mu_i+\frac1{\mu_i}\ge 2+2=4.\]</div>
+<p><strong>例 7.11（2025.6.11 七）</strong> 设 <span class="math inline">\(A\in\mathbb R^{n\times n}\)</span> 对称。证明：(1) 若 <span class="math inline">\(A\)</span> 可逆，则存在 <span class="math inline">\(B\)</span> 使 <span class="math inline">\(AB+B^TA\)</span> 对称正定；(2) 若存在 <span class="math inline">\(B\)</span> 使 <span class="math inline">\(AB+B^TA\)</span> 对称正定，则 <span class="math inline">\(A\)</span> 可逆。</p>
+<p>证明：</p>
+<ul><li>(1) 取 <span class="math inline">\(B=A^{-1}\)</span>（对称），则 <span class="math inline">\(AB+B^TA=E+E=2E\)</span>，正定。</li><li>(2) 反证：若 <span class="math inline">\(A\)</span> 不可逆，存在 <span class="math inline">\(x\ne0\)</span> 使 <span class="math inline">\(Ax=0\)</span>。设 <span class="math inline">\(C=AB+B^TA\)</span> 正定，则</li></ul>
+<div class="math-display">\[x^TCx=x^TABx+x^TB^TAx=(Ax)^TBx+(Bx)^TAx=0,\]</div>
+<p>与 <span class="math inline">\(C\)</span> 正定矛盾。故 <span class="math inline">\(A\)</span> 可逆。</p>
+<p><strong>例 7.12（2025.6.11 七）</strong> 另有解法二：若 <span class="math inline">\(A\)</span> 对称且存在 <span class="math inline">\(B\)</span> 使 <span class="math inline">\(C=AB+B^TA\)</span> 正定，则对任意 <span class="math inline">\(x\ne0\)</span>，</p>
+<div class="math-display">\[x^TCx=(Ax)^TBx+(Bx)^TAx=2(Ax)^T(Bx)\]</div>
+<p>（在适当对称化后可证明）；若 <span class="math inline">\(Ax=0\)</span>，则 <span class="math inline">\(x^TCx=0\)</span>，矛盾。</p>
+<h3 id="sec-41" class="toc-h3">7.4 易错点<a class="anchor" href="#sec-41" aria-label="链接"></a></h3>
+<ul><li>二次型矩阵的非对角元要取系数的一半；求秩/特征值时先写对矩阵。</li><li>正交变换与配方法混淆：正交变换的系数是特征值；配方法的系数不一定是特征值。</li><li>合同（<span class="math inline">\(C^TAC\)</span>）与相似（<span class="math inline">\(P^{-1}AP\)</span>）不同；合同不保持特征值，但保持惯性指数。</li><li>正定只要求“所有顺序主子式 <span class="math inline">\(&gt;0\)</span>”；半正定要求“所有主子式 <span class="math inline">\(\ge0\)</span>”，不要混淆。</li><li>参数题中边界：<span class="math inline">\(\lambda=10\)</span> 时是半正定/退化，不是正定；条件要写严格不等式。</li><li>用 Schur 补判断正定要同时要求 <span class="math inline">\(D\)</span> 正定和 <span class="math inline">\(a-\beta^TD^{-1}\beta&gt;0\)</span>。</li><li>证明正定时不要只验证基向量上的值，必须验证所有非零向量。</li><li>惯性指数在可逆线性变换下不变；但求标准形时变换矩阵必须可逆。</li><li>正定矩阵的乘积不一定正定（除非可交换）；不要随意使用 <span class="math inline">\(AB\)</span> 正定。</li></ul>
+<h2 id="sec-42" class="toc-h2">8. 证明题专题<a class="anchor" href="#sec-42" aria-label="链接"></a></h2>
+<h3 id="sec-43" class="toc-h3">8.1 分块矩阵与秩不等式<a class="anchor" href="#sec-43" aria-label="链接"></a></h3>
+<p><strong>常用分块乘法</strong></p>
+<div class="math-display">\[\begin{pmatrix}E&amp;-A\\0&amp;E\end{pmatrix}
+\begin{pmatrix}AB&amp;0\\B&amp;BC\end{pmatrix}
+\begin{pmatrix}-C&amp;E\\E&amp;0\end{pmatrix}
+=
+\begin{pmatrix}-ABC&amp;0\\0&amp;B\end{pmatrix}.\]</div>
+<p>两边矩阵可逆，故</p>
+<div class="math-display">\[r(ABC)+r(B)=r\begin{pmatrix}AB&amp;0\\B&amp;BC\end{pmatrix}
+\ge r\begin{pmatrix}AB&amp;0\\0&amp;BC\end{pmatrix}=r(AB)+r(BC).\]</div>
+<p>这就是 2025.6.11 三的证明核心。类似地，<span class="math inline">\(r(A^TA)=r(A)\)</span> 可由 <span class="math inline">\(\ker(A^TA)=\ker A\)</span> 或 <span class="math inline">\(r(A^TA)\le r(A)\le r(A^TA)\)</span> 证明。</p>
+<p><strong>分块行列式</strong></p>
+<div class="math-display">\[\det\begin{pmatrix}E&amp;A\\A^T&amp;E\end{pmatrix}
+=\det(E-A^TA)\]</div>
+<p>可由</p>
+<div class="math-display">\[\begin{pmatrix}E&amp;A\\A^T&amp;E\end{pmatrix}
+=
+\begin{pmatrix}E&amp;0\\A^T&amp;E\end{pmatrix}
+\begin{pmatrix}E&amp;A\\0&amp;E-A^TA\end{pmatrix}\]</div>
+<p>取行列式得到。合同变换也类似：</p>
+<div class="math-display">\[\begin{pmatrix}E&amp;0\\-A^T&amp;E\end{pmatrix}
+\begin{pmatrix}E&amp;A\\A^T&amp;E\end{pmatrix}
+\begin{pmatrix}E&amp;-A\\0&amp;E\end{pmatrix}
+=
+\begin{pmatrix}E&amp;0\\0&amp;E-A^TA\end{pmatrix}.\]</div>
+<p><strong>反例/构造</strong></p>
+<ul><li>需要 <span class="math inline">\(A^k=E\)</span> 但 <span class="math inline">\(A^{k-1}\ne E\)</span> 时，用旋转矩阵/分块对角。</li><li>需要“同特征值但不相似”时，用可对角化与不可对角化的两个矩阵（如 2025.1.7 二）。</li><li>需要“同秩但不合同”时，用正负惯性指数不同的对称矩阵。</li></ul>
+<h3 id="sec-44" class="toc-h3">8.2 正定矩阵证明模板<a class="anchor" href="#sec-44" aria-label="链接"></a></h3>
+<ol><li><strong>定义法</strong>：验证对称，再对任意 <span class="math inline">\(x\ne0\)</span>，写 <span class="math inline">\(x^TAx\)</span> 并配方/放缩到正数。</li><li><strong>特征值法</strong>：正交对角化，证所有特征值 <span class="math inline">\(&gt;0\)</span>。</li><li><strong>顺序主子式法</strong>：计算各阶顺序主子式，适用于具体矩阵/参数范围。</li><li><strong>合同法</strong>：找可逆 <span class="math inline">\(C\)</span> 使 <span class="math inline">\(C^TAC=\operatorname{diag}(1,\ldots,1)\)</span> 或正对角阵。</li><li><strong>平方和法</strong>：写 <span class="math inline">\(A=P^TP\)</span> 或 <span class="math inline">\(x^TAx=\sum(p_ix)^2\)</span>，但要求 <span class="math inline">\(P\)</span> 可逆/满秩。</li><li><strong>Schur 补法</strong>：分块 <span class="math inline">\(A=\begin{pmatrix}D&amp;\beta\\\beta^T&amp;a\end{pmatrix}\)</span>，先判 <span class="math inline">\(D\)</span> 正定，再判 <span class="math inline">\(a-\beta^TD^{-1}\beta&gt;0\)</span>。</li><li><strong>反证法</strong>：若 <span class="math inline">\(Ax=0\)</span> 有非零解，构造 <span class="math inline">\(x^T(AB+B^TA)x=0\)</span> 与正定矛盾（2025.6.11 七）。</li></ol>
+<h3 id="sec-45" class="toc-h3">8.3 矩阵方程/可解性证明<a class="anchor" href="#sec-45" aria-label="链接"></a></h3>
+<ul><li>证明 <span class="math inline">\(A^TAX=A^Tb\)</span> 有解：证明 <span class="math inline">\(r(A^TA)=r(A^TA,A^Tb)\)</span>；利用 <span class="math inline">\(r(A^TA)=r(A)\)</span> 及 <span class="math inline">\(r(A^TA,A^Tb)\le r(A^T)\)</span>。</li><li>证明 <span class="math inline">\(AX=0\)</span> 与 <span class="math inline">\(BX=0\)</span> 同解：证明 <span class="math inline">\(\ker A=\ker B\)</span>，或互相包含。</li><li>证明 <span class="math inline">\(AB\)</span> 与 <span class="math inline">\(BA\)</span> 的特征值关系：利用 <span class="math inline">\(AB\)</span> 的非零特征值与 <span class="math inline">\(BA\)</span> 的非零特征值相同（若 <span class="math inline">\(A,B\)</span> 可逆则直接相似；一般用分块矩阵）。</li><li>证明秩不等式：构造分块矩阵，用可逆变换化为对角块，再比较秩。</li></ul>
+<h3 id="sec-46" class="toc-h3">8.4 线性空间与坐标证明<a class="anchor" href="#sec-46" aria-label="链接"></a></h3>
+<ul><li>证明一组向量是基：证明线性无关 + 个数等于维数 + 能生成；或坐标矩阵行列式非零。</li><li>证明子空间：验证非空、对加法、数乘封闭。</li><li>证明子空间直和：<span class="math inline">\(U\cap V=\{0\}\)</span> 且 <span class="math inline">\(\dim(U+V)=\dim U+\dim V\)</span>。</li><li>过渡矩阵：写 <span class="math inline">\((\beta)=(\alpha)P\)</span>，验证每一列是坐标；坐标变换 <span class="math inline">\(x_\alpha=P x_\beta\)</span>。</li><li>证明 <span class="math inline">\(\alpha\)</span> 可由另一组基表示：解坐标方程；若要求所有表示/无解，用秩判定。</li></ul>
+<h3 id="sec-47" class="toc-h3">8.5 正交矩阵/QR/谱分解证明<a class="anchor" href="#sec-47" aria-label="链接"></a></h3>
+<ul><li>正交矩阵：<span class="math inline">\(A^TA=E\)</span>；<span class="math inline">\(\det A=\pm1\)</span>；特征值模为 1。</li><li>对称正交矩阵：<span class="math inline">\(A^2=E\)</span>，特征值 <span class="math inline">\(\pm1\)</span>；谱分解 <span class="math inline">\(A=E-2GG^T\)</span>（<span class="math inline">\(G\)</span> 为 <span class="math inline">\(-1\)</span> 特征空间的标准正交基）。</li><li>QR 分解：Gram-Schmidt 得到 <span class="math inline">\(A=QR\)</span>，<span class="math inline">\(R\)</span> 上三角且主对角元为 <span class="math inline">\(\| \cdot \|&gt;0\)</span>；唯一性用 <span class="math inline">\(Q_2^TQ_1=R_2R_1^{-1}\)</span> 既正交又上三角。</li><li>Schur 引理（如课程涉及）：任何复方阵可上三角化；实对称矩阵可正交对角化。本课程证明题多用后者。</li></ul>
+<h3 id="sec-48" class="toc-h3">8.6 常用辅助结论<a class="anchor" href="#sec-48" aria-label="链接"></a></h3>
+<ul><li>若 <span class="math inline">\(A\)</span> 可逆，则 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(A^{-1}\)</span>、<span class="math inline">\(A^*\)</span> 的特征值关系分别是倒数、<span class="math inline">\(\det A/\lambda\)</span>。</li><li>若 <span class="math inline">\(A^2=A\)</span>，则 <span class="math inline">\(A\)</span> 可对角化，特征值为 0/1，<span class="math inline">\(\operatorname{tr}A=r(A)\)</span>。</li><li>若 <span class="math inline">\(A^2=E\)</span>，则 <span class="math inline">\(A\)</span> 可对角化（最小多项式无重根），特征值为 <span class="math inline">\(\pm1\)</span>。</li><li>若 <span class="math inline">\(A\)</span> 实对称，则不同特征值的特征向量正交；同一特征值的特征向量可正交化。</li><li>若 <span class="math inline">\(A\)</span> 正定，则 <span class="math inline">\(A^{-1}\)</span>、<span class="math inline">\(A^k\)</span>、<span class="math inline">\(A^*\)</span> 也正定；<span class="math inline">\(A\)</span> 的对角元 <span class="math inline">\(&gt;0\)</span>。</li><li>若 <span class="math inline">\(A\)</span> 半正定，则 <span class="math inline">\(\operatorname{tr}A\ge0\)</span>，所有主子式 <span class="math inline">\(\ge0\)</span>。</li><li><span class="math inline">\(\det\)</span> 与特征值：<span class="math inline">\(\det A=\prod\lambda_i\)</span>，<span class="math inline">\(\operatorname{tr}A=\sum\lambda_i\)</span>。</li><li>分块矩阵的秩：<span class="math inline">\(r\begin{pmatrix}X&amp;0\\Y&amp;Z\end{pmatrix}\ge r(X)+r(Z)\)</span>；<span class="math inline">\(r\begin{pmatrix}X&amp;Y\\0&amp;Z\end{pmatrix}\ge r(X)+r(Z)\)</span>。</li></ul>
+<h2 id="sec-49" class="toc-h2">9. 四套真题逐题速查<a class="anchor" href="#sec-49" aria-label="链接"></a></h2>
+<blockquote><p>以下按“题号—考点—关键答案/思路”列出。详细方法见对应章节；原题见四套 PDF。</p></blockquote>
+<h3 id="sec-50" class="toc-h3">9.1 2024—2025 第一学期（2025.1.7）<a class="anchor" href="#sec-50" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题号</th><th style="text-align:left">考点</th><th style="text-align:left">答案/关键思路</th></tr></thead><tbody><tr><td style="text-align:left">一1</td><td style="text-align:left">特征值、伴随、行列式</td><td style="text-align:left">特征值 <span class="math inline">\(1,4,-2\)</span>，得 <span class="math inline">\(35\)</span></td></tr><tr><td style="text-align:left">一2</td><td style="text-align:left">Gram-Schmidt</td><td style="text-align:left">标准正交组见例 6.1</td></tr><tr><td style="text-align:left">一3</td><td style="text-align:left">二次型秩</td><td style="text-align:left">秩为 <span class="math inline">\(2\)</span></td></tr><tr><td style="text-align:left">一4</td><td style="text-align:left">解空间维数/基</td><td style="text-align:left">维数 <span class="math inline">\(2\)</span>，基 <span class="math inline">\((-3,2,1,0)^T,(1,-1,0,1)^T\)</span></td></tr><tr><td style="text-align:left">二</td><td style="text-align:left">相似判定</td><td style="text-align:left"><span class="math inline">\(A\)</span> 不可对角化、<span class="math inline">\(B\)</span> 可对角化，不相似</td></tr><tr><td style="text-align:left">三</td><td style="text-align:left">分块行列式/合同</td><td style="text-align:left"><span class="math inline">\(\det(E-A^TA)\)</span> 与合同变换，见 8.1</td></tr><tr><td style="text-align:left">四</td><td style="text-align:left">二次型配方法/惯性指数</td><td style="text-align:left"><span class="math inline">\(u^2+v^2+(\lambda-10)w^2\)</span>；<span class="math inline">\(\lambda&lt;10\)</span></td></tr><tr><td style="text-align:left">五</td><td style="text-align:left">正交矩阵特征值</td><td style="text-align:left"><span class="math inline">\(\lvert A\rvert=-1\Rightarrow -1\)</span> 是特征值，见例 5.4</td></tr><tr><td style="text-align:left">六</td><td style="text-align:left">过渡矩阵/坐标</td><td style="text-align:left">反向过渡矩阵；<span class="math inline">\(3\varepsilon_1+\varepsilon_2-3\varepsilon_3=-3\alpha_1-7\alpha_2-4\alpha_3\)</span></td></tr><tr><td style="text-align:left">七</td><td style="text-align:left">正定矩阵证明</td><td style="text-align:left">平方根、相似、特征值下界，见例 7.10</td></tr></tbody></table></div>
+<h3 id="sec-51" class="toc-h3">9.2 2024—2025 第二学期（2025.6.11）<a class="anchor" href="#sec-51" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题号</th><th style="text-align:left">考点</th><th style="text-align:left">答案/关键思路</th></tr></thead><tbody><tr><td style="text-align:left">一1</td><td style="text-align:left">特征值、逆、伴随</td><td style="text-align:left"><span class="math inline">\(\frac{2401}{6}\)</span></td></tr><tr><td style="text-align:left">一2</td><td style="text-align:left">特殊矩阵构造</td><td style="text-align:left">旋转矩阵 <span class="math inline">\(A^8=E\)</span>、<span class="math inline">\(A^4=-E\)</span></td></tr><tr><td style="text-align:left">一3</td><td style="text-align:left">由特征多项式求惯性指数</td><td style="text-align:left">特征值 <span class="math inline">\(-1,1,3\)</span>；正 2 负 1</td></tr><tr><td style="text-align:left">一4</td><td style="text-align:left">正交补</td><td style="text-align:left">基 <span class="math inline">\((2,-1,1,0)^T,(-2,1,0,1)^T\)</span></td></tr><tr><td style="text-align:left">二</td><td style="text-align:left">矩阵幂</td><td style="text-align:left">特征值 <span class="math inline">\(0,2,4\)</span>；<span class="math inline">\(A^n=P\operatorname{diag}(0,2^n,4^n)P^{-1}\)</span></td></tr><tr><td style="text-align:left">三</td><td style="text-align:left">分块矩阵/秩不等式</td><td style="text-align:left"><span class="math inline">\(r(ABC)+r(B)\ge r(AB)+r(BC)\)</span>，见 8.1</td></tr><tr><td style="text-align:left">四</td><td style="text-align:left">正交变换化二次型</td><td style="text-align:left"><span class="math inline">\(-4u^2+2v^2+4w^2\)</span></td></tr><tr><td style="text-align:left">五</td><td style="text-align:left">正交且上三角</td><td style="text-align:left">必为对角 <span class="math inline">\(\pm1\)</span> 矩阵</td></tr><tr><td style="text-align:left">六</td><td style="text-align:left">过渡矩阵</td><td style="text-align:left"><span class="math inline">\(M=N^{-1}\)</span>；使两式相等的 <span class="math inline">\(a=b=c=0\)</span></td></tr><tr><td style="text-align:left">七</td><td style="text-align:left">正定矩阵证明</td><td style="text-align:left"><span class="math inline">\(B=A^{-1}\)</span>；反证 <span class="math inline">\(Ax=0\)</span> 矛盾</td></tr></tbody></table></div>
+<h3 id="sec-52" class="toc-h3">9.3 2025—2026 第一学期（2026.1.7）<a class="anchor" href="#sec-52" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题号</th><th style="text-align:left">考点</th><th style="text-align:left">答案/关键思路</th></tr></thead><tbody><tr><td style="text-align:left">一1</td><td style="text-align:left">矩阵多项式行列式</td><td style="text-align:left">特征值 <span class="math inline">\(2,3,-1\)</span>，<span class="math inline">\(f(-1)=0\)</span>，行列式 <span class="math inline">\(0\)</span></td></tr><tr><td style="text-align:left">一2</td><td style="text-align:left">合同判定</td><td style="text-align:left">惯性指数不同，不合同</td></tr><tr><td style="text-align:left">一3</td><td style="text-align:left">正定参数</td><td style="text-align:left"><span class="math inline">\(t&gt;\sqrt3\)</span></td></tr><tr><td style="text-align:left">一4</td><td style="text-align:left">与向量正交的解空间</td><td style="text-align:left"><span class="math inline">\(k(1,1,1,-3)^T\)</span></td></tr><tr><td style="text-align:left">二</td><td style="text-align:left">法方程可解性</td><td style="text-align:left"><span class="math inline">\(r(A^TA)=r(A)\)</span>，见 3.3</td></tr><tr><td style="text-align:left">三</td><td style="text-align:left">特征值/对角化</td><td style="text-align:left">特征值 2、4（三重）；不可对角化</td></tr><tr><td style="text-align:left">四</td><td style="text-align:left">正交化二次型</td><td style="text-align:left"><span class="math inline">\(u^2+\sqrt3v^2-\sqrt3w^2\)</span>，正惯性指数 2</td></tr><tr><td style="text-align:left">五</td><td style="text-align:left"><span class="math inline">\(sl_n\)</span> 维数</td><td style="text-align:left"><span class="math inline">\(n^2-1\)</span>；<span class="math inline">\(sl_2\)</span> 为 3，<span class="math inline">\(sl_3\)</span> 为 8</td></tr><tr><td style="text-align:left">六</td><td style="text-align:left">多项式空间基/表示</td><td style="text-align:left">坐标矩阵可逆；解坐标方程</td></tr><tr><td style="text-align:left">七</td><td style="text-align:left">QR 分解</td><td style="text-align:left">Schmidt 正交化 + 唯一性，见 6.4</td></tr></tbody></table></div>
+<h3 id="sec-53" class="toc-h3">9.4 2025—2026 第二学期（2026.6.22）<a class="anchor" href="#sec-53" aria-label="链接"></a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题号</th><th style="text-align:left">考点</th><th style="text-align:left">答案/关键思路</th></tr></thead><tbody><tr><td style="text-align:left">一1</td><td style="text-align:left">伴随/逆/转置</td><td style="text-align:left"><span class="math inline">\(((A^*)^T)^{-1}=\frac12A^T\)</span></td></tr><tr><td style="text-align:left">一2</td><td style="text-align:left">矩阵方程</td><td style="text-align:left">通解 <span class="math inline">\((4,-1,0,0)^T+k_1(-2,1,1,0)^T+k_2(-1,0,0,1)^T\)</span></td></tr><tr><td style="text-align:left">一3</td><td style="text-align:left">Gram-Schmidt</td><td style="text-align:left">按公式正交化、单位化</td></tr><tr><td style="text-align:left">一4</td><td style="text-align:left">多项式空间坐标</td><td style="text-align:left"><span class="math inline">\((-1,-3,2,4)^T\)</span></td></tr><tr><td style="text-align:left">二</td><td style="text-align:left">分块正定/Schur 补</td><td style="text-align:left"><span class="math inline">\(\det A=\prod\lambda_i(a-\sum b_i^2/\lambda_i)\)</span>；正定条件见例 7.8</td></tr><tr><td style="text-align:left">三</td><td style="text-align:left">矩阵幂</td><td style="text-align:left">特征值 <span class="math inline">\(-1,2,1\)</span>；<span class="math inline">\(A^n\)</span> 见例 2.6</td></tr><tr><td style="text-align:left">四</td><td style="text-align:left">正交化二次型</td><td style="text-align:left"><span class="math inline">\(-s^2-t^2+3v^2+5w^2\)</span>，正惯性指数 2</td></tr><tr><td style="text-align:left">五</td><td style="text-align:left">子空间</td><td style="text-align:left">上/下三角均为子空间；和为 <span class="math inline">\(\mathfrak{gl}_n\)</span></td></tr><tr><td style="text-align:left">六</td><td style="text-align:left">基判定/线性表示</td><td style="text-align:left"><span class="math inline">\(a=1\)</span> 时不是基；<span class="math inline">\(a=2\)</span> 时 <span class="math inline">\(\beta=-\alpha_1+3\alpha_3+2\alpha_4\)</span></td></tr><tr><td style="text-align:left">七</td><td style="text-align:left">对称正交矩阵</td><td style="text-align:left">特征值 <span class="math inline">\(\pm1\)</span>；<span class="math inline">\(A=E-2GG^T\)</span></td></tr></tbody></table></div>
+<h2 id="sec-54" class="toc-h2">10. 易错清单与考场策略<a class="anchor" href="#sec-54" aria-label="链接"></a></h2>
+<h3 id="sec-55" class="toc-h3">10.1 高频易错点<a class="anchor" href="#sec-55" aria-label="链接"></a></h3>
+<ol><li>伴随矩阵公式和秩的结论记错：<span class="math inline">\(r(A^*)\)</span> 分三种情况；<span class="math inline">\((AB)^*=B^*A^*\)</span>。</li><li>分块矩阵行列式直接套 2 阶公式；忽略可逆/交换条件。</li><li>过渡矩阵方向写反；坐标变换 <span class="math inline">\(x=Py\)</span> 与 <span class="math inline">\(y=P^{-1}x\)</span> 弄反。</li><li>解空间维数用 <span class="math inline">\(n-r(A)\)</span>，不是 <span class="math inline">\(m-r(A)\)</span>；非齐次通解漏特解。</li><li>特征值相同误判相似；忘记比较几何重数/可对角化。</li><li>求特征向量时忘记非零；同一特征值的特征向量忘记正交化。</li><li>二次型矩阵非对角元写错（漏 <span class="math inline">\(\frac12\)</span>）；正交变换和配方法混淆。</li><li>正定判据混淆：顺序主子式只用于正定；半正定要所有主子式。</li><li>合同与相似混淆；合同看惯性指数，相似看特征值/Jordan。</li><li>正交补、投影公式中矩阵行列方向搞反；<span class="math inline">\(A^TA\)</span> 可逆条件忘记。</li><li>QR 分解忘记 <span class="math inline">\(R\)</span> 主对角元为正；唯一性证明不会写。</li><li>证明题只写结论，不写“为什么存在/为什么唯一”；条件验证不完整。</li></ol>
+<h3 id="sec-56" class="toc-h3">10.2 考场策略<a class="anchor" href="#sec-56" aria-label="链接"></a></h3>
+<ul><li>简答题（每题 7 分）先做，注意写关键步骤：特征值、秩、基础解系、标准形、坐标。</li><li>综合题（每题 12 分）通常分 (1)(2)，第 (1) 问往往是具体计算/构造，第 (2) 问是证明；第 (1) 问的结果可安全用于第 (2) 问。</li><li>证明题：先写“要证什么”，再写“由什么定理/构造什么矩阵”，最后写结论；即使不会完整证明，写出辅助矩阵/辅助函数也能拿步骤分。</li><li>遇到“是否存在/唯一”题：存在性用构造或定理；唯一性用“设两个，相减/相似/正交”推出相等。</li><li>计算题检查：秩、特征值之和/积、正交性、正定性、坐标变换方向。</li><li>时间分配（120 分钟）：简答 30—35 分钟；6 道综合题 70—80 分钟；检查 10 分钟。</li></ul>
+<h2 id="sec-57" class="toc-h2">11. 公式与结论速查<a class="anchor" href="#sec-57" aria-label="链接"></a></h2>
+<h3 id="sec-58" class="toc-h3">11.1 矩阵与行列式<a class="anchor" href="#sec-58" aria-label="链接"></a></h3>
+<div class="math-display">\[AA^*=A^*A=\det A\cdot E,\quad
+\det A^*=(\det A)^{n-1},\quad
+\det(kA)=k^n\det A,\]</div>
+<div class="math-display">\[r(AB)\le\min\{r(A),r(B)\},\quad
+r(AB)\ge r(A)+r(B)-n,\quad
+r(A^TA)=r(A).\]</div>
+<h3 id="sec-59" class="toc-h3">11.2 特征值与相似<a class="anchor" href="#sec-59" aria-label="链接"></a></h3>
+<div class="math-display">\[\det(\lambda E-A)=0,\quad
+\sum\lambda_i=\operatorname{tr}A,\quad
+\prod\lambda_i=\det A,\]</div>
+<div class="math-display">\[A=PDP^{-1}\Rightarrow A^k=PD^kP^{-1},\quad
+f(A)=Pf(D)P^{-1}.\]</div>
+<h3 id="sec-60" class="toc-h3">11.3 二次型与正定<a class="anchor" href="#sec-60" aria-label="链接"></a></h3>
+<div class="math-display">\[f=x^TAx,\quad A^T=A,\quad
+A\text{ 正定}\Leftrightarrow \lambda_i&gt;0\Leftrightarrow \Delta_k&gt;0\ (\forall k)\Leftrightarrow A\simeq E,\]</div>
+<div class="math-display">\[A\text{ 半正定}\Leftrightarrow \lambda_i\ge0,\quad
+A\text{ 合同于 }\operatorname{diag}(E_p,-E_q,0).\]</div>
+<h3 id="sec-61" class="toc-h3">11.4 线性空间<a class="anchor" href="#sec-61" aria-label="链接"></a></h3>
+<div class="math-display">\[\dim(U+V)=\dim U+\dim V-\dim(U\cap V),\quad
+\dim\mathbb R_n[x]=n+1,\]</div>
+<div class="math-display">\[\dim sl_n(\mathbb R)=n^2-1,\quad
+\dim b_n^+=\dim b_n^-=\frac{n(n+1)}2.\]</div>
+<h3 id="sec-62" class="toc-h3">11.5 正交与 QR<a class="anchor" href="#sec-62" aria-label="链接"></a></h3>
+<div class="math-display">\[Q^TQ=E,\quad Q^{-1}=Q^T,\quad \det Q=\pm1,\]</div>
+<div class="math-display">\[A=QR,\quad Q\text{ 正交},\quad R\text{ 上三角且主对角元}&gt;0.\]</div>
+<hr>
+<blockquote><p><strong>最后提醒</strong>：线性代数试卷的“证明味”很重，但证明不是靠背，而是靠“定义 + 定理 + 构造”。把四套卷的每一道证明题遮住答案重写一遍，能写清楚“为什么”再上考场。</p></blockquote>
+      </article>
+      <footer>本资料为复习样板，可按课程内容替换</footer>
+    </div>
+  </main>
+</div>
+<button id="backtop" type="button" aria-label="回到顶部">↑</button>
+<button id="modeToggle" type="button" aria-label="切换深色/浅色模式">☀</button>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    tags: 'none'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  },
+  chtml: { scale: 1.02 }
+};
+</script>
+<script id="mathjax-primary" src="https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<script>
+(function () {
+  var loaded = false;
+  function fallback() {
+    if (loaded || document.getElementById('mathjax-fallback')) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.id = 'mathjax-fallback';
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+    document.head.appendChild(s);
+  }
+  var primary = document.getElementById('mathjax-primary');
+  if (primary) primary.addEventListener('error', fallback);
+  window.addEventListener('load', function () {
+    if (!window.MathJax || !window.MathJax.typesetPromise) fallback();
+  });
+})();
+
+(function () {
+  var toc = document.getElementById('toc');
+  var heads = Array.prototype.slice.call(document.querySelectorAll('main h2.toc-h2, main h3.toc-h3'));
+  if (toc) {
+    var html = '<ul>';
+    heads.forEach(function (h) {
+      var id = h.id;
+      var text = h.textContent.replace('#', '').trim();
+      var cls = h.tagName === 'H3' ? 'toc-h3' : 'toc-h2';
+      html += '<li><a class="' + cls + '" href="#' + id + '">' + text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</a></li>';
+    });
+    html += '</ul>';
+    toc.innerHTML = html;
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+    function setActive(id) {
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    }
+    if (heads.length) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      }, { rootMargin: '-10% 0px -75% 0px', threshold: 0 });
+      heads.forEach(function (h) { observer.observe(h); });
+      setActive(heads[0].id);
+    }
+  }
+
+  var prog = document.getElementById('progress');
+  var backtop = document.getElementById('backtop');
+  function onScroll() {
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.width = (max > 0 ? (st / max * 100) : 0) + '%';
+    if (backtop) backtop.style.display = st > 600 ? 'block' : 'none';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (backtop) backtop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('modeToggle');
+  function sync() {
+    if (!btn) return;
+    var dark = root.classList.contains('dark');
+    btn.textContent = dark ? '☀' : '🌙';
+    btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
+    btn.setAttribute('aria-label', btn.title);
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      root.classList.toggle('dark');
+      try { localStorage.setItem('review-color-scheme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
+</body>
+</html>

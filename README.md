@@ -20,6 +20,7 @@ dsh-skills/
 | Skill | 用途 |
 |---|---|
 | [bill-organizer](skills/bill-organizer/SKILL.md) | 把银行/支付 App 的账单截图整理成可核对的 Excel：多账户转录、余额链验算、按用途重分类、按月×用途汇总、对账补缺、消费强度评估 |
+| [exam-review-builder](skills/exam-review-builder/SKILL.md) | 把课件、讲义、往年卷和练习整理成 Markdown + 可打印 HTML 的期末复习资料：资料提取、考点矩阵、图示动画、质量审计，附脱敏复习样板 |
 
 ## 安装到 DSH
 

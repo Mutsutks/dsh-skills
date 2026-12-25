@@ -1,0 +1,197 @@
+<div class="anim-card">
+  <div class="anim-head">
+    <div class="anim-title">交互动画：矩阵作为二维线性变换</div>
+    <span class="anim-tag">选择矩阵 / 播放</span>
+  </div>
+  <div class="anim-body">
+    <div class="anim-stage"><canvas id="laTransformCanvas" width="900" height="430"></canvas></div>
+    <div class="anim-controls">
+      <label>矩阵
+        <select id="laPreset">
+          <option value="stretch">拉伸 diag(1.6, 0.7)</option>
+          <option value="shear">剪切 [[1,1],[0,1]]</option>
+          <option value="rotate">旋转 45°</option>
+          <option value="reflect">反射 [[1,0],[0,-1]]</option>
+          <option value="singular">奇异 [[1,2],[2,4]]</option>
+        </select>
+      </label>
+      <button id="laPlay" type="button">暂停</button>
+      <button id="laReset" type="button" class="ghost">重置</button>
+      <label>t <input id="laT" type="range" min="0" max="100" step="1" value="0"><span class="anim-readout" id="laTVal">0.00</span></label>
+      <span class="anim-readout" id="laMatrixInfo"></span>
+    </div>
+    <div class="anim-note">浅灰：原网格；紫色：变换后的网格。红/蓝箭头是变换后的 e1、e2；虚线是 A 的实特征方向（若存在）。观察行列式与面积缩放、奇异矩阵把平面压到一条线上的现象。</div>
+  </div>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById('laTransformCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var preset = document.getElementById('laPreset');
+  var playBtn = document.getElementById('laPlay');
+  var resetBtn = document.getElementById('laReset');
+  var tInput = document.getElementById('laT');
+  var tVal = document.getElementById('laTVal');
+  var info = document.getElementById('laMatrixInfo');
+  var W = canvas.width, H = canvas.height;
+  var presets = {
+    stretch: { A: [[1.6, 0], [0, 0.7]], name: '拉伸' },
+    shear: { A: [[1, 1], [0, 1]], name: '剪切' },
+    rotate: { A: [[Math.cos(Math.PI / 4), -Math.sin(Math.PI / 4)], [Math.sin(Math.PI / 4), Math.cos(Math.PI / 4)]], name: '旋转 45°' },
+    reflect: { A: [[1, 0], [0, -1]], name: '反射' },
+    singular: { A: [[1, 2], [2, 4]], name: '奇异' }
+  };
+  var key = 'stretch', A = presets[key].A;
+  var t = 0, playing = true, dir = 1, last = null;
+  var cx = 450, cy = 225, scale = 38;
+
+  function matMul(M, v) {
+    return [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1]];
+  }
+  function interp(t) {
+    return [[1 - t + t * A[0][0], t * A[0][1]], [t * A[1][0], 1 - t + t * A[1][1]]];
+  }
+  function toScreen(M, v) {
+    var q = matMul(M, v);
+    return [cx + q[0] * scale, cy - q[1] * scale];
+  }
+  function lineSeg(a, b, color, width, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1.2;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function arrow(x1, y1, x2, y2, color, width) {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    var ang = Math.atan2(y2 - y1, x2 - x1), h = 8;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - h * Math.cos(ang - 0.45), y2 - h * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - h * Math.cos(ang + 0.45), y2 - h * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+  }
+  function eigen(A) {
+    var tr = A[0][0] + A[1][1], det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+    var disc = tr * tr - 4 * det;
+    if (disc < -1e-9) return { real: false };
+    var l1 = (tr + Math.sqrt(Math.max(0, disc))) / 2;
+    var l2 = (tr - Math.sqrt(Math.max(0, disc))) / 2;
+    function vec(l) {
+      var a = A[0][0] - l, b = A[0][1];
+      if (Math.abs(b) > 1e-9) return [b, l - A[0][0]];
+      if (Math.abs(a) > 1e-9) return [0, 1];
+      return [1, 0];
+    }
+    var v1 = vec(l1), v2 = vec(l2);
+    if (disc < 1e-9) v2 = null;
+    return { real: true, l1: l1, l2: l2, v1: v1, v2: v2 };
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    var M = interp(t);
+    // original grid
+    for (var k = -4; k <= 4; k++) {
+      lineSeg(toScreen([[1, 0], [0, 1]], [k, -4]), toScreen([[1, 0], [0, 1]], [k, 4]), '#eef2f7', 1);
+      lineSeg(toScreen([[1, 0], [0, 1]], [-4, k]), toScreen([[1, 0], [0, 1]], [4, k]), '#eef2f7', 1);
+    }
+    // transformed grid
+    for (var k2 = -4; k2 <= 4; k2++) {
+      lineSeg(toScreen(M, [k2, -4]), toScreen(M, [k2, 4]), '#c4b5fd', 1.25);
+      lineSeg(toScreen(M, [-4, k2]), toScreen(M, [4, k2]), '#c4b5fd', 1.25);
+    }
+    // transformed unit square
+    var sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (v) { return toScreen(M, v); });
+    ctx.fillStyle = 'rgba(124,58,237,.16)';
+    ctx.beginPath(); ctx.moveTo(sq[0][0], sq[0][1]);
+    for (var i = 1; i < sq.length; i++) ctx.lineTo(sq[i][0], sq[i][1]);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2; ctx.stroke();
+    // transformed basis vectors
+    var o = toScreen(M, [0, 0]);
+    var e1 = toScreen(M, [1, 0]), e2 = toScreen(M, [0, 1]);
+    arrow(o[0], o[1], e1[0], e1[1], '#dc2626', 2.4);
+    arrow(o[0], o[1], e2[0], e2[1], '#2563eb', 2.4);
+    ctx.fillStyle = '#dc2626'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+    ctx.fillText('Ae1', e1[0] + 6, e1[1] - 6);
+    ctx.fillStyle = '#2563eb'; ctx.fillText('Ae2', e2[0] + 6, e2[1] - 6);
+
+    // eigenvectors of A
+    var eg = eigen(A);
+    if (eg.real) {
+      var alpha = Math.min(1, t * 1.4);
+      ctx.globalAlpha = alpha;
+      var vecs = [[eg.v1, eg.l1]];
+      if (eg.v2) vecs.push([eg.v2, eg.l2]);
+      vecs.forEach(function (pair) {
+        var v = pair[0], lam = pair[1];
+        var L = 6 / Math.hypot(v[0], v[1]);
+        var p1 = toScreen(M, [-v[0] * L, -v[1] * L]), p2 = toScreen(M, [v[0] * L, v[1] * L]);
+        lineSeg(p1, p2, '#0f172a', 1.3, [7, 5]);
+        ctx.fillStyle = '#0f172a'; ctx.font = '12px "Microsoft YaHei", sans-serif';
+        var pp = toScreen(M, [v[0] * L * 0.75, v[1] * L * 0.75]);
+        ctx.fillText('λ=' + lam.toFixed(2), pp[0] + 6, pp[1] - 6);
+      });
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = '#64748b'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('该矩阵无实特征方向（旋转）', 30, 60);
+    }
+    // determinant text
+    ctx.fillStyle = '#334155'; ctx.font = '14px "Microsoft YaHei", sans-serif';
+    ctx.fillText('A = [[' + A[0][0].toFixed(2) + ', ' + A[0][1].toFixed(2) + '], [' + A[1][0].toFixed(2) + ', ' + A[1][1].toFixed(2) + ']]', 30, 36);
+    var det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+    ctx.fillText('det(M(t)) = ' + det.toFixed(3), 30, H - 22);
+  }
+
+  function updateInfo() {
+    var det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+    var eg = eigen(A);
+    var s = 'det A = ' + det.toFixed(3);
+    if (eg.real) {
+      s += '；λ = ' + eg.l1.toFixed(2) + (eg.v2 ? ', ' + eg.l2.toFixed(2) : '（重根）');
+    } else {
+      s += '；无实特征值';
+    }
+    info.textContent = s;
+  }
+
+  function loop(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    if (playing) {
+      t += dir * dt * 0.45;
+      if (t >= 1) { t = 1; dir = -1; }
+      if (t <= 0) { t = 0; dir = 1; }
+      tInput.value = String(Math.round(t * 100));
+      tVal.textContent = t.toFixed(2);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  preset.addEventListener('change', function () {
+    key = preset.value; A = presets[key].A;
+    t = 0; dir = 1; playing = true; playBtn.textContent = '暂停';
+    tInput.value = '0'; tVal.textContent = '0.00';
+    updateInfo();
+  });
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? '暂停' : '播放';
+  });
+  resetBtn.addEventListener('click', function () {
+    t = 0; dir = 1; tInput.value = '0'; tVal.textContent = '0.00';
+    playing = false; playBtn.textContent = '播放';
+  });
+  tInput.addEventListener('input', function () {
+    t = Number(tInput.value) / 100;
+    tVal.textContent = t.toFixed(2);
+    playing = false; playBtn.textContent = '播放';
+  });
+  updateInfo();
+  requestAnimationFrame(loop);
+})();
+</script>

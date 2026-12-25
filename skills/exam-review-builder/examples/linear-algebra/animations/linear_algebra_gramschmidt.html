@@ -1,0 +1,115 @@
+<div class="anim-card">
+  <div class="anim-head">
+    <div class="anim-title">交互动画：Gram-Schmidt 正交化</div>
+    <span class="anim-tag">下一步 / 重置</span>
+  </div>
+  <div class="anim-body">
+    <div class="anim-stage"><canvas id="gsCanvas" width="900" height="360"></canvas></div>
+    <div class="anim-controls">
+      <button id="gsNext" type="button">下一步</button>
+      <button id="gsReset" type="button" class="ghost">重置</button>
+      <span class="anim-readout" id="gsStep">第 1 步：画出 α1、α2</span>
+    </div>
+    <div class="anim-note">第 1 步画出 α1、α2；第 2 步作 α2 在 α1 上的投影；第 3 步用 α2 减去投影，得到与 α1 正交的 β2。重复下去可得到标准正交组。</div>
+  </div>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById('gsCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var nextBtn = document.getElementById('gsNext');
+  var resetBtn = document.getElementById('gsReset');
+  var stepEl = document.getElementById('gsStep');
+  var W = canvas.width, H = canvas.height;
+  var step = 0;
+  var cx = 300, cy = 300, scale = 80;
+  var a1 = [3.0, 0.5], a2 = [1.2, 2.6];
+  var dot = a2[0] * a1[0] + a2[1] * a1[1];
+  var denom = a1[0] * a1[0] + a1[1] * a1[1];
+  var k = dot / denom;
+  var proj = [k * a1[0], k * a1[1]];
+  var beta2 = [a2[0] - proj[0], a2[1] - proj[1]];
+  var steps = [
+    '第 1 步：画出 α1、α2',
+    '第 2 步：α2 在 α1 上的投影',
+    '第 3 步：β2 = α2 − proj α2'
+  ];
+
+  function P(v) { return [cx + v[0] * scale, cy - v[1] * scale]; }
+  function line(a, b, color, width, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1.2; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function arrow(v, color, width, label) {
+    var p0 = P([0, 0]), p1 = P(v);
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 2.6;
+    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    var ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), h = 9;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]);
+    ctx.lineTo(p1[0] - h * Math.cos(ang - 0.45), p1[1] - h * Math.sin(ang - 0.45));
+    ctx.lineTo(p1[0] - h * Math.cos(ang + 0.45), p1[1] - h * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText(label, p1[0] + 8, p1[1] - 8);
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    // grid
+    for (var kk = -3; kk <= 4; kk++) {
+      line(P([kk, -3]), P([kk, 3.1]), '#eef2f7', 1);
+      line(P([-3, kk]), P([4, kk]), '#eef2f7', 1);
+    }
+    line(P([-3, 0]), P([4, 0]), '#94a3b8', 1.6);
+    line(P([0, -3]), P([0, 3.1]), '#94a3b8', 1.6);
+    arrow(a1, '#2563eb', 2.8, 'α1');
+    arrow(a2, '#d97706', 2.8, 'α2');
+    if (step >= 1) {
+      // projection segment from origin to proj, dashed
+      var pp = P(proj);
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#059669'; ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('proj α2', pp[0] + 6, pp[1] + 6);
+    }
+    if (step >= 2) {
+      // beta2 arrow from proj to a2
+      var p0 = P(proj), p1 = P(a2);
+      ctx.strokeStyle = '#7c3aed'; ctx.fillStyle = '#7c3aed'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      var ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), h = 9;
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p1[0] - h * Math.cos(ang - 0.45), p1[1] - h * Math.sin(ang - 0.45));
+      ctx.lineTo(p1[0] - h * Math.cos(ang + 0.45), p1[1] - h * Math.sin(ang + 0.45));
+      ctx.closePath(); ctx.fill();
+      ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+      ctx.fillText('β2', p1[0] + 10, p1[1] + 4);
+      // right-angle marker at proj
+      var ux = a1[0] / Math.hypot(a1[0], a1[1]), uy = a1[1] / Math.hypot(a1[0], a1[1]);
+      var vx = beta2[0] / Math.hypot(beta2[0], beta2[1]), vy = beta2[1] / Math.hypot(beta2[0], beta2[1]);
+      var side = 0.22;
+      var q1 = [proj[0] - side * ux, proj[1] - side * uy];
+      var q2 = [q1[0] + side * vx, q1[1] + side * vy];
+      var q3 = [proj[0] + side * vx, proj[1] + side * vy];
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(P(q1)[0], P(q1)[1]); ctx.lineTo(P(q2)[0], P(q2)[1]); ctx.lineTo(P(q3)[0], P(q3)[1]); ctx.stroke();
+      // info text
+      ctx.fillStyle = '#334155'; ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('β2 = α2 − (α2·α1 / α1·α1) α1，β2 ⟂ α1', 30, 34);
+      ctx.fillText('下一步：把 β2 单位化后，再对 α3 重复相同步骤。', 30, 58);
+    }
+    stepEl.textContent = steps[step];
+  }
+  nextBtn.addEventListener('click', function () {
+    step = (step + 1) % 3;
+    draw();
+  });
+  resetBtn.addEventListener('click', function () {
+    step = 0; draw();
+  });
+  draw();
+})();
+</script>

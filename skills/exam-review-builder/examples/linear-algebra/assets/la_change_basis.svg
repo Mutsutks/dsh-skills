@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img"><title>基变换与坐标</title><style>text{font-family:'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif;fill:#1f2937}.axis{stroke:#334155;stroke-width:2}.grid{stroke:#e8eef6;stroke-width:1}.muted{fill:#64748b}</style><rect width="900" height="440" rx="18" fill="#ffffff"/><defs><marker id="arr2563eb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr059669" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="arr7c3aed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="arrdc2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="arrd97706" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="arr334155" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="arr64748b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="arr10b981" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker><marker id="arr0ea5e9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0ea5e9"/></marker><marker id="arrf43f5e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f43f5e"/></marker></defs>
+<line x1="140.0" y1="508.0" x2="140.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="540.0" x2="652.0" y2="540.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="220.0" y1="508.0" x2="220.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="460.0" x2="652.0" y2="460.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="300.0" y1="508.0" x2="300.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="380.0" x2="652.0" y2="380.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="380.0" y1="508.0" x2="380.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="300.0" x2="652.0" y2="300.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="460.0" y1="508.0" x2="460.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="220.0" x2="652.0" y2="220.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="540.0" y1="508.0" x2="540.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="140.0" x2="652.0" y2="140.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="620.0" y1="508.0" x2="620.0" y2="92.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="60.0" x2="652.0" y2="60.0" stroke="#eef2f7" stroke-width="1" opacity="1.0"/>
+<line x1="108.0" y1="300.0" x2="660.0" y2="300.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr64748b)" opacity="1.0"/>
+<line x1="380.0" y1="508.0" x2="380.0" y2="76.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr64748b)" opacity="1.0"/>
+<text x="656.0" y="289.6" font-size="12" fill="#64748b" text-anchor="start" font-weight="400" opacity="1.0">e1</text>
+<text x="372.0" y="80.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="400" opacity="1.0">e2</text>
+<line x1="380.0" y1="300.0" x2="496.0" y2="272.0" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr7c3aed)" opacity="1.0"/>
+<text x="502.4" y="265.6" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700" opacity="1.0">α1</text>
+<line x1="380.0" y1="300.0" x2="416.0" y2="192.0" stroke="#059669" stroke-width="2.6" marker-end="url(#arr059669)" opacity="1.0"/>
+<text x="422.4" y="208.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" opacity="1.0">α2</text>
+<line x1="496.0" y1="272.0" x2="521.2" y2="196.4" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 5" opacity="1.0"/>
+<line x1="416.0" y1="192.0" x2="521.2" y2="196.4" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 5" opacity="1.0"/>
+<line x1="380.0" y1="300.0" x2="521.2" y2="196.4" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrdc2626)" opacity="1.0"/>
+<text x="529.2" y="188.4" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" opacity="1.0">v</text>
+<text x="40.0" y="66.0" font-size="16" fill="#334155" text-anchor="start" font-weight="700" opacity="1.0">同一向量 v 在不同基下的坐标不同</text>
+<text x="40.0" y="94.0" font-size="13" fill="#64748b" text-anchor="start" font-weight="400" opacity="1.0">(α1, α2) = (e1, e2) P，  x_e = P x_α</text>
+<text x="40.0" y="402.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="400" opacity="1.0">图中 v = 1.0 α1 + 0.7 α2；过渡矩阵 P 的列是 αi 在标准基下的坐标。</text>
+</svg>
