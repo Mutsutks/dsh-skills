@@ -21,6 +21,7 @@ dsh-skills/
 |---|---|
 | [bill-organizer](skills/bill-organizer/SKILL.md) | 把银行/支付 App 的账单截图整理成可核对的 Excel：多账户转录、余额链验算、按用途重分类、按月×用途汇总、对账补缺、消费强度评估 |
 | [exam-review-builder](skills/exam-review-builder/SKILL.md) | 把课件、讲义、往年卷和练习整理成 Markdown + 可打印 HTML 的期末复习资料：资料提取、考点矩阵、图示动画、质量审计，附脱敏复习样板 |
+| [transcribe-to-text](skills/transcribe-to-text/SKILL.md) | 把 B站视频/音频或本地音视频转成文本稿：本地 SenseVoice 识别、按句切分、生成 md/txt、更新索引；只返回简短摘要以省 token |
 
 ## 安装到 DSH
 
