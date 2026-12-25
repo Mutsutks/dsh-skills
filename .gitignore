@@ -1,0 +1,16 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 账单原件与生成物（不要提交真实数据）
+*.xlsx
+bills.json
+app_totals.json
